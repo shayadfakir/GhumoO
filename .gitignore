@@ -1,18 +1,16 @@
-# Root secrets / local env (frontend reads FRONT/.env.local too)
+# Root secrets / local env
 .env
 .env.*
 !.env.example
 
-FRONT/.env.local
-FRONT/node_modules/
-FRONT/dist/
+ghumo/.env.local
+ghumo/node_modules/
+ghumo/dist/
 
-FRONT/backend/ghumoo-backend/.venv/
-FRONT/backend/ghumoo-backend/__pycache__/
-FRONT/backend/ghumoo-backend/**/__pycache__/
-FRONT/backend/ghumoo-backend/.pytest_cache/
-FRONT/backend/ghumoo-backend/uploads/
-FRONT/backend/ghumoo-backend/.env
+server/.env
+server/node_modules/
+server/dist/
+server/uploads/
 
 *.pyc
 .DS_Store

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { login, saveToken } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
@@ -82,38 +83,11 @@ const LoginPage: React.FC = () => {
           Demo credentials: admin / admin123
         </div>
 
-        {/* Social sign in / sign up */}
-        <div className="mt-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="h-px flex-1 bg-white/10" />
-            <span className="text-xs text-muted-foreground">or continue with</span>
-            <div className="h-px flex-1 bg-white/10" />
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            <a
-              href={`${import.meta.env.VITE_API_URL || ''}/auth/google`}
-              className="w-full rounded-md border border-white/10 bg-white/5 hover:bg-white/10 py-2 text-sm text-center flex items-center justify-center gap-2"
-            >
-              <i className="fab fa-google"></i>
-              Google
-            </a>
-            <a
-              href={`${import.meta.env.VITE_API_URL || ''}/auth/linkedin`}
-              className="w-full rounded-md border border-white/10 bg-white/5 hover:bg-white/10 py-2 text-sm text-center flex items-center justify-center gap-2"
-            >
-              <i className="fab fa-linkedin"></i>
-              LinkedIn
-            </a>
-            <a
-              href={`${import.meta.env.VITE_API_URL || ''}/auth/github`}
-              className="w-full rounded-md border border-white/10 bg-white/5 hover:bg-white/10 py-2 text-sm text-center flex items-center justify-center gap-2"
-            >
-              <i className="fab fa-github"></i>
-              GitHub
-            </a>
-          </div>
-          <div className="text-[11px] text-muted-foreground mt-2">These buttons expect backend OAuth routes. If not configured yet, I can wire them up.</div>
+        <div className="mt-6 text-sm text-muted-foreground flex items-center justify-between">
+          <span>New here?</span>
+          <Link to="/register" className="text-primary hover:underline">
+            Create account
+          </Link>
         </div>
       </div>
     </div>

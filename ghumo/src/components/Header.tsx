@@ -56,12 +56,17 @@ const Header: React.FC = () => {
 
           {/* User Profile & Mobile Menu */}
           <div className="flex items-center space-x-4">
-            {/* Login/Logout */}
+            {/* Login/Signup/Logout */}
             {!isLoggedIn() ? (
-              <Link to="/login" className="hidden sm:inline-flex px-3 py-2 rounded-lg btn-glass text-sm font-medium">
-                <i className="fas fa-sign-in-alt mr-2"></i>
-                Login
-              </Link>
+              <div className="hidden sm:flex items-center gap-2">
+                <Link to="/login" className="px-3 py-2 rounded-lg btn-glass text-sm font-medium">
+                  <i className="fas fa-sign-in-alt mr-2"></i>
+                  Login
+                </Link>
+                <Link to="/register" className="px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90">
+                  Create account
+                </Link>
+              </div>
             ) : (
               <button
                 onClick={() => { clearToken(); window.location.reload(); }}
@@ -116,18 +121,30 @@ const Header: React.FC = () => {
                 <span className="text-sm font-medium">{item.name}</span>
               </Link>
             ))}
-            {/* Mobile Login/Logout */}
+            {/* Mobile Login/Signup/Logout */}
             {!isLoggedIn() ? (
-              <Link
-                to="/login"
-                onClick={() => setIsMenuOpen(false)}
-                className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
-                  isActive('/login') ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
-                }`}
-              >
-                <i className="fas fa-sign-in-alt text-sm"></i>
-                <span className="text-sm font-medium">Login</span>
-              </Link>
+              <>
+                <Link
+                  to="/login"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
+                    isActive('/login') ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fas fa-sign-in-alt text-sm"></i>
+                  <span className="text-sm font-medium">Login</span>
+                </Link>
+                <Link
+                  to="/register"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
+                    isActive('/register') ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                  }`}
+                >
+                  <i className="fas fa-user-plus text-sm"></i>
+                  <span className="text-sm font-medium">Create account</span>
+                </Link>
+              </>
             ) : (
               <button
                 onClick={() => { clearToken(); setIsMenuOpen(false); window.location.reload(); }}

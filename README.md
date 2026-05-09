@@ -1,149 +1,87 @@
-# GhumoO — Your Ultimate Travel Companion
+# GhumoO — MERN Stack Travel Planner
 
-A modern travel planning application with AI-powered recommendations, budget calculators, and trip management tools.
+GhumoO is now structured as a simple MERN setup:
+- `ghumo/` → React + Vite frontend
+- `server/` → Node + Express + MongoDB backend
+
+The backend keeps the API routes used by the frontend:
+`/login`, `/register`, `/catalog`, `/recommend`, `/recommend-hotels`, `/preferences`, `/photos`, `/photos/me`.
 
 ## Project Structure
 
-```
+```text
 SIH-MF/
-├── ghumo/                    # React + Vite + TypeScript Frontend
-│   ├── src/                  # Frontend source code
-│   ├── public/               # Static assets
-│   └── package.json          # Frontend dependencies
-├── backend/                  # FastAPI Backend API
-│   ├── app.py               # Main application
-│   ├── auth.py              # Authentication
-│   └── data/                # Database files
-├── ml-model/                 # Machine Learning Recommendation Engine
-│   ├── ml_model.py          # ML algorithms
-│   └── README.md            # ML documentation
-├── ghumoo-logo.png           # Application logo
-├── .env                      # Environment variables
-└── README.md                 # This file
+├── ghumo/                 # React + Vite + TypeScript frontend
+├── server/                # Node + Express + MongoDB backend
+├── ghumoo-logo.png
+└── README.md
 ```
 
-## Features
+## Local Run
 
-- 🌍 **Trip Planning** - Plan your perfect itinerary
-- 💰 **Budget Calculator** - Calculate travel expenses
-- 🎯 **AI Recommendations** - Get personalized destination suggestions
-- 📍 **Destination Discovery** - Explore new places
-- 👤 **User Profiles** - Manage your travel preferences
-- 📱 **Responsive Design** - Works on all devices
-
-## Quick Start (Local)
-
-### Prerequisites
-
-- Node.js (v18 or higher)
-- Python (v3.8 or higher)
-- npm or yarn
-
-### 1. Backend Setup
+### 1) Backend (server)
 
 ```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-copy .env.example .env          # Configure your environment
-uvicorn app:app --reload --host 127.0.0.1 --port 8000
+cd server
+npm install
+copy .env.example .env
+npm run dev
 ```
 
-Demo login: **admin** / **admin123**
+Backend runs at `http://127.0.0.1:8000`.
 
-### 2. Frontend Setup
+Default demo login:
+- username: `admin`
+- password: `admin123`
+
+Requirements:
+- Node.js 18+
+- MongoDB running locally (`mongodb://127.0.0.1:27017/ghumoo`) or update `MONGO_URI` in `.env`
+
+### 2) Frontend (ghumo)
 
 ```bash
 cd ghumo
 npm install
+copy .env.example .env.local
 npm run dev
 ```
 
-The frontend will be available at `http://localhost:5173` (or the port Vite displays).
+## Data Pipeline (Wikidata)
 
-## Technology Stack
+Build a large India travel catalog from Wikidata SPARQL:
 
-### Frontend
-- **React 18** - UI framework
-- **TypeScript** - Type safety
-- **Vite** - Build tool
-- **Tailwind CSS** - Styling
-- **shadcn/ui** - Component library
-- **React Router** - Navigation
-- **Framer Motion** - Animations
-
-### Backend
-- **FastAPI** - API framework
-- **Python** - Backend language
-- **JWT** - Authentication
-- **Machine Learning** - Recommendation engine
-
-## Environment Variables
-
-Copy the `.env.example` file to `.env` and configure:
-
-```env
-# Frontend
-VITE_API_URL=http://localhost:8000
-VITE_APP_NAME=GhumoO
-
-# Backend
-JWT_SECRET=your_secret_key_here
-DATABASE_URL=sqlite:///./ghumoo.db
+```bash
+cd server
+npm run script:build-catalog -- --out server/src/data/catalog.generated.json
 ```
 
-## ML Recommendation Engine
+To also load results into MongoDB:
 
-The destination ranking system uses **TF‑IDF + cosine similarity** between user preferences and destination profiles, combined with:
-- Budget fit analysis
-- Popularity scoring
-- Historical preference matching
-- Seasonal recommendations
-
-See `ml-model/ml_model.py` for the complete scoring algorithm.
-
-## Deployment
-
-### Development
 ```bash
-# Frontend
-cd ghumo && npm run dev
-
-# Backend
-cd backend && uvicorn app:app --reload
+npm run script:build-catalog -- --mongo
 ```
 
-### Production
+Pipeline behavior:
+- Collect: tourist attractions/monuments/temples/museums/parks/beaches in India
+- Normalize to app schema (`id`, `name`, `description`, `tags`, `popularity`, `avgCostPerPerson`, `durationDays`)
+- Auto-tag via keyword rules
+- Quality filter for duplicates and weak descriptions
+
+## Recommendation Logic
+
+Backend recommendation is simple and explainable:
+- place ranking: TF-IDF text relevance + budget fit + popularity + history bonus
+- hotel ranking: amenity/style match + budget fit + rating + history bonus
+
+## Build Checks
+
 ```bash
-# Build frontend
+cd server && npm run build
 cd ghumo && npm run build
-
-# Run backend with production settings
-cd backend && uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-## Contributing
+## Notes
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is part of SIH 2025 (Smart India Hackathon).
-
-## GitHub Setup
-
-After cloning, set up your remote and push:
-```bash
-git init
-git remote add origin https://github.com/your-username/SIH-2025.git
-git add .
-git commit -m "Initial commit: GhumoO Travel App"
-git push -u origin main
-```
-
-**Important**: Do not commit `.env`, `.env.local`, `uploads/`, or `node_modules/` (see `.gitignore`).
+- Do not commit secrets (`.env`, `.env.local`).
+- Uploaded images are stored under `server/uploads/photos`.

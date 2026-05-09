@@ -1,18 +1,54 @@
 export const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
+function toHelpfulNetworkError(err: any) {
+  if (err?.name === "AbortError") {
+    return "Request timed out. Please try again.";
+  }
+  const msg = String(err?.message || "");
+  if (msg.toLowerCase().includes("failed to fetch") || msg.toLowerCase().includes("networkerror")) {
+    return `Cannot reach backend at ${API_BASE}. Start server (and MongoDB) then try again.`;
+  }
+  return msg || "Network error. Please try again.";
+}
+
 export async function login(username: string, password: string) {
-  const res = await fetch(`${API_BASE}/login`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ username, password }),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ username, password }),
+    });
+  } catch (err: any) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
   if (!res.ok) {
     const msg = await res.text();
     throw new Error(msg || `Login failed with status ${res.status}`);
   }
   return (await res.json()) as { access_token: string; token_type: string; expires_at: string };
+}
+
+export async function register(username: string, password: string) {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ username, password }),
+    });
+  } catch (err: any) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || `Register failed with status ${res.status}`);
+  }
+  return (await res.json()) as { access_token: string; token_type: string; expires_at: string; created: boolean };
 }
 
 export function saveToken(token: string) {
@@ -61,10 +97,7 @@ export async function getRecommendations(params: { budget: number; mood: string 
       signal: controller.signal,
     });
   } catch (e: any) {
-    if (e?.name === 'AbortError') {
-      throw new Error('Request timed out. Please try again.');
-    }
-    throw new Error(e?.message || 'Network error');
+    throw new Error(toHelpfulNetworkError(e));
   } finally {
     clearTimeout(timeout);
   }
@@ -170,10 +203,10 @@ export async function uploadPhoto(input: {
       signal: controller.signal,
     });
   } catch (e: any) {
-    if (e?.name === 'AbortError') {
-      throw new Error('Upload timed out. Please try a smaller image or check your connection.');
+    if (e?.name === "AbortError") {
+      throw new Error("Upload timed out. Please try a smaller image or check your connection.");
     }
-    throw new Error(e?.message || 'Network error while uploading');
+    throw new Error(toHelpfulNetworkError(e));
   } finally {
     clearTimeout(timeout);
   }

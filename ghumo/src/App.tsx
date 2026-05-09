@@ -25,6 +25,7 @@ import Profile from "./pages/Profile";
 import TripResults from "./pages/TripResults";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
 
 const queryClient = new QueryClient();
 
@@ -54,6 +55,7 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/login" element={<LoginPage />} />
+                  <Route path="/register" element={<RegisterPage />} />
                   <Route path="/trip-planner" element={<TripPlanner />} />
                   <Route path="/budget-calculator" element={<BudgetCalculator />} />
                   <Route path="/destinations" element={<Destinations />} />

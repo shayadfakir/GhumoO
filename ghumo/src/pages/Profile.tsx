@@ -524,14 +524,30 @@ const Profile: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="mb-8 md:mb-10"
         >
-          <h1 className="text-3xl md:text-4xl font-bold gradient-text mb-4">
-            Profile Settings
-          </h1>
-          <p className="text-xl text-muted-foreground">
-            Manage your account and preferences
-          </p>
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-primary/20 via-card/70 to-secondary/15 p-6 md:p-8 backdrop-blur">
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_40%)]" />
+            <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h1 className="text-3xl md:text-4xl font-bold gradient-text mb-2">
+                  Profile Settings
+                </h1>
+                <p className="text-base md:text-lg text-muted-foreground">
+                  Manage your account, trip style, and privacy settings.
+                </p>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full border border-primary/40 overflow-hidden">
+                  <img src={userData.avatar} alt="Avatar" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <div className="text-sm font-medium text-foreground">{userData.name}</div>
+                  <div className="text-xs text-muted-foreground">{state.user.type}</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -540,17 +556,17 @@ const Profile: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="glass-card p-4 sticky top-24"
+              className="glass-card p-4 sticky top-24 border border-white/10"
             >
               <nav className="space-y-2">
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all text-left ${
+                    className={`w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all text-left ${
                       activeTab === tab.id
-                        ? 'bg-primary/20 text-primary border border-primary/30'
-                        : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                        ? 'bg-primary/20 text-primary border border-primary/30 shadow-[0_0_0_1px_rgba(255,255,255,0.05)]'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-white/5 border border-transparent'
                     }`}
                   >
                     <i className={`${tab.icon} w-5`}></i>
@@ -568,6 +584,7 @@ const Profile: React.FC = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3 }}
+              className="rounded-2xl"
             >
               {renderTabContent()}
             </motion.div>
