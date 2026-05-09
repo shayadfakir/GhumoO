@@ -87,10 +87,57 @@ JWT_SECRET=your_secret_key_here
 DATABASE_URL=sqlite:///./ghumoo.db
 ```
 
-## ML note
+## ML Recommendation Engine
 
-Destination ranking uses **TF‑IDF + cosine similarity** between your mood text and each place’s text profile, blended with budget fit, popularity, and optional history tags. See `frontend/backend/ml_model.py` for the complete scoring algorithm.
+The destination ranking system uses **TF‑IDF + cosine similarity** between user preferences and destination profiles, combined with:
+- Budget fit analysis
+- Popularity scoring
+- Historical preference matching
+- Seasonal recommendations
 
-## GitHub
+See `frontend/backend/ml_model.py` for the complete scoring algorithm.
 
-After `git init` / remote add, push your branch as usual. Do **not** commit `.env`, `.env.local`, `uploads/`, or `node_modules/` (see `.gitignore`).
+## Deployment
+
+### Development
+```bash
+# Frontend
+cd frontend && npm run dev
+
+# Backend
+cd frontend/backend && uvicorn app:app --reload
+```
+
+### Production
+```bash
+# Build frontend
+cd frontend && npm run build
+
+# Run backend with production settings
+cd frontend/backend && uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is part of SIH 2025 (Smart India Hackathon).
+
+## GitHub Setup
+
+After cloning, set up your remote and push:
+```bash
+git init
+git remote add origin https://github.com/your-username/SIH-2025.git
+git add .
+git commit -m "Initial commit: GhumoO Travel App"
+git push -u origin main
+```
+
+**Important**: Do not commit `.env`, `.env.local`, `uploads/`, or `node_modules/` (see `.gitignore`).
