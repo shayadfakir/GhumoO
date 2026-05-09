@@ -6,11 +6,17 @@ A modern travel planning application with AI-powered recommendations, budget cal
 
 ```
 SIH-MF/
-├── frontend/                 # React + Vite + TypeScript UI
+├── ghumo/                    # React + Vite + TypeScript Frontend
 │   ├── src/                  # Frontend source code
-│   ├── backend/              # FastAPI backend API
 │   ├── public/               # Static assets
 │   └── package.json          # Frontend dependencies
+├── backend/                  # FastAPI Backend API
+│   ├── app.py               # Main application
+│   ├── auth.py              # Authentication
+│   └── data/                # Database files
+├── ml-model/                 # Machine Learning Recommendation Engine
+│   ├── ml_model.py          # ML algorithms
+│   └── README.md            # ML documentation
 ├── ghumoo-logo.png           # Application logo
 ├── .env                      # Environment variables
 └── README.md                 # This file
@@ -36,7 +42,7 @@ SIH-MF/
 ### 1. Backend Setup
 
 ```bash
-cd frontend/backend
+cd backend
 python -m venv venv
 venv\Scripts\activate          # Windows
 pip install -r requirements.txt
@@ -49,7 +55,7 @@ Demo login: **admin** / **admin123**
 ### 2. Frontend Setup
 
 ```bash
-cd frontend
+cd ghumo
 npm install
 npm run dev
 ```
@@ -95,26 +101,26 @@ The destination ranking system uses **TF‑IDF + cosine similarity** between use
 - Historical preference matching
 - Seasonal recommendations
 
-See `frontend/backend/ml_model.py` for the complete scoring algorithm.
+See `ml-model/ml_model.py` for the complete scoring algorithm.
 
 ## Deployment
 
 ### Development
 ```bash
 # Frontend
-cd frontend && npm run dev
+cd ghumo && npm run dev
 
 # Backend
-cd frontend/backend && uvicorn app:app --reload
+cd backend && uvicorn app:app --reload
 ```
 
 ### Production
 ```bash
 # Build frontend
-cd frontend && npm run build
+cd ghumo && npm run build
 
 # Run backend with production settings
-cd frontend/backend && uvicorn app:app --host 0.0.0.0 --port 8000
+cd backend && uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
 ## Contributing
