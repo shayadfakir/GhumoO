@@ -1,6 +1,6 @@
-# GhumoO — MERN Stack Travel Planner
+ GhumoO 
 
-GhumoO is now structured as a simple MERN setup:
+GhumoO is now structured as a simple MERN:
 - `ghumo/` → React + Vite frontend
 - `server/` → Node + Express + MongoDB backend
 
@@ -8,8 +8,7 @@ The backend keeps the API routes used by the frontend:
 `/login`, `/register`, `/catalog`, `/recommend`, `/recommend-hotels`, `/preferences`, `/photos`, `/photos/me`.
 
 ## Project Structure
-
-```text
+```
 SIH-MF/
 ├── ghumo/                 # React + Vite + TypeScript frontend
 ├── server/                # Node + Express + MongoDB backend
@@ -69,13 +68,11 @@ Pipeline behavior:
 - Quality filter for duplicates and weak descriptions
 
 ## Recommendation Logic
-
 Backend recommendation is simple and explainable:
 - place ranking: TF-IDF text relevance + budget fit + popularity + history bonus
 - hotel ranking: amenity/style match + budget fit + rating + history bonus
 
 ## Build Checks
-
 ```bash
 cd server && npm run build
 cd ghumo && npm run build
