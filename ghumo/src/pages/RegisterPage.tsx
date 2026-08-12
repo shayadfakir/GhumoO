@@ -31,6 +31,8 @@ const RegisterPage: React.FC = () => {
         email: `${u}@example.com`,
         type: "Traveler",
       });
+      await actions.fetchTrips();
+      await actions.fetchPreferences();
       navigate("/", { replace: true });
     } catch (err: any) {
       setError(err?.message || "Account creation failed");

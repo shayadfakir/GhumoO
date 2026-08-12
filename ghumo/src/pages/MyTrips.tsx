@@ -1,18 +1,20 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import toast from 'react-hot-toast';
 import { isLoggedIn } from '@/lib/api';
 
+const FALLBACK_TRIP_IMAGE =
+  'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop';
+
 const MyTrips: React.FC = () => {
   const { state, actions } = useApp();
   const [filter, setFilter] = useState<'all' | 'planned' | 'booked' | 'completed' | 'cancelled'>('all');
 
-  // Sample trips for demonstration when not logged in
   const sampleTrips = [
     {
-      id: 1,
+      id: 'demo-1',
       destination: 'Goa',
       startDate: '2024-03-15',
       endDate: '2024-03-20',
@@ -24,7 +26,7 @@ const MyTrips: React.FC = () => {
       preferences: ['Beach', 'Adventure']
     },
     {
-      id: 2,
+      id: 'demo-2',
       destination: 'Kerala',
       startDate: '2024-04-10',
       endDate: '2024-04-17',
@@ -36,7 +38,7 @@ const MyTrips: React.FC = () => {
       preferences: ['Nature', 'Culture']
     },
     {
-      id: 3,
+      id: 'demo-3',
       destination: 'Rajasthan',
       startDate: '2024-02-01',
       endDate: '2024-02-08',
@@ -50,7 +52,13 @@ const MyTrips: React.FC = () => {
   ];
 
   const authed = isLoggedIn();
-  // Only show user's saved trips when logged in; otherwise show demo/sample trips
+
+  useEffect(() => {
+    if (authed) {
+      actions.fetchTrips();
+    }
+  }, [authed, actions]);
+
   const allTrips = useMemo(() => (authed ? state.trips : sampleTrips), [authed, state.trips]);
   const filteredTrips = filter === 'all' ? allTrips : allTrips.filter(trip => trip.status === filter);
 
@@ -74,10 +82,14 @@ const MyTrips: React.FC = () => {
     }
   };
 
-  const handleDeleteTrip = (tripId: number) => {
+  const handleDeleteTrip = async (tripId: string) => {
     if (window.confirm('Are you sure you want to delete this trip?')) {
-      actions.deleteTrip(tripId);
-      toast.success('Trip deleted successfully');
+      try {
+        await actions.deleteTrip(tripId);
+        toast.success('Trip deleted successfully');
+      } catch (err: unknown) {
+        toast.error((err as Error)?.message || 'Failed to delete trip');
+      }
     }
   };
 
@@ -198,7 +210,19 @@ const MyTrips: React.FC = () => {
         </div>
 
         {/* Trips List */}
-        {filteredTrips.length === 0 ? (
+        {authed && state.tripsLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="glass-card overflow-hidden animate-pulse">
+                <div className="h-48 bg-white/5" />
+                <div className="p-6 space-y-3">
+                  <div className="h-5 bg-white/10 rounded w-2/3" />
+                  <div className="h-4 bg-white/5 rounded w-full" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredTrips.length === 0 ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -235,7 +259,7 @@ const MyTrips: React.FC = () => {
                 {/* Trip Image */}
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    src={trip.image}
+                    src={trip.image || FALLBACK_TRIP_IMAGE}
                     alt={trip.destination}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

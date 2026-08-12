@@ -8,8 +8,8 @@ const Recommendations: React.FC = () => {
   const { state } = useApp();
   const authed = isLoggedIn();
   const navigate = useNavigate();
-  const [mood, setMood] = useState('nature');
-  const [budget, setBudget] = useState<number>(12000);
+  const [mood, setMood] = useState(state.historyTags[0] || 'nature');
+  const [budget, setBudget] = useState<number>(state.budget.total || 12000);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<RecommendItem[]>([]);
@@ -37,6 +37,16 @@ const Recommendations: React.FC = () => {
       setHasFetched(true);
     }
   };
+
+  // Pre-fill from saved preferences after login
+  useEffect(() => {
+    if (state.historyTags.length > 0) {
+      setMood(state.historyTags[0]);
+    }
+    if (state.budget.total > 0) {
+      setBudget(state.budget.total);
+    }
+  }, [state.historyTags, state.budget.total]);
 
   // Auto-run if URL contains params (from Home page)
   useEffect(() => {

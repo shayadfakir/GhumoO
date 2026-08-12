@@ -6,6 +6,7 @@ import path from "node:path";
 import { ENV } from "./config/env.js";
 import { authRouter } from "./routes/auth.js";
 import { appRouter } from "./routes/app.js";
+import { tripsRouter } from "./routes/trips.js";
 import { ensureSeedData } from "./data/seed.js";
 
 const app = express();
@@ -29,6 +30,7 @@ app.get("/health", (_req, res) => {
 
 app.use(authRouter);
 app.use("/uploads", express.static(path.resolve(process.cwd(), "server", "uploads")));
+app.use("/trips", tripsRouter);
 app.use(appRouter);
 
 async function start() {

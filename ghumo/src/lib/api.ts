@@ -69,6 +69,173 @@ export function clearToken() {
   localStorage.removeItem("access_token");
 }
 
+// -----------------------------
+// Catalog API
+// -----------------------------
+export type CatalogPlace = {
+  id: number;
+  name: string;
+  destination?: string;
+  description: string;
+  tags: string[];
+  popularity: number;
+  avgCostPerPerson: number;
+  budget: number;
+  durationDays: number;
+  avg_time_mins: number;
+  region?: string;
+  image?: string;
+  coordinates?: { lat: number; lng: number } | null;
+};
+
+export async function getCatalog(): Promise<CatalogPlace[]> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/catalog`, {
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || `Failed to fetch catalog (${res.status})`);
+  }
+  return (await res.json()) as CatalogPlace[];
+}
+
+// -----------------------------
+// Trips API
+// -----------------------------
+export type TripRecord = {
+  id: string;
+  userId: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+  travelers: number;
+  budget: number;
+  preferences: string[];
+  status: "planned" | "booked" | "completed" | "cancelled";
+  image?: string;
+  createdAt: string;
+  updatedAt?: string;
+};
+
+export type CreateTripInput = {
+  destination: string;
+  startDate: string;
+  endDate: string;
+  travelers: number;
+  budget: number;
+  preferences: string[];
+  status?: TripRecord["status"];
+  image?: string;
+};
+
+export type UpdateTripInput = Partial<CreateTripInput>;
+
+async function tripsRequest(path: string, init?: RequestInit) {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/trips${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeader(),
+        ...(init?.headers || {}),
+      },
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || `Trips request failed (${res.status})`);
+  }
+  return res;
+}
+
+export async function listTrips(): Promise<TripRecord[]> {
+  const res = await tripsRequest("");
+  return (await res.json()) as TripRecord[];
+}
+
+export async function createTrip(input: CreateTripInput): Promise<TripRecord> {
+  const res = await tripsRequest("", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  return (await res.json()) as TripRecord;
+}
+
+export async function updateTripApi(id: string, input: UpdateTripInput): Promise<TripRecord> {
+  const res = await tripsRequest(`/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
+  return (await res.json()) as TripRecord;
+}
+
+export async function deleteTripApi(id: string): Promise<void> {
+  await tripsRequest(`/${id}`, { method: "DELETE" });
+}
+
+// -----------------------------
+// Preferences API
+// -----------------------------
+export type UserPreferences = {
+  username: string;
+  history_tags: string[];
+  hotel_style: string | null;
+};
+
+export async function getPreferences(): Promise<UserPreferences> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/preferences`, {
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeader(),
+      },
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || `Failed to load preferences (${res.status})`);
+  }
+  return (await res.json()) as UserPreferences;
+}
+
+export async function savePreferences(input: {
+  history_tags?: string[];
+  hotel_style?: string | null;
+}): Promise<UserPreferences> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/preferences`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(input),
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(msg || `Failed to save preferences (${res.status})`);
+  }
+  return (await res.json()) as UserPreferences;
+}
+
 export type RecommendItem = {
   id: number;
   name: string;

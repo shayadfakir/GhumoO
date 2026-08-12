@@ -5,6 +5,23 @@ import { useApp } from '../context/AppContext';
 import toast from 'react-hot-toast';
 import { getRecommendations, isLoggedIn, type RecommendItem } from '@/lib/api';
 
+const travelPreferences = [
+  'Adventure', 'Nature', 'Culture', 'Beach', 'Mountains', 'History',
+  'Food', 'Photography', 'Wildlife', 'Spiritual', 'Luxury', 'Budget'
+];
+
+function buildHistoryTags(mood: string, prefs: string[]): string[] {
+  const tags = new Set<string>();
+  mood
+    .trim()
+    .toLowerCase()
+    .split(/[\s,]+/)
+    .filter(Boolean)
+    .forEach((t) => tags.add(t));
+  prefs.forEach((p) => tags.add(p.toLowerCase()));
+  return [...tags];
+}
+
 const TripPlanner: React.FC = () => {
   const { state, actions } = useApp();
   const navigate = useNavigate();
@@ -18,7 +35,7 @@ const TripPlanner: React.FC = () => {
     preferences: state.preferences,
     tripType: 'leisure'
   });
-  const [mood, setMood] = useState<string>('nature');
+  const [mood, setMood] = useState<string>(state.historyTags[0] || 'nature');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiResults, setAiResults] = useState<RecommendItem[]>([]);
@@ -38,6 +55,36 @@ const TripPlanner: React.FC = () => {
     const total = travCats.aloneActive ? 1 : (travCats.adults + travCats.seniors + travCats.children);
     setTripData((prev) => ({ ...prev, travelers: Math.max(1, total) }));
   }, [travCats]);
+
+  // Pre-fill mood & preferences from saved history tags (after login)
+  useEffect(() => {
+    if (state.historyTags.length === 0) return;
+    setMood(state.historyTags[0]);
+    const prefLabels = travelPreferences.filter((p) =>
+      state.historyTags.includes(p.toLowerCase())
+    );
+    if (prefLabels.length > 0) {
+      setTripData((prev) => ({ ...prev, preferences: prefLabels }));
+    }
+  }, [state.historyTags]);
+
+  // Sync mood + preference tags to backend when logged in
+  useEffect(() => {
+    if (!isLoggedIn()) return;
+    const tags = buildHistoryTags(mood, tripData.preferences);
+    if (tags.length === 0) return;
+    const timer = setTimeout(() => {
+      actions.syncHistoryTags(tags);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [mood, tripData.preferences, actions]);
+
+  // Keep global budget in sync for recommendation defaults
+  useEffect(() => {
+    if (tripData.budget > 0) {
+      actions.setBudget({ total: tripData.budget });
+    }
+  }, [tripData.budget, actions]);
 
   const steps = [
     { id: 1, title: 'Destination', icon: 'fas fa-map-marker-alt' },
@@ -73,11 +120,6 @@ const TripPlanner: React.FC = () => {
     'Andaman', 'Sikkim', 'Uttarakhand', 'Tamil Nadu', 'Karnataka', 'Meghalaya'
   ];
 
-  const travelPreferences = [
-    'Adventure', 'Nature', 'Culture', 'Beach', 'Mountains', 'History',
-    'Food', 'Photography', 'Wildlife', 'Spiritual', 'Luxury', 'Budget'
-  ];
-
   const handleNext = () => {
     if (currentStep < steps.length) {
       setCurrentStep(currentStep + 1);
@@ -90,7 +132,7 @@ const TripPlanner: React.FC = () => {
     }
   };
 
-  const handleSaveTrip = () => {
+  const handleSaveTrip = async () => {
     // Provide safe defaults so filling everything is NOT compulsory
     const today = new Date();
     const defaultStart = (tripData.startDate && !Number.isNaN(Date.parse(tripData.startDate)))
@@ -104,23 +146,22 @@ const TripPlanner: React.FC = () => {
     const defaultBudget = tripData.budget && tripData.budget > 0 ? tripData.budget : 10000;
     const defaultPrefs = Array.isArray(tripData.preferences) ? tripData.preferences : [];
 
-    const newTrip = {
-      id: Date.now(),
-      destination: defaultDestination,
-      startDate: defaultStart,
-      endDate: defaultEnd,
-      travelers: defaultTravelers,
-      budget: defaultBudget,
-      preferences: defaultPrefs,
-      tripType: tripData.tripType,
-      createdAt: new Date().toISOString(),
-      status: 'planned' as const,
-      image: `https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop`
-    };
-
-    actions.addTrip(newTrip);
-    toast.success('Trip saved successfully!');
-    navigate('/trip-results', { state: { trip: newTrip } });
+    try {
+      const newTrip = await actions.addTrip({
+        destination: defaultDestination,
+        startDate: defaultStart,
+        endDate: defaultEnd,
+        travelers: defaultTravelers,
+        budget: defaultBudget,
+        preferences: defaultPrefs,
+        status: 'planned',
+        image: `https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop`,
+      });
+      toast.success('Trip saved successfully!');
+      navigate('/trip-results', { state: { trip: newTrip } });
+    } catch (err: unknown) {
+      toast.error((err as Error)?.message || 'Failed to save trip');
+    }
   };
 
   // Make all steps optional to reduce friction

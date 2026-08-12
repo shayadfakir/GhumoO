@@ -25,6 +25,8 @@ const LoginPage: React.FC = () => {
         email: `${username.trim()}@example.com`,
         type: "Traveler",
       });
+      await actions.fetchTrips();
+      await actions.fetchPreferences();
       navigate("/", { replace: true });
     } catch (err: any) {
       setError(err?.message || "Login failed");

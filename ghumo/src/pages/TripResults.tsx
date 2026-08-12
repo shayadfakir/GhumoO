@@ -75,10 +75,13 @@ const TripResults: React.FC = () => {
     { category: 'Activities', amount: Math.round(trip.budget * 0.1), icon: 'fas fa-ticket-alt' }
   ];
 
-  const handleBookTrip = () => {
-    const updatedTrip = { ...trip, status: 'booked' as const };
-    actions.updateTrip(trip.id, { status: 'booked' });
-    toast.success('Trip booked successfully! 🎉');
+  const handleBookTrip = async () => {
+    try {
+      await actions.updateTrip(trip.id, { status: 'booked' });
+      toast.success('Trip booked successfully! 🎉');
+    } catch (err: unknown) {
+      toast.error((err as Error)?.message || 'Failed to book trip');
+    }
   };
 
   const handleSaveTrip = () => {

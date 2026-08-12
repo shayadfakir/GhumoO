@@ -1,0 +1,120 @@
+import { Router } from "express";
+
+import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
+import { TripModel, type TripStatus } from "../models/Trip.js";
+
+export const tripsRouter = Router();
+
+const VALID_STATUSES: TripStatus[] = ["planned", "booked", "completed", "cancelled"];
+
+function serializeTrip(doc: {
+  _id: unknown;
+  userId: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+  travelers: number;
+  budget: number;
+  preferences: string[];
+  status: TripStatus;
+  image?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}) {
+  return {
+    id: String(doc._id),
+    userId: doc.userId,
+    destination: doc.destination,
+    startDate: doc.startDate,
+    endDate: doc.endDate,
+    travelers: doc.travelers,
+    budget: doc.budget,
+    preferences: doc.preferences || [],
+    status: doc.status,
+    image: doc.image || "",
+    createdAt: doc.createdAt?.toISOString() || new Date().toISOString(),
+    updatedAt: doc.updatedAt?.toISOString()
+  };
+}
+
+tripsRouter.get("/", requireAuth, async (req: AuthedRequest, res) => {
+  const userId = req.user?.username;
+  if (!userId) return res.status(401).send("Unauthorized");
+
+  const trips = await TripModel.find({ userId }).sort({ createdAt: -1 }).lean();
+  res.json(trips.map(serializeTrip));
+});
+
+tripsRouter.post("/", requireAuth, async (req: AuthedRequest, res) => {
+  const userId = req.user?.username;
+  if (!userId) return res.status(401).send("Unauthorized");
+
+  const destination = String(req.body?.destination || "").trim();
+  if (!destination) return res.status(400).send("destination is required");
+
+  const startDate = String(req.body?.startDate || "").trim();
+  const endDate = String(req.body?.endDate || "").trim();
+  if (!startDate || !endDate) return res.status(400).send("startDate and endDate are required");
+
+  const status = String(req.body?.status || "planned") as TripStatus;
+  if (!VALID_STATUSES.includes(status)) return res.status(400).send("invalid status");
+
+  const preferences = Array.isArray(req.body?.preferences)
+    ? req.body.preferences.map((p: unknown) => String(p))
+    : [];
+
+  const saved = await TripModel.create({
+    userId,
+    destination,
+    startDate,
+    endDate,
+    travelers: Math.max(1, Number(req.body?.travelers) || 1),
+    budget: Math.max(0, Number(req.body?.budget) || 0),
+    preferences,
+    status,
+    image: req.body?.image ? String(req.body.image) : ""
+  });
+
+  res.status(201).json(serializeTrip(saved.toObject()));
+});
+
+tripsRouter.put("/:id", requireAuth, async (req: AuthedRequest, res) => {
+  const userId = req.user?.username;
+  if (!userId) return res.status(401).send("Unauthorized");
+
+  const update: Record<string, unknown> = {};
+  if (req.body?.destination !== undefined) update.destination = String(req.body.destination);
+  if (req.body?.startDate !== undefined) update.startDate = String(req.body.startDate);
+  if (req.body?.endDate !== undefined) update.endDate = String(req.body.endDate);
+  if (req.body?.travelers !== undefined) update.travelers = Math.max(1, Number(req.body.travelers));
+  if (req.body?.budget !== undefined) update.budget = Math.max(0, Number(req.body.budget));
+  if (req.body?.preferences !== undefined) {
+    update.preferences = Array.isArray(req.body.preferences)
+      ? req.body.preferences.map((p: unknown) => String(p))
+      : [];
+  }
+  if (req.body?.status !== undefined) {
+    const status = String(req.body.status) as TripStatus;
+    if (!VALID_STATUSES.includes(status)) return res.status(400).send("invalid status");
+    update.status = status;
+  }
+  if (req.body?.image !== undefined) update.image = String(req.body.image);
+
+  const updated = await TripModel.findOneAndUpdate(
+    { _id: req.params.id, userId },
+    { $set: update },
+    { new: true }
+  ).lean();
+
+  if (!updated) return res.status(404).send("Trip not found");
+  res.json(serializeTrip(updated));
+});
+
+tripsRouter.delete("/:id", requireAuth, async (req: AuthedRequest, res) => {
+  const userId = req.user?.username;
+  if (!userId) return res.status(401).send("Unauthorized");
+
+  const deleted = await TripModel.findOneAndDelete({ _id: req.params.id, userId }).lean();
+  if (!deleted) return res.status(404).send("Trip not found");
+  res.json({ ok: true, id: String(deleted._id) });
+});
