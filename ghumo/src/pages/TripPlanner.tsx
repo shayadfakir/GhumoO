@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import toast from 'react-hot-toast';
+import { toast } from '@/components/ui/sonner';
 import { getRecommendations, isLoggedIn, type RecommendItem } from '@/lib/api';
 
 const travelPreferences = [
@@ -518,7 +518,7 @@ const TripPlanner: React.FC = () => {
                         const data = await getRecommendations({ mood, budget: tripData.budget });
                         setAiResults(data.items);
                         if (data.items.length === 0) {
-                          toast("No matches for the given mood/budget.");
+                          toast.info("No matches for the given mood/budget.");
                         }
                       } catch (err: any) {
                         const msg = err?.message || 'Failed to fetch recommendations';

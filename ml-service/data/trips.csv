@@ -1,0 +1,3001 @@
+trip_id,region,duration_days,travelers,month,hotel_style,avg_place_cost,actual_cost
+1,Goa,11,4,6,standard,4515.0,120335.78
+2,Punjab,8,6,9,luxury,3125.61,234080.78
+3,West Bengal,7,4,5,budget,3106.91,58002.05
+4,Andaman,8,3,6,budget,4570.48,73798.61
+5,Uttarakhand,9,1,10,premium,4138.47,52059.35
+6,Himachal Pradesh,10,5,10,budget,3490.8,149598.83
+7,Tamil Nadu,10,6,9,standard,2691.43,131592.58
+8,Andaman,2,3,10,budget,3321.97,19700.87
+9,Uttar Pradesh,10,6,6,budget,3094.48,99134.16
+10,West Bengal,11,5,6,luxury,2622.33,239596.88
+11,Uttarakhand,10,4,2,luxury,2115.46,206848.24
+12,Kerala,11,4,6,premium,4362.79,187705.98
+13,Maharashtra,8,1,2,budget,3270.07,19468.87
+14,Goa,12,4,1,luxury,4348.35,414765.92
+15,Goa,8,5,4,premium,3821.67,238021.25
+16,Rajasthan,4,3,12,luxury,2764.02,79946.06
+17,Punjab,4,6,4,standard,2724.81,62309.33
+18,Ladakh,14,4,5,standard,5714.16,264435.02
+19,Goa,2,5,9,premium,3088.98,43186.95
+20,Maharashtra,14,1,6,premium,2834.47,48198.86
+21,Uttarakhand,5,5,8,premium,2284.06,70307.69
+22,Himachal Pradesh,5,6,5,luxury,4045.3,237437.34
+23,Uttarakhand,11,2,9,luxury,2671.71,112779.9
+24,Karnataka,7,6,2,standard,2609.13,110110.05
+25,West Bengal,9,4,3,standard,3323.6,102654.33
+26,Punjab,10,3,4,premium,2772.17,119054.52
+27,Ladakh,2,5,5,luxury,4706.07,94399.9
+28,Rajasthan,10,1,3,premium,2622.13,42626.99
+29,Andaman,9,3,5,premium,3007.04,139826.41
+30,Uttar Pradesh,7,5,1,budget,2705.72,80986.11
+31,Karnataka,14,1,7,premium,2749.34,49141.27
+32,Maharashtra,8,4,11,standard,2002.36,86258.99
+33,Rajasthan,13,4,2,standard,2483.21,133020.47
+34,Uttar Pradesh,2,2,3,premium,3143.13,17552.99
+35,Himachal Pradesh,2,4,11,luxury,2469.04,67715.19
+36,Kerala,5,5,6,luxury,3226.99,145742.89
+37,Ladakh,5,4,7,luxury,6098.54,188529.76
+38,Uttarakhand,5,3,12,luxury,3972.52,139040.01
+39,West Bengal,13,2,11,budget,2487.11,55419.41
+40,Maharashtra,5,4,5,standard,2145.15,49440.66
+41,Himachal Pradesh,4,1,12,luxury,2672.16,35504.84
+42,Uttarakhand,11,2,5,premium,3936.58,112461.38
+43,Uttarakhand,5,6,10,standard,3151.56,91932.58
+44,Andaman,14,1,3,budget,3327.56,41428.01
+45,Uttarakhand,8,6,9,luxury,2519.53,228316.01
+46,Uttar Pradesh,1,5,2,premium,2058.53,14779.56
+47,Andaman,5,1,6,premium,5749.53,31595.58
+48,Ladakh,7,1,8,premium,5147.02,48077.65
+49,Tamil Nadu,6,1,12,budget,3924.04,17731.17
+50,Uttar Pradesh,7,3,8,luxury,1852.46,93584.1
+51,Uttarakhand,12,2,10,standard,3214.62,76246.51
+52,Uttarakhand,14,6,10,premium,2966.4,342111.85
+53,Goa,10,6,11,standard,3319.25,186702.15
+54,Karnataka,14,5,11,luxury,2398.45,367222.29
+55,Maharashtra,9,3,2,budget,2568.26,50841.24
+56,West Bengal,13,6,8,budget,2428.12,118149.31
+57,Karnataka,2,4,1,premium,2548.97,30704.96
+58,Rajasthan,7,4,7,premium,3121.73,107534.14
+59,Andaman,8,5,11,luxury,3067.82,412899.5
+60,Punjab,4,2,8,premium,2478.46,23801.42
+61,Rajasthan,6,6,7,luxury,4106.95,215676.63
+62,Goa,6,6,9,budget,4903.91,100512.26
+63,Uttarakhand,14,2,10,premium,3449.21,142363.33
+64,West Bengal,11,1,10,premium,2861.88,56848.25
+65,West Bengal,7,5,5,premium,2393.62,107866.12
+66,Ladakh,7,3,2,standard,3882.6,100567.04
+67,Tamil Nadu,5,3,5,budget,2632.66,31157.86
+68,Ladakh,10,6,11,standard,4184.34,326939.35
+69,Maharashtra,10,2,10,premium,3200.52,91499.25
+70,Maharashtra,3,5,1,budget,3321.8,31771.75
+71,Andaman,9,4,2,premium,3188.41,211069.02
+72,Tamil Nadu,14,6,3,luxury,3235.17,537559.62
+73,Andaman,12,6,12,budget,4674.82,281056.74
+74,Uttarakhand,2,4,1,premium,3078.57,35030.53
+75,Tamil Nadu,11,6,10,premium,3247.17,281993.95
+76,Maharashtra,12,1,10,budget,2131.91,26630.67
+77,Tamil Nadu,6,6,10,budget,2707.28,78302.12
+78,Ladakh,12,5,8,standard,4297.2,235237.63
+79,Andaman,3,1,12,premium,4066.96,23435.11
+80,Karnataka,14,6,5,luxury,3210.23,464897.99
+81,Ladakh,14,1,9,luxury,3523.21,129958.0
+82,Andaman,2,1,6,premium,4957.12,13369.89
+83,Tamil Nadu,12,3,4,luxury,2927.9,242521.07
+84,Karnataka,8,6,9,luxury,2409.98,191624.62
+85,Rajasthan,13,5,4,luxury,2478.38,399989.49
+86,West Bengal,9,1,9,luxury,1944.81,39987.81
+87,Karnataka,3,6,10,luxury,4146.08,142288.64
+88,Kerala,13,1,1,budget,2576.56,26542.28
+89,Andaman,12,6,3,standard,3108.26,287702.99
+90,Punjab,2,5,11,premium,3216.47,40291.59
+91,Goa,2,5,7,premium,4335.83,43299.29
+92,Tamil Nadu,7,1,10,premium,2421.87,30441.25
+93,Goa,10,4,12,premium,2804.97,197851.64
+94,Uttar Pradesh,1,1,3,luxury,3111.43,6895.45
+95,Himachal Pradesh,2,5,3,standard,3471.37,38059.65
+96,Andaman,13,4,6,budget,5721.31,146630.5
+97,Maharashtra,10,2,8,standard,2250.94,44333.77
+98,Andaman,10,3,11,standard,3290.5,131605.14
+99,Goa,5,4,6,luxury,4348.11,136986.35
+100,Uttar Pradesh,3,3,11,budget,2890.72,17540.65
+101,Punjab,1,2,6,standard,2144.79,3580.26
+102,Maharashtra,5,4,8,premium,3229.98,73341.83
+103,Ladakh,5,2,10,standard,4508.97,69694.57
+104,Uttar Pradesh,14,4,10,premium,3433.25,268906.22
+105,Punjab,8,5,7,standard,2300.29,71151.53
+106,West Bengal,6,3,1,budget,2026.19,35078.0
+107,West Bengal,1,1,4,premium,2216.96,4333.55
+108,Himachal Pradesh,1,5,11,budget,4348.67,18367.84
+109,Tamil Nadu,3,2,8,premium,2770.79,20752.11
+110,Goa,2,6,6,luxury,3487.16,71541.16
+111,Goa,10,5,5,luxury,2688.54,314984.9
+112,Ladakh,11,4,6,budget,3672.61,140862.19
+113,Andaman,8,2,11,luxury,3356.29,149371.72
+114,Andaman,5,1,11,luxury,4215.31,53172.42
+115,Uttarakhand,3,2,11,luxury,2588.99,39981.12
+116,Rajasthan,3,3,12,premium,3344.97,45520.2
+117,Uttarakhand,4,6,11,luxury,3463.21,153358.17
+118,Ladakh,12,5,8,budget,4304.82,192034.08
+119,Andaman,12,2,6,premium,5444.93,151387.37
+120,Tamil Nadu,5,4,2,luxury,2721.4,101753.72
+121,Rajasthan,6,6,12,premium,2637.61,174142.39
+122,Ladakh,5,2,4,budget,6071.5,48691.33
+123,Goa,9,4,1,standard,4530.07,146546.46
+124,Uttarakhand,10,6,10,premium,3102.76,262785.34
+125,Ladakh,13,4,9,standard,5613.32,281847.38
+126,Andaman,8,5,10,standard,4566.13,233653.75
+127,Goa,14,1,4,luxury,4654.96,133121.75
+128,Tamil Nadu,1,1,4,budget,3608.01,3000.0
+129,Punjab,14,6,6,standard,2470.26,149020.33
+130,Andaman,10,1,3,premium,5298.06,91448.71
+131,Uttarakhand,1,1,5,luxury,2329.49,5484.37
+132,Rajasthan,11,5,8,luxury,4178.62,305629.03
+133,Karnataka,12,3,1,luxury,3519.52,239267.52
+134,Uttarakhand,7,1,12,premium,3522.3,40887.87
+135,Tamil Nadu,6,5,11,premium,2512.45,94721.42
+136,Ladakh,8,3,10,luxury,4091.67,263980.12
+137,Goa,4,4,11,luxury,2885.6,120707.7
+138,Kerala,7,5,6,luxury,4896.92,235335.21
+139,West Bengal,6,4,2,budget,3775.43,47623.23
+140,Uttar Pradesh,11,4,1,standard,3485.84,147089.82
+141,Himachal Pradesh,2,1,5,budget,2860.71,4528.69
+142,Rajasthan,14,4,11,standard,3181.66,157248.83
+143,Andaman,11,4,7,luxury,5577.17,348326.97
+144,Uttarakhand,13,6,4,premium,3658.87,390536.45
+145,Ladakh,10,1,4,luxury,4165.85,133440.81
+146,Uttarakhand,1,4,4,luxury,3746.03,30925.51
+147,Punjab,7,6,12,premium,3175.62,173102.83
+148,Ladakh,4,5,6,budget,4920.84,56510.36
+149,Himachal Pradesh,14,5,7,luxury,2465.31,380935.95
+150,Karnataka,5,1,1,budget,2312.2,10018.91
+151,Uttarakhand,8,5,4,budget,2334.36,81289.9
+152,Rajasthan,11,1,11,premium,2703.73,54559.45
+153,Maharashtra,6,2,5,budget,2179.66,19274.28
+154,Rajasthan,3,1,2,premium,3336.48,12412.66
+155,Karnataka,7,4,10,standard,2734.96,95331.51
+156,West Bengal,9,2,11,standard,3181.36,62886.93
+157,Tamil Nadu,5,2,12,standard,2965.36,35502.01
+158,Rajasthan,3,1,8,budget,2549.58,6018.31
+159,Goa,1,6,3,luxury,2954.27,33586.09
+160,Rajasthan,7,2,2,premium,3562.04,56657.2
+161,Maharashtra,1,2,11,premium,2278.98,7742.18
+162,Ladakh,14,6,4,standard,6044.2,563373.92
+163,Punjab,14,1,5,premium,2307.2,48920.74
+164,West Bengal,2,4,4,budget,2672.51,17695.34
+165,West Bengal,2,6,1,premium,1925.97,36127.16
+166,Himachal Pradesh,10,5,11,premium,4137.82,303870.42
+167,Goa,9,2,2,luxury,4503.63,156537.07
+168,Goa,12,4,2,luxury,2670.66,304969.47
+169,Uttar Pradesh,14,4,8,standard,3453.09,139601.0
+170,Goa,6,4,2,premium,3386.68,109391.05
+171,Karnataka,9,1,4,standard,3984.65,34914.71
+172,Ladakh,1,4,2,budget,5902.75,14675.47
+173,Kerala,8,4,5,luxury,4228.14,245921.4
+174,Ladakh,4,5,9,luxury,4470.71,179355.21
+175,Rajasthan,12,3,7,standard,2450.72,88306.34
+176,Karnataka,10,3,2,premium,2494.14,106190.27
+177,Uttarakhand,3,5,3,luxury,4016.42,96017.12
+178,Punjab,5,3,11,premium,3287.14,65033.15
+179,Karnataka,8,1,9,premium,3869.02,42719.31
+180,Tamil Nadu,7,1,10,luxury,3787.11,51782.56
+181,Maharashtra,2,1,3,standard,2005.35,6079.63
+182,Tamil Nadu,14,3,10,premium,3831.77,223159.03
+183,Ladakh,5,3,8,premium,4438.79,92084.6
+184,Uttar Pradesh,8,3,1,budget,2506.51,46951.21
+185,Tamil Nadu,2,2,2,standard,2719.14,11578.78
+186,Ladakh,11,2,3,budget,5523.54,95090.73
+187,Maharashtra,3,6,3,standard,2878.1,48320.6
+188,Maharashtra,2,1,1,standard,3840.29,6897.67
+189,Ladakh,7,6,2,budget,4078.54,137870.05
+190,Uttarakhand,11,6,2,luxury,4162.97,389443.4
+191,Uttar Pradesh,2,3,2,luxury,2826.27,25868.27
+192,Uttarakhand,12,6,9,premium,3238.97,262359.55
+193,Goa,4,3,2,budget,4214.05,31731.81
+194,Punjab,11,2,11,standard,2458.5,59027.16
+195,Rajasthan,11,1,3,premium,2510.27,48878.91
+196,Andaman,11,1,5,standard,5428.65,56264.73
+197,Rajasthan,7,2,3,luxury,4146.99,125157.95
+198,Tamil Nadu,8,4,9,budget,2526.94,56155.01
+199,Rajasthan,14,1,11,budget,3399.56,43718.62
+200,West Bengal,7,4,5,premium,2711.32,97094.95
+201,Himachal Pradesh,2,2,12,budget,4648.63,15965.25
+202,Maharashtra,14,2,2,standard,2018.91,71475.08
+203,Kerala,13,1,4,luxury,3589.28,110750.21
+204,Uttar Pradesh,8,4,8,budget,3619.26,62984.08
+205,West Bengal,11,3,6,luxury,3630.06,158283.34
+206,Goa,8,1,12,standard,4773.26,47984.63
+207,Rajasthan,11,4,10,luxury,4309.27,334437.95
+208,Kerala,5,4,10,budget,4883.75,64436.31
+209,Punjab,1,3,6,luxury,2016.57,11512.8
+210,Goa,7,3,2,luxury,3508.96,140905.5
+211,Tamil Nadu,7,2,8,premium,2989.75,54319.5
+212,Uttar Pradesh,8,3,7,budget,3054.13,43463.92
+213,Uttar Pradesh,1,6,6,standard,3184.31,13470.04
+214,Punjab,7,4,10,premium,2279.34,115952.12
+215,Tamil Nadu,6,5,9,standard,3170.49,82261.9
+216,Karnataka,9,4,9,luxury,3079.88,204368.6
+217,Karnataka,5,5,5,standard,2443.0,61574.45
+218,Karnataka,5,5,2,premium,3608.51,111894.6
+219,Punjab,5,5,3,budget,3256.1,47435.88
+220,West Bengal,13,5,3,budget,2410.04,118475.65
+221,Uttarakhand,4,2,9,luxury,2525.3,45496.11
+222,Punjab,8,5,10,luxury,2817.61,230438.55
+223,Himachal Pradesh,9,1,4,premium,3331.23,58751.76
+224,Andaman,8,3,9,luxury,4734.07,241734.55
+225,Punjab,12,2,4,luxury,2607.19,141390.37
+226,Uttar Pradesh,12,3,10,budget,3481.06,92225.35
+227,Himachal Pradesh,12,6,12,budget,4199.91,296405.02
+228,Tamil Nadu,9,3,9,budget,3338.98,58471.62
+229,Uttarakhand,4,3,8,standard,2559.6,27696.91
+230,Karnataka,5,6,7,budget,2186.29,42832.45
+231,Karnataka,12,1,11,budget,3850.31,30997.96
+232,Goa,2,3,6,luxury,3172.29,36438.44
+233,Rajasthan,6,3,8,luxury,4437.04,123779.3
+234,Andaman,14,1,8,luxury,3735.66,119364.69
+235,Karnataka,2,5,10,premium,3088.99,44233.85
+236,Kerala,4,4,4,premium,4049.08,85335.14
+237,Rajasthan,14,1,7,budget,3870.37,34875.66
+238,Goa,5,2,4,standard,3789.91,43430.35
+239,Himachal Pradesh,10,5,5,standard,4360.45,210241.15
+240,West Bengal,6,2,3,premium,3404.63,50183.91
+241,Kerala,13,2,2,premium,2685.43,111848.78
+242,Punjab,5,4,4,budget,1842.41,34260.01
+243,Goa,7,6,10,budget,4395.01,148047.25
+244,Rajasthan,5,2,1,budget,4168.19,25918.3
+245,Uttar Pradesh,8,3,10,budget,2537.96,55793.52
+246,Goa,9,2,4,luxury,4001.12,160639.35
+247,Tamil Nadu,7,2,5,standard,2453.01,35038.07
+248,Kerala,14,1,10,budget,2881.91,42075.56
+249,Rajasthan,12,1,5,premium,2547.35,45883.34
+250,Andaman,3,3,12,standard,5512.75,46531.91
+251,Karnataka,3,4,3,standard,2797.31,31245.5
+252,Ladakh,1,4,9,premium,5759.92,28746.84
+253,Maharashtra,1,6,8,standard,2469.96,11594.02
+254,Maharashtra,4,5,2,luxury,3060.0,111573.59
+255,Tamil Nadu,4,1,7,budget,3175.11,7471.8
+256,Himachal Pradesh,12,1,5,budget,2885.22,32605.68
+257,West Bengal,3,6,11,budget,2789.81,35076.46
+258,Maharashtra,7,1,5,budget,3108.11,13216.66
+259,Uttarakhand,10,1,3,luxury,2534.67,60829.1
+260,Goa,8,2,1,budget,4948.35,50171.01
+261,Himachal Pradesh,6,2,1,premium,3010.24,62978.25
+262,Himachal Pradesh,12,6,1,luxury,2617.6,397183.42
+263,Karnataka,9,3,2,budget,3806.77,72543.51
+264,Punjab,10,4,2,luxury,1827.31,177885.57
+265,Rajasthan,5,3,12,budget,4045.87,43902.8
+266,Uttar Pradesh,12,6,4,standard,2718.48,153871.57
+267,Andaman,6,5,5,luxury,3316.47,239043.61
+268,Uttar Pradesh,14,1,10,luxury,2892.58,104796.84
+269,Ladakh,6,3,6,luxury,6069.32,183888.12
+270,Ladakh,11,2,4,standard,4938.99,130164.26
+271,Himachal Pradesh,8,3,4,luxury,3281.05,187968.96
+272,Himachal Pradesh,8,5,12,standard,2890.6,155025.76
+273,Maharashtra,4,4,10,luxury,3130.89,110404.49
+274,Andaman,14,1,8,luxury,4093.91,122382.97
+275,Andaman,1,4,1,luxury,4594.24,42356.99
+276,Ladakh,3,6,3,standard,4617.14,85843.65
+277,Andaman,5,6,11,luxury,4601.33,285352.52
+278,Himachal Pradesh,7,5,2,standard,3656.84,113867.94
+279,West Bengal,12,6,3,luxury,3549.7,369076.49
+280,Uttar Pradesh,6,5,7,standard,2847.19,51634.62
+281,Tamil Nadu,9,6,6,luxury,2877.77,221997.54
+282,Himachal Pradesh,13,5,3,luxury,3056.87,548389.09
+283,Rajasthan,1,6,7,premium,3785.88,21915.81
+284,Maharashtra,9,5,2,standard,3172.68,122391.82
+285,Uttar Pradesh,7,6,7,luxury,2074.12,171004.22
+286,Kerala,7,3,3,budget,4770.93,67221.98
+287,Kerala,12,3,12,budget,4046.59,140304.92
+288,Goa,13,4,5,standard,3806.66,179880.97
+289,Kerala,8,3,12,standard,2548.98,79127.07
+290,Andaman,8,2,7,luxury,3072.64,112022.99
+291,Punjab,2,2,1,budget,2022.58,6807.07
+292,West Bengal,1,6,11,premium,2640.77,21833.39
+293,Andaman,1,2,12,standard,3496.73,9166.1
+294,Himachal Pradesh,3,1,9,luxury,4064.67,27455.68
+295,Ladakh,12,3,12,premium,5656.73,343772.19
+296,Goa,14,6,3,luxury,4534.87,533674.97
+297,Karnataka,7,6,5,standard,3019.57,118323.32
+298,Himachal Pradesh,11,1,7,luxury,3441.65,91159.26
+299,Goa,1,2,2,luxury,5255.46,19122.58
+300,Kerala,6,4,8,luxury,4844.12,188525.03
+301,Uttar Pradesh,1,3,2,luxury,2175.13,15217.9
+302,Rajasthan,6,6,4,premium,3642.22,182052.28
+303,Maharashtra,12,6,8,premium,3819.73,298947.5
+304,Punjab,2,1,6,budget,2516.22,3445.17
+305,Punjab,6,2,10,budget,2069.92,25884.1
+306,Uttar Pradesh,3,4,3,premium,2611.26,48619.85
+307,Tamil Nadu,11,6,3,premium,2411.44,226837.37
+308,Andaman,9,3,7,premium,4434.09,120898.44
+309,Goa,7,4,6,luxury,2837.76,138342.98
+310,Karnataka,4,2,9,premium,2280.31,34804.67
+311,Rajasthan,7,3,11,standard,2375.14,64610.6
+312,Maharashtra,11,4,9,luxury,2799.21,225244.45
+313,Kerala,12,5,8,standard,4073.2,196705.52
+314,Himachal Pradesh,14,6,9,standard,3391.69,277840.05
+315,Rajasthan,11,3,6,premium,3909.26,137167.59
+316,Kerala,6,2,5,premium,4280.81,61124.22
+317,Tamil Nadu,4,4,2,budget,2343.48,33423.73
+318,Andaman,6,2,4,premium,5535.51,112018.52
+319,West Bengal,3,5,5,luxury,2168.64,67225.53
+320,Maharashtra,4,2,5,budget,3038.47,14772.11
+321,Goa,1,3,6,budget,4649.65,8031.61
+322,West Bengal,3,3,6,luxury,2345.02,42878.77
+323,Kerala,3,2,6,standard,3040.27,16318.54
+324,Karnataka,3,2,3,standard,2454.03,18527.56
+325,Tamil Nadu,5,6,5,luxury,3579.21,159179.1
+326,Uttarakhand,6,3,8,premium,3921.06,68466.39
+327,Maharashtra,9,3,11,luxury,3511.24,200824.29
+328,Punjab,11,1,9,budget,2585.1,20876.3
+329,Maharashtra,6,3,7,luxury,3599.76,115901.9
+330,Uttar Pradesh,10,2,3,luxury,3363.06,120486.16
+331,Ladakh,13,1,11,budget,4415.23,58743.41
+332,Himachal Pradesh,9,6,6,standard,3705.66,163570.31
+333,Kerala,3,5,1,premium,3437.06,63501.57
+334,Andaman,1,5,9,budget,3455.86,14222.41
+335,Punjab,13,5,2,standard,3175.33,151690.23
+336,Ladakh,14,2,5,luxury,3983.48,227873.71
+337,Tamil Nadu,4,5,10,premium,2797.99,75703.74
+338,West Bengal,12,2,9,budget,2969.51,38705.72
+339,Punjab,1,2,3,luxury,3167.4,11688.15
+340,Maharashtra,2,3,5,premium,2688.22,23218.31
+341,Kerala,3,4,5,standard,4561.45,41361.0
+342,Maharashtra,11,5,2,luxury,2767.21,296957.87
+343,Uttarakhand,13,1,3,luxury,3684.6,106373.35
+344,Tamil Nadu,6,3,2,budget,2406.31,38074.69
+345,Uttarakhand,5,2,10,budget,3785.71,28851.69
+346,Punjab,9,2,2,standard,1986.32,37658.22
+347,Maharashtra,6,6,3,standard,2742.42,89141.63
+348,Punjab,2,1,10,premium,3120.08,10139.67
+349,Karnataka,13,4,11,budget,2664.02,118687.97
+350,Punjab,13,6,7,standard,2833.1,161930.97
+351,Uttar Pradesh,2,1,10,budget,3145.64,5290.96
+352,Andaman,1,6,3,premium,5129.63,35804.71
+353,Karnataka,2,6,3,standard,3266.45,39596.97
+354,Maharashtra,13,3,10,luxury,3749.78,318180.23
+355,West Bengal,11,2,9,standard,2246.32,52439.68
+356,Maharashtra,7,6,1,premium,3759.01,216568.98
+357,Karnataka,5,3,8,premium,4310.98,64007.0
+358,Maharashtra,9,3,8,luxury,2516.74,122318.7
+359,Uttar Pradesh,6,4,12,standard,2368.4,65277.97
+360,Punjab,3,3,3,premium,2902.34,33812.46
+361,Andaman,1,3,3,luxury,4596.76,30333.3
+362,Tamil Nadu,7,3,10,luxury,2092.71,120834.82
+363,Karnataka,14,6,1,standard,2729.02,202483.98
+364,Tamil Nadu,4,5,9,luxury,2468.33,100351.99
+365,Karnataka,11,5,3,luxury,2228.99,276587.47
+366,Kerala,7,5,2,premium,4272.79,179075.87
+367,Goa,7,1,6,budget,3196.08,15538.25
+368,Ladakh,12,5,1,standard,4972.62,268669.0
+369,Kerala,13,5,12,luxury,2864.38,423073.17
+370,Himachal Pradesh,2,1,3,budget,2549.7,6282.78
+371,Rajasthan,2,4,10,premium,3974.69,43919.55
+372,Uttar Pradesh,6,6,4,premium,2770.27,121821.91
+373,Karnataka,7,5,5,budget,2538.28,59711.68
+374,Maharashtra,11,2,6,budget,2442.85,37553.17
+375,Ladakh,5,6,9,premium,3394.9,161720.57
+376,Punjab,11,2,6,premium,3342.14,72114.96
+377,Andaman,8,2,4,standard,4768.27,81505.24
+378,Uttar Pradesh,13,1,4,premium,3048.05,56166.37
+379,Uttar Pradesh,2,5,6,budget,1977.81,14207.87
+380,Karnataka,5,3,10,premium,2684.42,67496.05
+381,Maharashtra,8,1,10,luxury,2938.42,60252.05
+382,Maharashtra,11,6,12,standard,2996.17,183241.64
+383,Andaman,11,1,1,standard,4355.88,60992.41
+384,Maharashtra,8,3,12,luxury,2843.13,165899.85
+385,Karnataka,4,1,2,premium,3107.32,17566.03
+386,Rajasthan,8,5,9,budget,3516.76,84720.61
+387,Goa,14,6,3,standard,3527.79,286438.55
+388,Ladakh,5,3,4,luxury,3876.64,165536.26
+389,Kerala,11,3,11,standard,2998.67,115391.07
+390,Andaman,5,2,9,standard,4652.39,51692.61
+391,Goa,8,3,8,premium,5141.6,143834.81
+392,Punjab,6,4,9,luxury,2280.6,113671.3
+393,Uttarakhand,14,3,12,luxury,3776.74,338335.72
+394,Punjab,1,2,8,premium,2731.36,6673.45
+395,Uttar Pradesh,9,3,5,premium,2427.06,84928.61
+396,Tamil Nadu,8,1,6,budget,3756.56,14999.39
+397,Rajasthan,4,1,10,luxury,2287.39,28370.54
+398,Uttar Pradesh,2,2,4,premium,2320.56,16513.52
+399,Rajasthan,1,6,7,luxury,4141.29,36469.57
+400,Rajasthan,8,4,3,standard,3231.99,114369.49
+401,Karnataka,12,4,11,budget,2557.57,110290.41
+402,Rajasthan,5,4,9,budget,2694.25,37419.18
+403,Goa,11,2,8,luxury,3974.21,166412.23
+404,Andaman,13,3,10,standard,3599.78,202269.71
+405,Maharashtra,10,3,1,standard,3222.26,81863.17
+406,Karnataka,9,5,7,luxury,3714.4,273421.64
+407,Punjab,7,4,8,premium,1824.47,70770.57
+408,Uttarakhand,9,3,2,standard,2471.0,64747.27
+409,Uttar Pradesh,13,3,3,premium,1852.51,137841.26
+410,Andaman,8,6,7,budget,5183.28,157642.42
+411,Uttarakhand,14,2,7,luxury,3884.56,187757.64
+412,Goa,14,4,6,standard,4181.1,170426.33
+413,Ladakh,11,5,1,premium,5824.28,431008.72
+414,Tamil Nadu,8,2,12,luxury,3518.24,133599.98
+415,Andaman,3,3,3,premium,5711.15,67224.22
+416,Maharashtra,14,6,8,standard,3629.38,199669.68
+417,Uttar Pradesh,9,3,12,budget,3081.13,53677.83
+418,Uttarakhand,8,1,6,budget,3515.81,15284.95
+419,Himachal Pradesh,1,3,6,luxury,3058.59,17427.52
+420,Tamil Nadu,11,4,4,luxury,2936.17,252304.65
+421,Uttarakhand,10,2,2,standard,3127.46,58326.41
+422,Punjab,4,1,3,premium,1832.9,14042.38
+423,Karnataka,2,2,6,premium,3302.47,14962.53
+424,Karnataka,6,1,9,premium,2980.97,26729.52
+425,Tamil Nadu,2,3,1,standard,2956.79,17748.46
+426,Uttarakhand,11,5,1,standard,3213.93,150809.59
+427,Goa,1,4,7,luxury,3780.61,23102.25
+428,Himachal Pradesh,2,5,11,luxury,2433.0,70771.19
+429,Punjab,4,5,10,premium,3376.03,102257.33
+430,Ladakh,11,1,5,standard,4873.01,47396.26
+431,Goa,14,2,1,budget,4901.46,96973.82
+432,Karnataka,1,3,2,luxury,3200.48,18808.77
+433,Tamil Nadu,14,6,4,luxury,2214.12,471504.16
+434,Maharashtra,1,6,9,premium,3863.42,24093.35
+435,Punjab,8,5,11,budget,2239.1,56033.69
+436,Karnataka,13,3,4,premium,4289.06,210085.28
+437,Tamil Nadu,5,2,1,standard,2436.37,26533.3
+438,Karnataka,7,2,7,premium,2741.74,54964.07
+439,Karnataka,5,2,9,standard,2954.02,25869.6
+440,Maharashtra,1,4,4,budget,3724.18,9097.04
+441,Tamil Nadu,1,4,6,premium,2514.09,12797.27
+442,Goa,5,5,11,luxury,4273.38,198519.6
+443,Karnataka,10,5,12,standard,2523.4,158047.77
+444,Himachal Pradesh,12,4,10,budget,3839.2,155313.32
+445,Uttar Pradesh,4,2,1,luxury,2257.25,41184.49
+446,Goa,12,1,5,standard,3173.23,39994.04
+447,Karnataka,6,6,5,standard,2364.72,85920.1
+448,Himachal Pradesh,4,2,4,luxury,4738.13,85456.73
+449,West Bengal,8,6,4,budget,3335.39,111280.01
+450,West Bengal,7,6,3,standard,3339.39,126747.12
+451,Tamil Nadu,5,1,12,standard,4048.37,20921.52
+452,Goa,1,1,4,premium,2750.92,5283.61
+453,Tamil Nadu,12,5,8,premium,2228.7,186171.14
+454,Punjab,14,3,11,budget,2534.38,84118.42
+455,Andaman,6,6,6,budget,3734.8,100070.89
+456,Punjab,11,2,9,premium,2481.05,74015.02
+457,Himachal Pradesh,8,1,2,luxury,3726.58,72531.05
+458,Himachal Pradesh,14,2,9,luxury,4247.64,226866.44
+459,Kerala,2,6,7,premium,4454.66,58283.14
+460,Kerala,5,2,2,luxury,2732.21,66625.29
+461,Himachal Pradesh,11,2,1,standard,4321.84,94324.65
+462,Uttar Pradesh,5,2,1,premium,2035.99,31831.04
+463,Uttarakhand,13,2,3,standard,3334.03,90923.93
+464,Himachal Pradesh,7,3,6,budget,2627.88,47932.34
+465,Himachal Pradesh,13,2,6,luxury,2588.87,129390.02
+466,Punjab,10,6,5,standard,2371.54,111940.02
+467,Tamil Nadu,6,2,3,premium,2544.21,52132.78
+468,Punjab,9,1,8,budget,2894.03,19024.65
+469,Uttar Pradesh,10,3,2,luxury,3182.3,171530.24
+470,Andaman,7,1,11,standard,4022.93,38058.19
+471,West Bengal,1,3,5,premium,2619.39,8904.47
+472,Uttarakhand,10,2,4,premium,2915.12,87691.13
+473,Tamil Nadu,8,6,10,budget,3222.66,120535.74
+474,Himachal Pradesh,5,4,2,luxury,4268.94,154373.29
+475,Andaman,10,4,12,luxury,3212.79,398324.74
+476,Karnataka,10,5,1,premium,3739.85,204529.83
+477,Uttar Pradesh,9,6,8,standard,3353.27,114636.27
+478,Tamil Nadu,1,1,2,premium,2469.03,4609.94
+479,Tamil Nadu,10,3,6,budget,2718.22,57686.8
+480,Kerala,5,2,9,budget,4625.67,27632.19
+481,Goa,3,2,4,budget,4543.77,18052.58
+482,Andaman,4,2,8,standard,3056.2,28048.36
+483,Punjab,1,6,9,luxury,3073.88,30623.53
+484,Andaman,4,3,11,standard,3894.45,58815.35
+485,Uttarakhand,9,4,11,premium,2265.36,143349.43
+486,Andaman,1,2,10,standard,3785.17,9707.65
+487,West Bengal,7,4,12,luxury,2016.59,164037.35
+488,Rajasthan,11,1,4,standard,4448.71,41608.0
+489,Goa,3,1,7,standard,4203.97,10523.14
+490,Maharashtra,5,5,4,budget,2799.65,54453.77
+491,Kerala,13,5,5,premium,2619.39,259047.1
+492,Uttar Pradesh,10,1,7,premium,2344.27,34662.6
+493,Rajasthan,1,6,11,premium,2439.2,23476.54
+494,West Bengal,13,1,7,luxury,2333.59,58785.63
+495,Tamil Nadu,6,2,10,luxury,3046.34,92456.91
+496,Maharashtra,6,1,7,luxury,2061.43,30357.36
+497,Goa,13,1,8,luxury,3360.42,91373.29
+498,Ladakh,1,3,5,premium,4606.02,21677.82
+499,Tamil Nadu,4,6,5,budget,3800.37,55584.88
+500,Goa,9,1,6,premium,4914.79,41789.76
+501,Karnataka,3,4,1,budget,3824.09,36576.03
+502,Rajasthan,4,1,5,premium,2400.97,17503.19
+503,Himachal Pradesh,11,6,5,premium,3796.55,332813.8
+504,Rajasthan,6,2,7,budget,3483.77,27035.87
+505,Kerala,12,5,10,standard,4424.14,200640.11
+506,Punjab,8,4,9,standard,2327.12,76674.63
+507,Uttar Pradesh,10,6,12,standard,2798.14,204897.2
+508,Karnataka,5,1,5,budget,3314.97,10583.72
+509,Punjab,14,5,2,budget,3089.31,147305.04
+510,Kerala,3,6,12,premium,2618.12,80745.03
+511,West Bengal,9,2,10,budget,3247.68,39130.87
+512,West Bengal,7,2,12,premium,3698.68,65174.21
+513,Kerala,10,3,6,premium,4894.29,153169.26
+514,Tamil Nadu,1,2,9,premium,3007.19,7184.52
+515,Rajasthan,1,3,5,luxury,3550.83,18410.72
+516,Uttar Pradesh,9,5,3,premium,3258.24,170961.37
+517,West Bengal,2,1,4,luxury,3539.95,13858.28
+518,Maharashtra,5,1,5,premium,2394.61,15949.7
+519,Punjab,12,3,8,luxury,2342.54,164755.45
+520,Uttar Pradesh,12,6,1,premium,2765.95,290005.97
+521,Himachal Pradesh,1,5,2,standard,3268.65,17632.39
+522,Kerala,14,2,12,budget,3278.85,76743.43
+523,Punjab,6,6,10,luxury,1943.94,149045.65
+524,West Bengal,13,6,3,standard,1986.28,174515.1
+525,Andaman,13,4,7,luxury,3562.52,488347.0
+526,Uttar Pradesh,3,1,8,premium,3549.9,12629.17
+527,Tamil Nadu,4,6,1,premium,3932.24,104633.25
+528,Andaman,11,4,11,standard,4174.11,173358.85
+529,Tamil Nadu,4,2,11,standard,2490.2,21989.83
+530,Goa,14,2,5,budget,4158.42,81132.39
+531,West Bengal,9,2,11,standard,3616.39,62892.36
+532,Goa,14,5,4,premium,4309.59,419229.61
+533,Maharashtra,10,4,1,budget,3107.78,87110.01
+534,Andaman,3,3,4,budget,4438.62,37352.36
+535,Maharashtra,5,5,3,budget,2695.55,53445.91
+536,Maharashtra,7,2,8,standard,2536.16,35813.5
+537,Uttarakhand,7,1,8,luxury,2698.96,41632.61
+538,Andaman,14,1,3,standard,4303.34,76317.38
+539,Uttar Pradesh,10,1,9,budget,2919.18,19068.06
+540,Maharashtra,7,1,9,budget,3243.79,15924.38
+541,Himachal Pradesh,1,4,7,premium,4347.72,17689.51
+542,Tamil Nadu,4,5,10,luxury,2278.25,118853.0
+543,Himachal Pradesh,1,2,11,standard,2843.22,7081.77
+544,Rajasthan,13,3,3,budget,3250.44,100909.87
+545,Punjab,11,4,11,luxury,1967.72,197732.04
+546,Ladakh,11,6,6,budget,4431.6,201777.08
+547,Karnataka,6,6,9,premium,3805.01,143314.93
+548,Karnataka,2,1,6,premium,2674.64,7456.33
+549,Rajasthan,5,2,11,luxury,3343.96,75819.53
+550,West Bengal,2,2,2,standard,2263.24,10884.34
+551,Uttar Pradesh,12,6,11,standard,3566.47,239989.8
+552,Punjab,9,6,11,premium,2489.37,195773.13
+553,Himachal Pradesh,5,1,4,premium,2576.18,28193.63
+554,Uttarakhand,8,4,9,premium,3000.05,112891.49
+555,Uttar Pradesh,3,2,10,standard,3124.25,18945.89
+556,Kerala,14,4,4,luxury,3163.07,410645.12
+557,Himachal Pradesh,11,6,10,budget,4394.3,235835.33
+558,Ladakh,4,5,5,premium,4576.54,134873.96
+559,Karnataka,8,4,2,luxury,3994.31,216181.83
+560,Kerala,13,3,7,budget,3654.45,80352.14
+561,Karnataka,13,4,1,premium,3183.98,244930.07
+562,Uttar Pradesh,8,3,4,standard,2678.82,63643.78
+563,Kerala,8,1,6,luxury,4276.84,51961.45
+564,West Bengal,10,5,7,luxury,2180.1,196019.74
+565,Ladakh,4,5,9,standard,5264.92,92236.8
+566,Uttarakhand,3,6,5,standard,3939.05,56200.8
+567,Maharashtra,13,2,2,luxury,2023.01,128211.97
+568,West Bengal,14,6,11,premium,2896.88,326469.96
+569,Tamil Nadu,12,4,9,budget,3841.74,118946.31
+570,Maharashtra,5,2,7,premium,3865.11,37346.64
+571,Uttarakhand,4,5,2,budget,2575.43,37857.95
+572,Punjab,8,6,5,budget,2723.85,77144.92
+573,Punjab,12,2,5,premium,2043.89,65512.95
+574,Karnataka,12,5,4,budget,3023.8,136041.62
+575,Punjab,1,5,4,budget,2334.66,8828.14
+576,Uttar Pradesh,9,3,10,budget,2783.92,66785.56
+577,Goa,9,6,2,standard,3125.44,163205.75
+578,West Bengal,13,3,6,luxury,2279.86,167934.2
+579,West Bengal,7,6,1,luxury,3258.38,215899.77
+580,Kerala,2,1,7,luxury,4403.92,16055.61
+581,Maharashtra,10,4,9,premium,3239.46,142252.19
+582,Maharashtra,9,1,8,standard,2102.01,22046.55
+583,Maharashtra,7,1,9,budget,3902.36,16836.62
+584,West Bengal,5,5,3,luxury,1982.37,120576.24
+585,Uttar Pradesh,5,4,8,premium,2292.73,60202.15
+586,Maharashtra,7,1,10,budget,3210.07,19878.58
+587,Himachal Pradesh,4,5,9,budget,3663.22,52234.7
+588,Ladakh,8,6,9,budget,5480.47,199533.05
+589,Goa,9,4,8,luxury,4467.43,253208.64
+590,Himachal Pradesh,5,6,1,standard,2525.9,88660.11
+591,Uttarakhand,4,4,4,premium,2486.0,64044.81
+592,Tamil Nadu,1,1,3,luxury,3437.82,7349.28
+593,Karnataka,1,3,7,premium,3464.9,10733.31
+594,Uttarakhand,2,6,10,standard,3526.21,42049.63
+595,Punjab,14,6,12,luxury,2564.12,450645.24
+596,Tamil Nadu,12,5,7,premium,2480.57,199156.86
+597,Uttar Pradesh,7,2,10,luxury,2990.56,90303.26
+598,Ladakh,7,2,7,standard,3293.84,57128.68
+599,Uttar Pradesh,7,5,3,luxury,2889.84,211702.08
+600,Kerala,9,1,1,luxury,3372.35,68009.08
+601,Uttarakhand,7,2,10,standard,3691.88,48712.18
+602,Himachal Pradesh,7,4,12,standard,4159.74,136795.74
+603,Ladakh,8,2,4,premium,4456.78,132671.77
+604,Goa,10,4,4,luxury,2756.35,329842.65
+605,Punjab,7,1,1,standard,1957.35,15738.8
+606,Uttarakhand,2,2,2,standard,3210.98,12077.23
+607,Goa,3,2,2,standard,3535.34,22985.79
+608,Uttar Pradesh,5,2,5,budget,3533.29,19248.7
+609,Tamil Nadu,2,2,2,luxury,3283.85,21814.91
+610,Andaman,8,6,9,budget,5805.03,150029.06
+611,Uttar Pradesh,6,1,5,standard,2091.59,14809.51
+612,Andaman,7,3,9,premium,5785.65,155193.06
+613,Karnataka,8,4,9,luxury,3327.45,200999.3
+614,Goa,2,3,4,budget,3309.36,19013.41
+615,Punjab,1,2,9,luxury,1763.1,8520.73
+616,Andaman,2,5,8,budget,4673.98,28859.83
+617,Maharashtra,6,3,9,premium,2366.97,68872.29
+618,Uttar Pradesh,11,6,12,premium,2678.66,251895.74
+619,Tamil Nadu,2,6,3,premium,4032.85,50423.02
+620,Rajasthan,2,5,12,budget,2875.27,25341.06
+621,Goa,5,4,10,budget,4988.28,70845.16
+622,Andaman,2,5,3,budget,5625.34,37332.53
+623,Ladakh,3,4,1,standard,6029.16,66410.6
+624,Uttarakhand,13,1,9,premium,2640.02,47313.7
+625,Himachal Pradesh,5,6,4,budget,2816.3,75838.6
+626,Uttar Pradesh,4,1,4,luxury,2740.42,22651.74
+627,Kerala,10,5,9,budget,4593.99,105115.74
+628,Tamil Nadu,12,2,9,budget,3260.69,58534.91
+629,Tamil Nadu,4,3,1,luxury,2355.49,59941.61
+630,Uttar Pradesh,9,5,12,luxury,2383.37,271767.53
+631,Punjab,8,1,6,luxury,2117.65,35555.89
+632,Ladakh,11,1,8,luxury,5021.4,93349.78
+633,Rajasthan,2,3,10,premium,2488.08,30140.44
+634,Uttar Pradesh,11,5,4,standard,3438.53,168063.34
+635,Karnataka,10,4,4,luxury,4227.48,284551.97
+636,Tamil Nadu,9,2,6,budget,2828.3,25626.34
+637,Uttar Pradesh,7,1,7,budget,2077.15,11086.12
+638,Himachal Pradesh,12,6,1,premium,3279.61,352038.89
+639,Himachal Pradesh,4,3,3,budget,4060.51,38879.32
+640,Andaman,5,2,7,premium,4056.37,60894.06
+641,Karnataka,7,3,9,budget,3170.33,44069.11
+642,Andaman,10,6,10,budget,5546.48,234772.66
+643,Rajasthan,11,4,8,luxury,3622.86,265183.4
+644,Maharashtra,12,2,7,standard,3131.65,63843.74
+645,Goa,4,1,11,standard,3846.44,15781.1
+646,Himachal Pradesh,10,2,2,premium,3447.33,115088.63
+647,Rajasthan,12,4,9,budget,4271.25,112171.99
+648,Punjab,1,4,2,premium,2217.77,13484.44
+649,Kerala,2,2,8,standard,4314.33,14643.1
+650,West Bengal,14,2,6,standard,2923.48,66955.64
+651,Karnataka,13,2,11,budget,4263.14,84880.16
+652,Punjab,13,1,4,budget,2432.98,26999.24
+653,Andaman,14,2,3,budget,5176.87,122748.59
+654,Andaman,9,2,9,premium,3488.87,111324.18
+655,Ladakh,4,3,9,premium,4571.59,75574.59
+656,Ladakh,11,5,10,standard,4009.43,278203.72
+657,West Bengal,5,5,6,budget,2254.78,33262.74
+658,Kerala,4,1,8,premium,4762.67,20485.63
+659,Uttarakhand,13,4,2,premium,3614.87,232175.59
+660,Rajasthan,8,6,7,budget,3980.27,99032.34
+661,Rajasthan,5,4,3,standard,2382.61,60475.67
+662,Andaman,6,4,1,premium,5032.45,167900.55
+663,Himachal Pradesh,1,1,8,standard,2674.61,3000.0
+664,Himachal Pradesh,1,1,11,budget,4560.14,3261.38
+665,Goa,14,6,2,budget,4258.14,210284.79
+666,Tamil Nadu,4,1,1,budget,2185.58,7385.6
+667,Uttarakhand,14,4,9,budget,4167.63,119539.0
+668,Tamil Nadu,5,1,2,luxury,2770.3,29668.36
+669,Rajasthan,8,4,12,luxury,3340.99,227594.93
+670,Uttarakhand,1,1,12,budget,3626.72,3138.03
+671,Goa,3,4,4,standard,2731.44,38543.1
+672,Kerala,7,5,3,premium,3400.73,179824.64
+673,Uttar Pradesh,2,4,2,premium,3205.94,31841.95
+674,Andaman,12,6,9,premium,5669.02,477859.37
+675,Uttarakhand,1,2,2,luxury,2838.58,13009.53
+676,Goa,14,5,12,premium,3049.52,471588.52
+677,Uttar Pradesh,1,5,4,budget,2319.13,9975.29
+678,Himachal Pradesh,1,5,4,premium,2710.83,24305.33
+679,Maharashtra,3,2,8,standard,2821.13,17953.72
+680,Maharashtra,2,4,5,budget,2281.94,13478.0
+681,Karnataka,14,2,4,budget,2868.91,70575.72
+682,Himachal Pradesh,14,4,9,luxury,3093.82,399289.13
+683,Uttarakhand,5,2,10,premium,3092.4,42482.7
+684,Punjab,8,4,5,standard,2605.71,73815.54
+685,Uttarakhand,12,1,2,luxury,3287.16,83209.9
+686,Himachal Pradesh,1,1,2,premium,2550.83,4397.05
+687,Rajasthan,4,3,3,luxury,4371.45,95473.56
+688,Tamil Nadu,14,6,4,premium,3332.57,401957.3
+689,Uttar Pradesh,10,4,10,budget,2790.71,93284.66
+690,Maharashtra,14,1,8,premium,2025.88,45939.81
+691,Goa,2,1,3,luxury,4331.75,19354.33
+692,Ladakh,1,1,2,standard,4261.15,5549.52
+693,Uttar Pradesh,7,2,6,budget,3196.46,21642.74
+694,Andaman,13,3,2,budget,5710.98,150020.61
+695,Punjab,14,1,9,standard,1858.3,28353.32
+696,Rajasthan,7,4,4,budget,4330.79,77560.83
+697,Maharashtra,8,5,8,standard,2085.39,72903.01
+698,Uttarakhand,13,1,2,budget,2753.57,28750.74
+699,Andaman,7,5,9,budget,4716.66,117587.85
+700,West Bengal,2,6,11,premium,2311.54,45819.66
+701,Maharashtra,4,5,1,budget,2678.71,36187.29
+702,Uttarakhand,5,4,7,luxury,2713.91,100758.2
+703,Kerala,5,5,10,standard,2703.6,81036.26
+704,Kerala,7,5,10,luxury,3894.58,272459.66
+705,Himachal Pradesh,6,6,1,premium,2472.16,133070.07
+706,Goa,5,3,7,premium,3938.42,74546.2
+707,Kerala,10,6,4,budget,3883.61,145180.67
+708,Himachal Pradesh,2,2,9,standard,4031.83,15972.9
+709,Himachal Pradesh,7,1,11,premium,4415.29,46979.62
+710,Rajasthan,11,3,8,budget,4290.49,90982.41
+711,Uttarakhand,14,1,4,budget,4037.02,42348.53
+712,Punjab,8,2,7,premium,2710.71,49559.9
+713,Maharashtra,7,1,4,luxury,3329.32,53474.88
+714,Goa,10,1,3,premium,5125.63,73112.33
+715,Tamil Nadu,2,1,9,standard,2169.72,5241.32
+716,Ladakh,7,4,6,luxury,5915.67,270025.33
+717,Himachal Pradesh,4,6,7,premium,3948.05,105033.12
+718,Goa,8,1,6,standard,3277.33,21083.46
+719,Rajasthan,12,5,1,budget,4168.12,136445.97
+720,Punjab,4,4,2,standard,2019.83,35260.46
+721,Ladakh,2,6,11,premium,5738.08,94111.7
+722,Andaman,13,6,6,budget,3163.29,170479.19
+723,Karnataka,5,3,1,premium,2742.95,59034.6
+724,Uttar Pradesh,1,1,11,standard,3419.72,3191.78
+725,Rajasthan,10,5,10,standard,4080.48,164110.91
+726,Himachal Pradesh,12,4,8,budget,2463.52,102903.68
+727,Uttarakhand,14,2,11,budget,3762.88,86614.64
+728,Rajasthan,7,5,5,budget,2885.57,68515.69
+729,Goa,12,1,8,standard,3485.56,34054.13
+730,Uttarakhand,12,3,7,standard,3259.9,98318.83
+731,Himachal Pradesh,8,5,6,luxury,4543.54,314600.0
+732,West Bengal,4,3,5,premium,3474.43,43093.91
+733,Uttar Pradesh,10,2,9,budget,3177.96,41305.9
+734,Ladakh,9,3,4,premium,3157.81,158559.3
+735,Himachal Pradesh,2,4,10,budget,4184.75,28835.45
+736,Tamil Nadu,13,3,12,premium,2031.3,160260.83
+737,Andaman,11,1,7,premium,5321.21,78999.77
+738,Maharashtra,8,6,8,premium,3896.36,201923.61
+739,Karnataka,13,6,10,luxury,2543.61,447754.58
+740,Uttar Pradesh,12,5,7,premium,3400.2,236306.34
+741,Uttar Pradesh,6,5,7,luxury,2017.63,113583.9
+742,Karnataka,6,6,12,standard,2275.73,103435.25
+743,Rajasthan,7,1,2,premium,4021.52,40469.46
+744,Tamil Nadu,10,4,10,budget,2646.27,87282.65
+745,Tamil Nadu,8,4,11,standard,2699.95,81383.53
+746,Kerala,6,3,12,luxury,2730.39,115285.33
+747,Karnataka,13,4,7,standard,3296.72,146792.33
+748,Himachal Pradesh,1,5,12,standard,4583.5,23824.73
+749,Maharashtra,10,4,7,budget,2321.51,68039.86
+750,Punjab,5,5,10,luxury,2595.09,146270.06
+751,Kerala,5,2,10,luxury,3202.28,73200.03
+752,Goa,4,2,8,standard,4841.48,29865.83
+753,Tamil Nadu,11,1,1,budget,3637.81,27451.86
+754,Tamil Nadu,9,5,5,luxury,3655.45,265162.68
+755,Goa,7,5,10,standard,4798.33,141163.69
+756,Uttarakhand,4,5,6,budget,2193.23,32863.09
+757,Uttar Pradesh,13,5,11,standard,2617.74,173817.72
+758,Andaman,4,1,1,premium,3586.94,28136.02
+759,Maharashtra,3,2,3,premium,2402.53,24751.55
+760,Kerala,6,2,7,premium,4631.13,67326.43
+761,Uttar Pradesh,10,3,5,standard,2403.46,60734.08
+762,Kerala,8,4,3,standard,3554.74,105336.54
+763,Karnataka,10,3,7,luxury,3629.19,172066.13
+764,Punjab,3,2,3,budget,3439.0,13005.55
+765,West Bengal,6,3,8,standard,3443.82,40337.22
+766,Rajasthan,4,5,7,premium,2859.52,72272.45
+767,Goa,12,4,3,standard,4670.63,180806.69
+768,Rajasthan,4,3,4,budget,4164.56,36796.76
+769,Andaman,3,6,4,premium,3873.91,116770.37
+770,Kerala,13,3,9,luxury,2590.36,193759.59
+771,Punjab,13,3,11,budget,2170.83,75597.45
+772,Ladakh,5,2,5,budget,4346.99,40711.2
+773,West Bengal,9,5,4,budget,3384.37,101925.1
+774,Himachal Pradesh,6,2,12,premium,3042.03,85835.79
+775,Rajasthan,3,6,6,premium,2653.22,62136.37
+776,Maharashtra,9,3,5,luxury,3165.67,152552.36
+777,Ladakh,1,2,8,premium,4859.01,14410.72
+778,Goa,4,2,8,budget,2725.91,14873.99
+779,Karnataka,9,6,9,premium,2502.23,181377.36
+780,Rajasthan,4,5,10,standard,3884.6,78728.9
+781,Kerala,11,6,12,premium,4537.84,440255.53
+782,Tamil Nadu,6,5,5,luxury,3927.41,171653.73
+783,Kerala,9,4,7,premium,3506.83,164761.85
+784,Punjab,11,5,11,luxury,2185.61,305602.83
+785,Goa,11,4,12,budget,4185.58,162120.17
+786,Punjab,13,2,9,luxury,2196.28,133189.83
+787,Andaman,12,5,6,premium,3495.54,295630.43
+788,Kerala,1,1,2,premium,3062.92,4795.51
+789,Tamil Nadu,5,4,3,luxury,3068.41,109056.39
+790,Goa,3,5,8,standard,3574.55,45429.41
+791,Uttarakhand,4,1,12,budget,4175.17,11320.57
+792,Kerala,6,1,4,budget,2593.12,14726.81
+793,West Bengal,8,2,5,budget,3081.92,30776.0
+794,Ladakh,6,6,5,premium,5726.12,309258.24
+795,Maharashtra,10,4,1,luxury,3845.19,238586.44
+796,Tamil Nadu,7,6,4,luxury,2489.16,232897.65
+797,Ladakh,13,2,12,premium,4249.36,208601.4
+798,Goa,10,2,1,budget,3068.37,55843.22
+799,Goa,10,4,8,standard,3764.65,124527.64
+800,West Bengal,2,1,4,budget,2480.41,4638.89
+801,Uttarakhand,1,1,2,standard,3422.13,3367.68
+802,Ladakh,4,5,12,premium,3583.3,148141.89
+803,Tamil Nadu,7,2,5,luxury,2598.05,79495.21
+804,Karnataka,12,6,8,luxury,3532.22,380434.81
+805,Uttar Pradesh,1,4,9,standard,2312.75,7581.7
+806,Uttar Pradesh,12,6,8,premium,2686.16,267054.82
+807,West Bengal,6,4,6,standard,2721.32,56444.92
+808,Uttarakhand,14,1,10,luxury,2694.26,102645.18
+809,Punjab,9,4,8,budget,3428.43,64541.46
+810,Uttar Pradesh,6,5,8,premium,2250.01,83003.85
+811,Maharashtra,6,4,4,luxury,2726.28,157987.52
+812,Himachal Pradesh,4,2,5,luxury,3421.34,58902.17
+813,Rajasthan,7,5,1,luxury,3009.91,200118.79
+814,Ladakh,8,2,4,premium,3960.77,126870.58
+815,Goa,6,6,3,budget,2978.88,79468.19
+816,Goa,9,3,3,budget,5194.79,88364.02
+817,West Bengal,6,3,9,premium,3237.36,61106.37
+818,Punjab,4,6,3,budget,3477.06,46043.46
+819,West Bengal,14,3,4,premium,3143.67,184573.61
+820,Goa,10,4,11,luxury,4309.42,321463.6
+821,Rajasthan,6,6,2,premium,2561.1,130525.43
+822,Kerala,11,5,3,premium,3367.2,257634.64
+823,Goa,12,3,11,premium,4840.89,227243.26
+824,Uttar Pradesh,1,3,10,luxury,2523.2,17359.63
+825,Kerala,5,3,7,luxury,4068.13,100763.15
+826,Uttar Pradesh,7,2,11,luxury,2449.72,78713.63
+827,Rajasthan,3,2,7,budget,4096.17,13758.61
+828,Maharashtra,2,6,8,premium,3108.77,40216.17
+829,Tamil Nadu,1,4,6,budget,2725.66,6605.28
+830,Uttarakhand,6,3,10,budget,2253.39,41149.04
+831,West Bengal,3,2,8,luxury,3556.45,29004.45
+832,Kerala,11,1,11,luxury,3173.55,87893.34
+833,Himachal Pradesh,14,4,12,luxury,2544.07,409188.21
+834,Tamil Nadu,2,6,9,budget,2833.81,22567.92
+835,Maharashtra,2,1,9,luxury,2635.94,9764.7
+836,Uttarakhand,6,3,8,budget,3007.39,35552.09
+837,Ladakh,14,4,2,luxury,3770.49,542364.36
+838,Maharashtra,13,1,8,budget,2927.23,24242.79
+839,Himachal Pradesh,2,4,6,budget,2937.46,15400.82
+840,Uttar Pradesh,7,2,2,standard,3622.6,47756.01
+841,Punjab,14,4,6,premium,2316.25,135534.72
+842,Goa,4,1,9,budget,3865.49,9521.48
+843,Goa,3,4,9,standard,4925.97,54215.05
+844,Himachal Pradesh,5,4,7,budget,3558.82,45248.84
+845,Uttarakhand,9,2,4,luxury,4052.51,139756.99
+846,Kerala,6,4,4,premium,3063.99,127576.17
+847,Andaman,2,2,9,luxury,3508.55,35662.46
+848,Kerala,11,5,4,luxury,4047.31,443438.22
+849,Uttar Pradesh,7,4,11,standard,2466.21,73025.48
+850,Maharashtra,3,4,10,budget,2729.74,27994.44
+851,West Bengal,12,4,5,budget,2726.12,85405.71
+852,West Bengal,10,1,9,luxury,2798.26,54457.2
+853,Ladakh,4,3,4,standard,5410.19,79446.54
+854,Himachal Pradesh,3,4,6,standard,4351.1,43815.44
+855,Himachal Pradesh,14,1,5,standard,4681.03,57831.2
+856,West Bengal,7,4,3,budget,3381.48,64260.64
+857,Tamil Nadu,10,5,11,luxury,2827.5,292010.92
+858,Kerala,9,3,12,budget,2521.23,69185.28
+859,Karnataka,10,3,7,budget,3148.0,53437.61
+860,Kerala,5,2,4,premium,3208.65,54552.6
+861,Punjab,13,2,7,budget,1878.18,35128.72
+862,Ladakh,7,1,9,luxury,5783.15,79478.7
+863,Kerala,5,2,8,budget,4132.55,24294.92
+864,Ladakh,7,2,8,premium,4913.13,95383.48
+865,Ladakh,2,6,9,budget,6033.28,49532.98
+866,Tamil Nadu,9,5,11,luxury,3045.64,281777.47
+867,Himachal Pradesh,4,6,8,standard,3136.8,66757.08
+868,Punjab,8,5,8,luxury,2424.18,151345.66
+869,Uttar Pradesh,3,1,7,luxury,3273.15,16301.91
+870,Maharashtra,9,5,10,premium,2797.76,186398.81
+871,Goa,8,3,1,budget,4936.88,71452.98
+872,Maharashtra,3,5,8,standard,2996.79,34598.94
+873,Rajasthan,6,4,6,standard,2309.98,50537.53
+874,Uttarakhand,12,3,1,standard,2624.97,98518.93
+875,Himachal Pradesh,7,3,6,premium,2395.05,92078.33
+876,Uttar Pradesh,10,3,3,budget,2773.28,63874.96
+877,Maharashtra,13,2,5,budget,2447.8,46872.5
+878,Ladakh,14,3,5,premium,4597.57,274370.02
+879,Uttarakhand,14,2,4,premium,3266.67,150583.59
+880,West Bengal,8,6,12,premium,3588.76,246542.86
+881,West Bengal,2,6,9,standard,3626.53,33156.88
+882,Maharashtra,10,1,11,budget,2096.44,18545.82
+883,Uttarakhand,2,3,9,luxury,3855.36,39834.96
+884,Uttar Pradesh,14,4,12,budget,3429.99,129995.01
+885,Punjab,2,5,3,budget,1935.18,18043.97
+886,West Bengal,1,5,11,luxury,2249.22,27117.67
+887,Maharashtra,7,5,3,luxury,2659.12,213134.54
+888,Tamil Nadu,4,1,7,premium,2406.61,12962.45
+889,Himachal Pradesh,1,2,12,standard,2812.52,8575.88
+890,Ladakh,7,1,10,budget,5899.16,33150.22
+891,Andaman,8,3,4,premium,3036.31,159515.65
+892,Andaman,10,1,7,budget,4069.86,31354.5
+893,Ladakh,10,4,10,luxury,4650.3,535201.64
+894,West Bengal,6,2,6,luxury,1929.29,54863.55
+895,Uttar Pradesh,12,2,5,standard,2159.89,54938.3
+896,Goa,1,6,9,budget,2741.08,11170.99
+897,Maharashtra,14,6,4,premium,3699.86,394101.36
+898,Andaman,8,5,12,premium,4444.76,328736.0
+899,Uttar Pradesh,12,1,10,premium,2690.89,49689.86
+900,Andaman,10,6,2,budget,3063.68,136173.51
+901,Punjab,5,4,9,luxury,2371.89,107129.5
+902,Rajasthan,11,1,1,luxury,2590.05,68871.86
+903,Andaman,4,4,12,luxury,3187.97,139562.8
+904,Uttar Pradesh,11,4,7,luxury,2553.39,168537.44
+905,Kerala,9,6,7,standard,3605.88,154770.07
+906,Ladakh,3,6,4,standard,3188.48,81165.58
+907,Kerala,5,5,12,budget,3724.87,76155.41
+908,Ladakh,4,2,10,luxury,3159.64,91937.0
+909,West Bengal,12,1,11,luxury,3447.81,87825.38
+910,Karnataka,1,4,9,budget,2607.37,7842.18
+911,Himachal Pradesh,1,1,9,standard,4570.46,4296.02
+912,West Bengal,5,1,11,standard,3478.07,17580.41
+913,Uttarakhand,1,6,1,luxury,3804.35,39238.76
+914,Maharashtra,1,1,9,premium,2419.22,3317.21
+915,Himachal Pradesh,14,6,10,standard,3616.61,328488.11
+916,Punjab,14,1,9,premium,1840.92,44132.65
+917,Uttarakhand,10,6,12,premium,3120.93,305704.34
+918,Himachal Pradesh,10,2,10,premium,3949.53,134475.62
+919,Karnataka,7,5,8,standard,3107.37,90390.64
+920,Goa,13,1,5,premium,3100.58,57006.4
+921,Kerala,3,3,9,premium,4645.9,50193.8
+922,Kerala,14,4,10,standard,3001.44,217116.77
+923,Goa,12,4,11,premium,3070.29,279138.84
+924,Uttarakhand,3,4,7,budget,3696.62,25078.23
+925,Uttarakhand,10,1,5,premium,2478.72,38321.59
+926,Karnataka,5,1,11,luxury,3901.68,45336.14
+927,Maharashtra,1,4,4,luxury,3127.27,24428.02
+928,Maharashtra,7,3,5,luxury,2280.32,119223.51
+929,Ladakh,1,5,9,budget,3959.61,16266.69
+930,Goa,14,1,4,budget,4018.36,48091.88
+931,Ladakh,3,4,8,budget,5015.45,34892.69
+932,Kerala,8,1,2,budget,2523.09,19897.53
+933,West Bengal,13,5,10,budget,2978.33,128959.0
+934,Himachal Pradesh,12,5,5,budget,3085.4,140868.89
+935,Uttarakhand,5,1,11,premium,2330.23,23452.77
+936,Punjab,10,3,6,standard,2720.76,64774.8
+937,Goa,12,4,12,premium,4416.8,309985.1
+938,Ladakh,4,3,9,budget,4989.8,39083.97
+939,Tamil Nadu,6,4,5,standard,3997.79,73597.89
+940,Himachal Pradesh,13,1,8,budget,3947.3,40653.51
+941,Goa,13,6,4,budget,2767.73,168396.01
+942,Ladakh,2,4,5,premium,3899.18,41301.24
+943,Karnataka,7,6,8,luxury,2694.03,235492.64
+944,West Bengal,9,2,4,luxury,2101.87,106137.05
+945,Tamil Nadu,8,6,7,luxury,4052.14,300936.05
+946,Punjab,1,2,1,standard,2588.11,4815.9
+947,Kerala,12,1,10,standard,3564.8,44751.42
+948,Rajasthan,12,3,1,budget,3130.34,80659.01
+949,Punjab,3,3,10,budget,2780.73,19746.78
+950,Himachal Pradesh,13,6,12,budget,2651.95,222609.65
+951,Punjab,5,4,10,luxury,1898.36,102079.02
+952,Uttarakhand,14,5,12,luxury,3640.02,553965.59
+953,Rajasthan,11,6,9,luxury,3473.7,390310.61
+954,Uttarakhand,9,2,8,premium,3111.11,69556.31
+955,Goa,2,1,8,standard,3036.21,7170.93
+956,Punjab,13,1,3,budget,3481.9,27514.03
+957,Goa,5,4,4,premium,3330.99,99025.35
+958,Andaman,7,2,3,budget,4948.83,60254.52
+959,Himachal Pradesh,4,1,9,luxury,4103.38,33617.94
+960,West Bengal,10,6,12,budget,2408.31,116444.05
+961,Goa,3,4,8,luxury,2758.85,66441.43
+962,Tamil Nadu,13,4,7,standard,3808.98,136536.15
+963,Tamil Nadu,6,3,11,luxury,3697.39,147115.44
+964,Kerala,12,3,8,budget,4110.86,88939.82
+965,Andaman,12,5,12,premium,5201.04,511049.98
+966,Ladakh,2,4,3,luxury,3891.67,73394.39
+967,Rajasthan,3,3,3,budget,3213.53,20897.71
+968,Andaman,13,2,1,standard,4771.87,115136.64
+969,Himachal Pradesh,10,3,9,premium,4420.04,177561.9
+970,Himachal Pradesh,2,6,2,luxury,3102.68,77018.24
+971,West Bengal,5,4,4,premium,2928.21,79160.75
+972,Goa,10,4,4,budget,5156.7,135328.51
+973,Punjab,13,4,2,premium,3236.56,180792.62
+974,Ladakh,7,2,3,standard,4009.74,64215.13
+975,Maharashtra,4,5,8,luxury,2627.11,99340.76
+976,Rajasthan,3,2,12,budget,2689.49,15628.82
+977,Rajasthan,7,3,1,standard,4468.36,83351.7
+978,Uttarakhand,3,2,10,standard,3073.78,18827.6
+979,Uttar Pradesh,12,3,2,premium,2578.45,141224.8
+980,Goa,6,6,2,budget,4187.63,89314.0
+981,Uttarakhand,10,5,11,standard,2274.47,136147.21
+982,Karnataka,2,3,8,luxury,2908.55,34141.31
+983,Karnataka,5,6,1,luxury,3602.46,195448.58
+984,Uttarakhand,1,1,5,budget,2262.86,3000.0
+985,Himachal Pradesh,11,3,9,luxury,3207.93,237781.65
+986,Andaman,6,6,10,premium,4326.57,238889.69
+987,West Bengal,12,3,5,standard,2646.4,95898.04
+988,Ladakh,4,4,11,luxury,6229.14,175200.06
+989,Punjab,6,2,2,luxury,1901.28,55857.86
+990,Uttarakhand,7,2,1,standard,3766.51,50845.0
+991,Uttarakhand,9,3,11,standard,2506.96,90239.75
+992,Uttar Pradesh,6,4,1,premium,2090.49,83702.24
+993,Kerala,8,5,4,luxury,2621.89,238914.17
+994,Uttar Pradesh,10,5,4,standard,2921.42,133652.27
+995,Kerala,5,3,11,budget,3029.86,35558.42
+996,Himachal Pradesh,6,5,10,premium,2497.89,148147.48
+997,Uttar Pradesh,3,1,3,standard,2340.38,8552.08
+998,West Bengal,4,1,7,standard,3056.37,8807.82
+999,Punjab,2,6,3,budget,2387.19,15681.05
+1000,Maharashtra,12,6,3,premium,2773.64,310273.16
+1001,Karnataka,1,6,12,standard,3263.15,18763.03
+1002,Maharashtra,12,4,2,standard,2494.08,115973.55
+1003,Goa,8,5,3,premium,4373.27,231435.01
+1004,Tamil Nadu,10,1,1,standard,2042.3,25085.91
+1005,Maharashtra,7,3,1,luxury,3244.76,124641.31
+1006,Uttarakhand,10,6,12,luxury,3329.15,445524.63
+1007,Andaman,13,1,4,premium,3342.29,96605.37
+1008,Tamil Nadu,12,1,10,standard,3969.43,48087.31
+1009,Uttarakhand,3,6,3,standard,3869.56,58484.02
+1010,Maharashtra,8,3,2,budget,2050.29,39722.56
+1011,Maharashtra,12,6,9,budget,3125.62,144799.82
+1012,Karnataka,6,4,3,premium,3647.7,115214.05
+1013,Karnataka,14,4,6,budget,2682.93,96233.51
+1014,Rajasthan,14,4,11,premium,3840.6,294391.61
+1015,Maharashtra,10,3,9,luxury,2748.25,147687.64
+1016,Karnataka,14,3,11,luxury,4142.47,358158.12
+1017,Goa,5,1,9,premium,3543.69,24651.24
+1018,Tamil Nadu,13,1,5,budget,2279.63,22515.07
+1019,Rajasthan,13,3,6,premium,3201.13,142389.03
+1020,Uttarakhand,1,2,8,budget,3477.42,4178.7
+1021,Tamil Nadu,11,1,3,standard,3665.34,38532.13
+1022,Tamil Nadu,13,1,2,luxury,2969.99,79724.02
+1023,Uttar Pradesh,1,4,4,luxury,3432.92,25498.66
+1024,Maharashtra,14,5,11,premium,2185.93,232275.76
+1025,Karnataka,4,2,6,luxury,3110.52,38283.76
+1026,Ladakh,8,5,3,premium,4785.84,272891.92
+1027,Uttar Pradesh,10,2,5,luxury,2092.52,104118.97
+1028,Himachal Pradesh,11,4,5,standard,4426.44,153049.82
+1029,Goa,10,6,5,premium,3258.56,251614.64
+1030,Andaman,7,3,7,standard,4974.46,80670.45
+1031,Andaman,8,4,11,premium,4406.56,230370.7
+1032,West Bengal,13,6,2,premium,2971.39,281148.09
+1033,Maharashtra,2,2,9,standard,2196.33,9916.89
+1034,Kerala,1,3,11,luxury,3243.75,22907.4
+1035,Himachal Pradesh,11,1,9,premium,3350.86,59145.13
+1036,Punjab,11,2,7,luxury,2580.17,96814.0
+1037,Punjab,4,4,6,standard,2251.71,29886.27
+1038,Tamil Nadu,13,4,8,luxury,2539.35,248090.42
+1039,Ladakh,3,5,5,luxury,5139.76,126067.43
+1040,Tamil Nadu,6,1,3,premium,4027.16,30513.89
+1041,Uttar Pradesh,12,1,8,standard,3013.18,33178.33
+1042,West Bengal,9,2,4,premium,2339.65,66038.7
+1043,Ladakh,4,6,3,standard,3915.41,118220.4
+1044,Punjab,4,1,9,budget,2601.13,6363.19
+1045,Kerala,4,3,1,budget,3229.71,31859.41
+1046,Himachal Pradesh,9,4,7,premium,2548.51,165730.78
+1047,Punjab,9,3,5,budget,2114.49,40328.92
+1048,Maharashtra,5,6,2,luxury,2398.91,152141.71
+1049,West Bengal,3,2,4,budget,3086.57,13106.43
+1050,Himachal Pradesh,3,6,4,budget,2396.37,46381.72
+1051,Maharashtra,5,4,8,standard,2290.04,46007.27
+1052,Kerala,14,3,7,premium,2984.47,159177.0
+1053,Uttarakhand,11,4,2,luxury,3023.13,250120.62
+1054,Rajasthan,10,4,11,premium,3142.36,204990.1
+1055,Uttar Pradesh,8,1,3,luxury,2178.48,40742.02
+1056,Tamil Nadu,12,4,10,standard,3249.72,159958.34
+1057,Uttar Pradesh,13,3,11,premium,2965.72,165762.65
+1058,Punjab,5,4,10,standard,2313.69,47447.42
+1059,Maharashtra,1,1,1,luxury,2050.99,5585.86
+1060,Punjab,5,4,3,budget,3317.53,37030.71
+1061,Uttar Pradesh,13,6,10,budget,2094.35,149757.35
+1062,Uttarakhand,8,3,6,budget,4197.67,56058.11
+1063,West Bengal,12,6,2,premium,2316.24,244887.29
+1064,Andaman,7,4,10,budget,5341.45,110378.91
+1065,Tamil Nadu,8,6,8,premium,2372.3,151118.81
+1066,Rajasthan,13,2,6,budget,4305.1,58979.94
+1067,Andaman,9,1,5,standard,4419.34,44462.03
+1068,Uttarakhand,4,3,12,premium,4167.06,76208.08
+1069,Karnataka,7,3,2,budget,3726.56,46942.55
+1070,Himachal Pradesh,6,4,6,standard,2502.76,62890.26
+1071,Maharashtra,11,6,5,premium,2529.32,220090.66
+1072,Andaman,1,5,11,standard,4011.21,23167.5
+1073,Rajasthan,10,6,8,premium,4170.49,236303.12
+1074,West Bengal,12,2,9,budget,3051.22,54895.82
+1075,Kerala,7,6,2,luxury,3699.47,267598.99
+1076,Uttarakhand,5,2,6,premium,3682.07,37946.38
+1077,Goa,2,1,12,budget,4699.43,8041.22
+1078,Uttar Pradesh,6,4,9,premium,2378.44,74628.43
+1079,Uttarakhand,8,5,7,premium,3022.91,120011.56
+1080,Rajasthan,11,6,7,luxury,2911.21,350099.68
+1081,Ladakh,4,2,6,standard,4725.11,32005.45
+1082,Punjab,12,2,5,luxury,2837.59,132548.66
+1083,Uttar Pradesh,5,5,12,standard,3339.6,76485.55
+1084,Himachal Pradesh,11,3,8,luxury,3038.79,186631.57
+1085,Andaman,7,4,3,budget,2950.95,74911.04
+1086,Rajasthan,5,3,1,standard,4460.29,51296.64
+1087,Maharashtra,2,6,5,premium,3397.64,37045.38
+1088,Ladakh,5,5,3,budget,4195.21,91548.46
+1089,Tamil Nadu,12,6,1,premium,2128.44,231861.9
+1090,Kerala,9,1,1,premium,3744.37,47923.01
+1091,Uttar Pradesh,6,4,1,budget,1918.81,36963.6
+1092,Ladakh,5,1,9,premium,5968.99,43306.69
+1093,Kerala,10,5,2,budget,4606.87,155594.61
+1094,Ladakh,10,3,4,standard,5522.93,180600.61
+1095,Tamil Nadu,3,6,3,standard,2375.35,45935.54
+1096,Karnataka,14,1,5,luxury,2328.33,70882.09
+1097,Punjab,7,6,3,budget,3344.23,89526.72
+1098,Andaman,9,3,3,standard,3051.33,122919.19
+1099,Maharashtra,2,3,7,luxury,2161.75,29869.79
+1100,Goa,12,3,12,budget,2671.83,94718.04
+1101,Goa,4,6,10,budget,3739.81,67693.8
+1102,Punjab,11,5,8,premium,2072.25,168693.42
+1103,Tamil Nadu,7,4,7,standard,2625.35,66590.56
+1104,Goa,13,2,12,standard,4397.15,122949.56
+1105,Karnataka,3,4,2,premium,3210.09,51760.14
+1106,West Bengal,6,2,1,luxury,3310.76,76826.64
+1107,Andaman,9,3,6,luxury,3510.36,194442.61
+1108,Karnataka,6,1,11,luxury,2969.58,40518.03
+1109,Tamil Nadu,5,6,11,budget,3025.51,60473.91
+1110,Punjab,10,6,8,luxury,3254.49,281472.49
+1111,Andaman,11,6,7,luxury,3462.69,497719.34
+1112,Tamil Nadu,5,2,12,luxury,2798.1,61822.22
+1113,West Bengal,2,2,10,premium,2470.48,14334.57
+1114,Uttar Pradesh,11,2,8,standard,3390.05,60371.99
+1115,Andaman,11,6,8,standard,3649.75,267227.42
+1116,Andaman,11,4,1,premium,5074.33,314930.7
+1117,Himachal Pradesh,9,1,12,premium,2817.76,57142.74
+1118,Uttarakhand,14,2,12,standard,3440.23,96012.77
+1119,Goa,6,4,1,budget,3742.32,73435.97
+1120,Punjab,7,1,10,premium,3261.69,31589.38
+1121,Himachal Pradesh,3,4,2,luxury,4572.53,89294.84
+1122,Uttar Pradesh,9,5,4,premium,2269.1,156133.13
+1123,Karnataka,6,2,10,standard,3614.9,43260.82
+1124,Tamil Nadu,4,2,11,standard,2115.95,23946.72
+1125,Tamil Nadu,9,6,4,standard,3498.52,186948.75
+1126,Rajasthan,2,4,10,budget,4285.6,23634.13
+1127,Maharashtra,10,4,8,luxury,3779.48,197864.14
+1128,Punjab,5,3,8,standard,3183.39,35318.97
+1129,Rajasthan,2,6,2,luxury,4221.28,86665.88
+1130,Punjab,4,3,5,luxury,3199.39,69418.01
+1131,Uttar Pradesh,3,3,12,luxury,2907.15,60531.01
+1132,Rajasthan,8,5,4,standard,3856.34,160206.92
+1133,Uttar Pradesh,12,2,3,luxury,3245.81,138173.11
+1134,Tamil Nadu,4,2,1,luxury,2204.58,47710.5
+1135,Karnataka,7,2,12,budget,3011.26,33060.37
+1136,Uttar Pradesh,1,3,2,standard,2569.19,7884.95
+1137,Uttarakhand,5,3,9,budget,3531.82,28032.43
+1138,Rajasthan,9,3,9,budget,3478.16,70372.88
+1139,Maharashtra,5,1,2,luxury,3563.5,33795.58
+1140,Kerala,2,5,9,standard,2912.39,29716.32
+1141,Uttarakhand,7,3,1,budget,2410.28,51305.96
+1142,Andaman,14,3,12,standard,5249.21,253716.22
+1143,Goa,10,6,12,standard,5128.05,305193.82
+1144,West Bengal,1,3,1,standard,3133.68,8448.06
+1145,Himachal Pradesh,11,2,2,premium,2865.97,113775.85
+1146,West Bengal,2,1,5,luxury,3437.35,13383.89
+1147,Uttarakhand,14,3,4,budget,2839.29,92983.18
+1148,West Bengal,10,3,1,budget,2975.73,73638.76
+1149,Punjab,3,6,12,premium,2061.93,65496.63
+1150,Maharashtra,7,2,2,budget,3303.22,28355.5
+1151,Rajasthan,2,5,9,standard,4053.88,31106.4
+1152,Rajasthan,7,1,12,premium,2456.44,34676.08
+1153,Ladakh,1,4,12,luxury,5301.12,47288.48
+1154,Kerala,2,3,7,premium,4897.21,29549.83
+1155,Goa,1,3,5,luxury,5011.01,23855.89
+1156,Himachal Pradesh,11,6,10,budget,3360.81,190559.55
+1157,Punjab,10,6,3,luxury,3255.75,340246.54
+1158,Himachal Pradesh,13,6,4,standard,2436.0,239501.94
+1159,Ladakh,8,4,2,standard,5905.93,165293.16
+1160,Ladakh,7,3,11,luxury,5013.19,224957.44
+1161,Goa,7,5,4,standard,5269.76,154072.67
+1162,Goa,7,2,6,budget,4176.71,30611.09
+1163,Uttarakhand,4,2,6,standard,2691.57,19911.85
+1164,Ladakh,14,2,2,budget,6156.89,107112.89
+1165,Maharashtra,12,5,7,luxury,3605.64,315721.08
+1166,Himachal Pradesh,7,2,3,premium,3259.15,70348.33
+1167,Ladakh,8,1,8,standard,4884.52,41375.79
+1168,Uttar Pradesh,10,4,10,premium,2647.72,158390.79
+1169,Andaman,1,2,5,premium,4886.54,14954.83
+1170,Kerala,8,2,5,premium,2815.72,74117.05
+1171,Uttarakhand,6,4,2,standard,4058.77,83467.39
+1172,Kerala,9,4,11,budget,2925.55,88509.18
+1173,Rajasthan,3,5,1,premium,4172.51,79120.06
+1174,Maharashtra,1,1,2,luxury,3286.41,5527.03
+1175,Tamil Nadu,11,3,9,premium,2688.41,112690.01
+1176,Himachal Pradesh,11,5,6,luxury,3733.41,296334.69
+1177,Andaman,9,3,6,premium,4658.76,137772.32
+1178,West Bengal,4,4,9,luxury,2671.93,84468.56
+1179,Maharashtra,7,6,7,standard,3718.68,100516.35
+1180,Rajasthan,8,4,6,premium,2368.93,94346.13
+1181,Uttar Pradesh,7,2,9,premium,3113.82,56091.03
+1182,Rajasthan,13,4,6,premium,2748.12,189127.63
+1183,Goa,12,6,8,luxury,3838.14,430699.71
+1184,Rajasthan,8,4,2,premium,2263.29,114057.11
+1185,Himachal Pradesh,11,4,10,budget,3102.71,120748.76
+1186,Rajasthan,14,3,2,budget,2493.61,81124.64
+1187,Maharashtra,4,1,9,standard,3062.9,11241.36
+1188,Rajasthan,2,5,8,luxury,3081.25,46924.42
+1189,West Bengal,2,6,6,standard,3559.59,30867.09
+1190,Kerala,11,4,3,standard,3157.42,154603.13
+1191,Tamil Nadu,13,5,10,budget,3545.85,166849.94
+1192,Goa,8,1,4,premium,3005.92,42154.1
+1193,Andaman,10,6,4,premium,4872.08,416960.0
+1194,Punjab,9,6,9,standard,2711.0,118388.75
+1195,Ladakh,13,4,2,luxury,5526.46,636625.37
+1196,Uttar Pradesh,8,3,11,budget,2882.97,54250.47
+1197,West Bengal,1,5,1,premium,3344.03,20752.96
+1198,Kerala,4,4,2,budget,3759.33,35831.21
+1199,Kerala,11,1,4,budget,4656.67,33214.59
+1200,Goa,9,1,5,luxury,2918.59,55178.07
+1201,Andaman,11,4,7,budget,5597.35,158477.97
+1202,Karnataka,9,4,7,luxury,3364.56,190575.87
+1203,Andaman,10,4,2,standard,5369.16,188877.89
+1204,Kerala,14,1,9,luxury,2607.67,91961.52
+1205,Ladakh,13,6,10,luxury,5199.12,915603.45
+1206,Punjab,5,2,2,standard,3301.2,26292.22
+1207,Tamil Nadu,13,5,2,standard,3273.87,188579.2
+1208,Andaman,1,6,3,standard,5055.55,30153.97
+1209,Uttarakhand,13,3,9,premium,2484.59,133552.17
+1210,Rajasthan,6,6,1,luxury,2322.43,194267.52
+1211,Uttarakhand,11,2,10,budget,3379.93,59555.43
+1212,Goa,11,3,6,budget,2801.41,73547.47
+1213,Uttarakhand,13,3,9,standard,3086.98,112738.18
+1214,Andaman,14,3,11,premium,3973.58,323730.74
+1215,Kerala,13,6,3,luxury,2997.44,524494.57
+1216,Maharashtra,10,5,9,premium,3378.9,200213.43
+1217,Himachal Pradesh,14,6,12,budget,4441.22,248003.76
+1218,Maharashtra,12,6,12,luxury,3551.08,532182.61
+1219,Tamil Nadu,12,1,9,standard,2261.79,28994.26
+1220,Goa,2,4,8,premium,5073.32,43055.13
+1221,Uttar Pradesh,6,6,5,luxury,3203.7,186105.17
+1222,Uttar Pradesh,9,4,5,premium,3103.58,123899.6
+1223,Himachal Pradesh,1,3,10,luxury,2557.77,20725.47
+1224,Maharashtra,7,4,8,luxury,2548.49,125930.59
+1225,Himachal Pradesh,5,2,5,premium,4392.34,66816.53
+1226,Tamil Nadu,7,3,6,budget,3424.05,45660.71
+1227,Himachal Pradesh,8,4,10,standard,3090.13,126021.66
+1228,Ladakh,9,4,3,budget,5903.07,170913.83
+1229,Rajasthan,3,2,5,luxury,2846.45,38365.15
+1230,Himachal Pradesh,3,3,2,luxury,4620.4,58559.1
+1231,Andaman,11,5,12,luxury,3009.67,486449.9
+1232,Punjab,9,5,11,premium,2649.01,176401.86
+1233,Andaman,4,3,8,premium,4839.27,73659.5
+1234,Rajasthan,9,2,5,luxury,3842.82,122482.97
+1235,Kerala,3,4,8,premium,2742.61,47417.92
+1236,Uttarakhand,2,1,2,standard,3375.51,6726.19
+1237,Rajasthan,10,6,4,budget,2740.64,141982.0
+1238,Himachal Pradesh,10,6,5,standard,2480.03,170807.56
+1239,Tamil Nadu,12,6,2,budget,3224.68,147513.75
+1240,Andaman,8,6,7,budget,5224.83,169221.09
+1241,Karnataka,8,6,1,budget,2229.27,91039.68
+1242,West Bengal,11,5,10,standard,3555.82,177720.72
+1243,Goa,9,4,4,luxury,5216.72,418134.71
+1244,Goa,8,4,7,standard,3362.61,103694.82
+1245,Ladakh,12,6,10,luxury,4072.64,739246.13
+1246,Punjab,2,5,10,standard,2732.61,25388.38
+1247,Maharashtra,12,5,10,premium,2050.04,241692.46
+1248,Punjab,9,2,11,standard,2186.34,44629.91
+1249,Kerala,8,1,3,premium,4056.24,41743.76
+1250,Karnataka,4,5,8,premium,2490.57,64373.85
+1251,Punjab,1,3,4,budget,2918.0,7409.45
+1252,Rajasthan,11,4,11,standard,3260.86,153402.67
+1253,West Bengal,1,4,6,budget,2922.04,6784.84
+1254,Ladakh,6,5,4,standard,3195.47,110030.6
+1255,Kerala,5,6,9,budget,4343.35,69828.6
+1256,Uttarakhand,5,4,8,luxury,2909.67,96757.87
+1257,Tamil Nadu,8,3,12,budget,2478.68,55463.29
+1258,Andaman,6,3,11,budget,4897.79,74727.37
+1259,Uttarakhand,12,4,5,premium,2869.0,188075.83
+1260,Ladakh,6,3,7,luxury,4672.28,139429.1
+1261,Ladakh,14,3,11,luxury,4335.28,513098.5
+1262,Uttar Pradesh,1,6,5,luxury,2648.97,28685.88
+1263,Maharashtra,1,1,6,premium,3634.13,4057.88
+1264,Ladakh,2,6,5,luxury,5365.2,111549.8
+1265,Uttar Pradesh,2,5,1,luxury,3318.39,63958.6
+1266,Kerala,10,6,6,luxury,4638.55,376613.4
+1267,Ladakh,13,1,11,budget,3627.81,51543.66
+1268,Punjab,3,2,6,standard,2547.97,14543.06
+1269,Punjab,14,3,11,standard,2247.99,118775.17
+1270,Punjab,12,3,5,standard,1759.8,68556.13
+1271,West Bengal,14,5,7,standard,2632.3,168341.22
+1272,Karnataka,5,2,6,premium,3107.11,39428.66
+1273,Rajasthan,12,5,3,standard,2325.62,161666.29
+1274,Rajasthan,10,4,3,luxury,4226.45,310678.48
+1275,Punjab,6,2,2,luxury,2331.73,72480.67
+1276,Karnataka,5,3,10,budget,2796.7,36122.47
+1277,Himachal Pradesh,13,1,1,standard,2815.51,48746.55
+1278,Rajasthan,10,4,8,standard,2393.84,86002.46
+1279,Rajasthan,3,2,1,budget,2426.57,11579.24
+1280,Uttar Pradesh,10,5,7,standard,2259.55,82759.75
+1281,Rajasthan,11,5,1,budget,3620.43,108089.29
+1282,Goa,3,6,9,standard,2833.11,52363.74
+1283,Rajasthan,9,3,2,premium,2683.0,97575.51
+1284,Uttar Pradesh,4,6,9,standard,3579.47,68794.41
+1285,Rajasthan,2,1,5,luxury,2430.04,11308.12
+1286,Uttar Pradesh,7,2,3,luxury,2569.09,81189.78
+1287,Maharashtra,6,5,2,premium,1960.82,91838.91
+1288,Punjab,8,3,2,premium,2347.98,75562.72
+1289,Uttarakhand,5,4,3,luxury,3223.08,104289.94
+1290,Rajasthan,2,2,4,premium,3864.26,22481.55
+1291,Uttarakhand,5,6,3,standard,2500.09,77134.79
+1292,Andaman,3,3,9,budget,3400.72,25904.98
+1293,Uttarakhand,9,5,8,standard,2785.35,110966.04
+1294,West Bengal,12,5,10,luxury,3252.62,340800.54
+1295,Andaman,4,6,6,budget,4266.76,61987.36
+1296,Goa,5,6,2,premium,4154.51,133246.26
+1297,Kerala,8,2,11,luxury,3926.08,131473.93
+1298,Ladakh,1,5,8,luxury,4487.99,40580.52
+1299,West Bengal,6,2,12,premium,2568.86,59958.71
+1300,Tamil Nadu,14,3,1,budget,3101.47,91693.0
+1301,Ladakh,10,5,3,budget,5416.29,176775.97
+1302,Tamil Nadu,11,4,1,luxury,2306.23,252850.86
+1303,Maharashtra,7,5,1,budget,3504.91,74845.65
+1304,Karnataka,14,3,12,luxury,3267.85,335756.4
+1305,Uttarakhand,3,6,9,standard,2708.8,41373.65
+1306,Karnataka,3,6,7,budget,3797.46,35946.96
+1307,Ladakh,9,6,3,standard,4830.17,248956.25
+1308,Kerala,8,3,5,standard,2979.15,75234.5
+1309,Rajasthan,3,4,7,premium,3327.61,42836.18
+1310,Goa,4,3,6,standard,5075.1,34913.18
+1311,Andaman,12,5,3,standard,3160.76,258143.87
+1312,Himachal Pradesh,2,6,6,premium,3903.37,50423.8
+1313,Kerala,12,1,3,premium,4747.03,71171.67
+1314,Goa,5,4,3,standard,4876.42,80750.06
+1315,Maharashtra,7,2,5,standard,3762.76,41047.47
+1316,Punjab,12,1,12,standard,2179.32,33179.5
+1317,Karnataka,2,4,1,standard,3153.63,27094.42
+1318,Tamil Nadu,3,1,2,luxury,2105.79,15458.67
+1319,West Bengal,7,1,3,premium,1938.79,25250.52
+1320,Uttar Pradesh,6,5,8,budget,3014.68,56010.73
+1321,Karnataka,11,5,4,luxury,2358.01,284163.24
+1322,Karnataka,3,4,10,premium,4271.76,55941.91
+1323,Himachal Pradesh,13,4,9,luxury,4540.57,441248.74
+1324,Andaman,2,5,4,luxury,4834.46,87852.65
+1325,West Bengal,3,6,6,luxury,2195.86,65443.09
+1326,Maharashtra,12,1,1,premium,3623.29,67627.16
+1327,Rajasthan,10,6,2,standard,4372.55,201332.39
+1328,West Bengal,2,5,1,premium,2894.53,43128.92
+1329,Punjab,7,4,8,luxury,2412.39,140520.97
+1330,Uttarakhand,4,1,8,premium,2487.0,13065.54
+1331,Tamil Nadu,9,2,5,budget,2916.79,34124.0
+1332,Uttarakhand,4,4,6,standard,3667.18,41637.92
+1333,Uttarakhand,6,4,5,standard,3599.0,60948.03
+1334,Goa,14,6,2,luxury,3861.74,583255.1
+1335,Punjab,9,6,12,standard,2615.98,151734.24
+1336,Tamil Nadu,13,5,8,luxury,3579.33,378494.55
+1337,West Bengal,4,6,6,standard,3671.83,56937.12
+1338,Himachal Pradesh,12,3,7,standard,3901.79,122904.29
+1339,Andaman,13,6,5,premium,3544.66,398227.99
+1340,Karnataka,5,6,4,premium,2786.93,134593.28
+1341,Himachal Pradesh,5,5,11,standard,3481.51,109492.98
+1342,Uttarakhand,6,4,6,luxury,2463.99,109531.44
+1343,Maharashtra,4,1,2,luxury,2355.21,21618.16
+1344,Andaman,8,4,12,standard,3332.05,152337.36
+1345,Karnataka,12,3,2,budget,3935.68,85375.68
+1346,Uttar Pradesh,5,2,2,budget,2774.83,21509.82
+1347,Goa,11,4,12,budget,4386.6,170463.07
+1348,Kerala,6,1,5,luxury,3513.31,45348.54
+1349,Maharashtra,8,6,2,budget,2357.67,82479.49
+1350,Karnataka,9,5,2,standard,3315.37,134417.13
+1351,Karnataka,11,2,1,luxury,2418.36,136645.72
+1352,Rajasthan,2,3,12,budget,3160.98,16813.67
+1353,Himachal Pradesh,2,4,11,premium,3304.71,47467.85
+1354,Uttar Pradesh,13,6,3,premium,2720.71,298173.08
+1355,Ladakh,12,5,10,luxury,3632.34,676516.28
+1356,Kerala,1,5,5,luxury,3173.52,28786.36
+1357,Andaman,7,3,4,standard,5135.39,104733.43
+1358,Ladakh,12,4,2,premium,3858.65,294894.3
+1359,Tamil Nadu,4,1,7,standard,2536.53,8385.42
+1360,Punjab,9,6,10,luxury,2452.66,313239.32
+1361,Tamil Nadu,14,5,7,premium,2122.22,209849.53
+1362,Goa,4,3,6,budget,3584.81,26779.32
+1363,Goa,7,6,11,luxury,5250.88,372495.65
+1364,Tamil Nadu,13,2,1,premium,2071.7,117552.35
+1365,Himachal Pradesh,4,4,8,standard,2761.91,48932.21
+1366,Punjab,10,3,4,standard,2404.66,66912.53
+1367,Ladakh,13,1,4,standard,5914.01,80705.42
+1368,Uttar Pradesh,13,6,4,budget,2891.54,172444.79
+1369,Tamil Nadu,12,1,2,luxury,3556.78,82995.31
+1370,Kerala,1,3,8,premium,4045.54,15664.51
+1371,Himachal Pradesh,5,1,12,budget,2485.81,16095.25
+1372,Karnataka,3,6,3,standard,2227.28,46442.49
+1373,Uttarakhand,2,2,4,standard,3579.74,13170.01
+1374,Andaman,8,3,7,budget,3301.46,65696.59
+1375,Andaman,11,2,11,budget,5653.6,96773.56
+1376,Uttarakhand,1,6,12,budget,3274.97,13453.3
+1377,Andaman,4,2,11,standard,5409.23,45773.92
+1378,Uttarakhand,2,3,6,luxury,2403.63,27770.73
+1379,Ladakh,4,1,6,standard,3522.1,17147.57
+1380,Himachal Pradesh,14,5,9,premium,3574.08,339623.34
+1381,Uttarakhand,10,1,7,luxury,3373.43,55508.75
+1382,Ladakh,4,4,3,standard,5536.49,91072.81
+1383,Himachal Pradesh,12,6,8,premium,2803.75,289834.64
+1384,Tamil Nadu,8,1,1,luxury,3783.61,59123.82
+1385,Ladakh,4,5,9,standard,5680.55,88168.14
+1386,Karnataka,11,2,11,standard,2372.56,66452.31
+1387,Uttar Pradesh,1,6,2,luxury,2110.95,28289.99
+1388,Uttarakhand,2,1,8,luxury,2564.34,11115.05
+1389,Uttarakhand,1,3,9,standard,3169.95,9476.76
+1390,Uttarakhand,3,6,9,budget,2965.04,37622.9
+1391,Andaman,4,1,4,premium,3743.62,26542.64
+1392,West Bengal,9,1,3,luxury,3103.03,63067.0
+1393,Himachal Pradesh,3,3,9,premium,2523.9,37263.04
+1394,Ladakh,4,5,6,standard,3534.45,75618.25
+1395,Rajasthan,6,4,1,premium,2701.65,93557.75
+1396,West Bengal,11,4,2,budget,2026.07,71711.02
+1397,Andaman,13,2,4,premium,5848.35,222880.2
+1398,Ladakh,5,4,12,standard,5039.31,133814.25
+1399,Uttarakhand,6,3,4,premium,2385.15,63692.35
+1400,Punjab,14,2,9,premium,3160.89,123963.92
+1401,Rajasthan,3,6,11,budget,2958.32,40923.39
+1402,Himachal Pradesh,7,3,8,premium,2706.53,93203.81
+1403,Ladakh,1,1,6,premium,5946.29,6390.96
+1404,Ladakh,8,2,4,standard,6117.72,115840.28
+1405,Karnataka,7,4,6,luxury,4106.46,178702.21
+1406,Rajasthan,6,3,1,standard,3008.14,45414.38
+1407,Maharashtra,11,4,7,luxury,3181.09,197567.72
+1408,Uttarakhand,1,1,5,standard,3137.73,3000.0
+1409,Karnataka,8,4,8,standard,2505.75,81823.19
+1410,Kerala,13,2,1,premium,3985.59,162898.13
+1411,Ladakh,11,3,11,premium,4565.79,250971.58
+1412,Ladakh,6,3,1,budget,4485.47,65252.64
+1413,Uttarakhand,4,1,10,budget,3792.95,11163.21
+1414,Uttar Pradesh,11,6,3,luxury,1998.88,282035.34
+1415,Goa,1,6,8,budget,3542.84,14693.32
+1416,West Bengal,2,3,4,budget,1905.99,11742.32
+1417,Himachal Pradesh,2,3,8,budget,3464.0,15357.09
+1418,Maharashtra,7,2,1,luxury,3743.56,103612.38
+1419,West Bengal,2,3,10,standard,2671.82,20036.76
+1420,Punjab,14,1,4,premium,3342.27,62712.52
+1421,Ladakh,5,5,8,budget,4648.86,78625.0
+1422,West Bengal,1,3,2,premium,2768.26,10071.08
+1423,Rajasthan,8,4,5,luxury,3467.39,156858.48
+1424,Karnataka,8,5,4,standard,3003.59,139843.58
+1425,Uttarakhand,1,4,8,budget,3051.35,7193.78
+1426,Maharashtra,10,5,3,luxury,2694.61,335095.48
+1427,Rajasthan,11,4,7,budget,3484.37,87602.79
+1428,Ladakh,14,2,2,premium,3648.02,175999.33
+1429,Uttarakhand,7,6,5,budget,3722.93,88961.48
+1430,Punjab,2,6,9,standard,3129.13,27382.57
+1431,Ladakh,5,1,5,budget,4730.69,18167.02
+1432,Goa,9,2,2,budget,5237.77,56312.06
+1433,Andaman,14,2,6,standard,4628.65,113786.8
+1434,Rajasthan,10,6,9,premium,3908.11,305957.57
+1435,Uttar Pradesh,9,1,4,luxury,2549.31,52727.99
+1436,Andaman,4,1,3,premium,5831.14,37636.45
+1437,Maharashtra,14,1,9,budget,3138.39,29125.35
+1438,Himachal Pradesh,2,3,7,budget,4649.33,15446.57
+1439,Uttar Pradesh,10,3,5,standard,2433.21,72843.83
+1440,Goa,3,2,8,budget,2958.84,13242.23
+1441,West Bengal,13,3,2,budget,2888.77,70655.7
+1442,Himachal Pradesh,4,4,9,budget,3923.6,40827.9
+1443,Himachal Pradesh,8,2,6,budget,2918.92,34373.06
+1444,Himachal Pradesh,13,2,9,premium,2638.75,112220.81
+1445,Maharashtra,6,1,10,premium,3835.8,31533.53
+1446,Andaman,10,2,10,premium,4786.89,180683.13
+1447,Andaman,1,5,3,budget,3304.27,15951.61
+1448,Kerala,13,4,7,luxury,3332.13,301948.45
+1449,Tamil Nadu,10,6,4,budget,3688.72,164978.79
+1450,Maharashtra,12,5,10,luxury,2685.84,319205.97
+1451,Uttarakhand,9,4,8,standard,3674.44,98010.86
+1452,Tamil Nadu,13,3,1,premium,2598.99,164186.45
+1453,Uttar Pradesh,11,1,10,premium,2745.87,45771.8
+1454,Karnataka,4,2,5,standard,4149.34,25508.92
+1455,Rajasthan,14,5,3,standard,3525.54,220631.27
+1456,Tamil Nadu,10,4,1,premium,3868.26,178400.24
+1457,Ladakh,1,6,4,standard,4706.34,35929.94
+1458,Tamil Nadu,14,3,10,luxury,3498.78,331847.46
+1459,Andaman,11,6,11,luxury,5783.19,717839.44
+1460,Uttar Pradesh,6,5,1,standard,2344.54,64221.94
+1461,Goa,6,2,11,standard,3127.38,47691.02
+1462,Himachal Pradesh,7,3,9,budget,3724.32,54854.39
+1463,Maharashtra,9,5,7,premium,2668.68,158869.64
+1464,West Bengal,12,6,4,premium,1941.29,254564.16
+1465,Punjab,3,5,10,budget,3445.42,36183.01
+1466,Tamil Nadu,8,2,5,luxury,2673.22,87425.85
+1467,Kerala,9,5,1,budget,2591.52,98155.46
+1468,Rajasthan,2,2,10,luxury,3401.74,28500.92
+1469,Goa,12,6,9,premium,4957.87,317418.05
+1470,Karnataka,6,5,2,luxury,3469.1,181682.27
+1471,Rajasthan,13,5,6,luxury,2360.62,295048.5
+1472,West Bengal,9,4,7,budget,3735.67,69007.24
+1473,Karnataka,11,5,3,luxury,2997.95,333879.02
+1474,Andaman,8,1,1,premium,5840.93,78067.91
+1475,Andaman,7,4,2,budget,4703.12,85194.14
+1476,Maharashtra,14,6,10,budget,2408.71,189353.9
+1477,Karnataka,2,4,2,premium,2392.85,33541.21
+1478,Ladakh,4,6,3,luxury,5229.55,257332.26
+1479,Goa,14,6,12,budget,3526.61,240685.44
+1480,Himachal Pradesh,7,2,12,luxury,2906.51,117343.61
+1481,Rajasthan,2,1,5,standard,2554.41,5879.7
+1482,Punjab,5,3,6,budget,1771.59,19534.36
+1483,Goa,1,3,5,budget,4574.36,8171.6
+1484,West Bengal,5,3,1,premium,3147.5,58665.7
+1485,Uttar Pradesh,5,3,7,budget,2660.5,21822.77
+1486,West Bengal,7,6,5,budget,3696.63,86004.62
+1487,Uttarakhand,12,3,10,luxury,3428.42,264817.09
+1488,Kerala,3,5,3,standard,2893.74,49631.0
+1489,Karnataka,7,5,7,premium,3838.8,133360.91
+1490,West Bengal,1,2,8,standard,2523.97,4076.02
+1491,West Bengal,1,6,5,luxury,2970.9,26517.67
+1492,Uttarakhand,12,2,5,budget,3446.98,47387.26
+1493,Kerala,5,3,2,luxury,3881.76,106030.05
+1494,Andaman,1,4,10,luxury,5575.36,44952.07
+1495,Punjab,4,2,8,luxury,1761.87,35025.16
+1496,Karnataka,9,6,3,standard,4335.13,199131.12
+1497,West Bengal,7,6,11,standard,2741.52,108716.08
+1498,Uttarakhand,14,1,12,standard,2749.76,45712.77
+1499,Uttar Pradesh,2,3,3,standard,2104.33,15165.79
+1500,Tamil Nadu,5,5,3,luxury,2222.61,119276.09
+1501,Uttar Pradesh,11,1,5,standard,3145.5,26955.26
+1502,Tamil Nadu,3,4,1,premium,4058.5,60411.95
+1503,Punjab,12,1,9,standard,3420.42,31734.82
+1504,Punjab,2,1,12,premium,2536.27,9039.48
+1505,Karnataka,12,1,12,budget,3727.91,34989.12
+1506,Karnataka,7,4,6,budget,3263.14,55315.34
+1507,Kerala,11,2,8,luxury,2464.04,127623.42
+1508,Himachal Pradesh,13,6,12,luxury,3153.72,590873.73
+1509,Karnataka,10,3,5,budget,3044.07,61560.86
+1510,Rajasthan,9,2,4,budget,3715.8,49004.23
+1511,Maharashtra,4,5,7,budget,3520.11,34717.31
+1512,Maharashtra,9,1,5,luxury,3341.4,52023.6
+1513,Goa,6,3,5,luxury,5272.66,167965.06
+1514,Rajasthan,14,3,8,premium,2330.78,144144.14
+1515,Himachal Pradesh,9,4,7,luxury,3947.81,267240.51
+1516,West Bengal,13,1,11,premium,3242.47,61667.53
+1517,Kerala,3,2,3,standard,3733.27,23033.29
+1518,Kerala,8,4,9,budget,2515.88,69619.73
+1519,Punjab,3,5,12,luxury,2138.61,85249.64
+1520,Uttarakhand,10,3,10,premium,3742.09,177397.72
+1521,Maharashtra,9,5,6,standard,3075.32,98616.29
+1522,Punjab,7,5,9,luxury,2564.52,131415.77
+1523,Goa,13,1,3,luxury,4258.53,114665.16
+1524,West Bengal,8,4,4,luxury,3044.55,208137.54
+1525,Uttar Pradesh,1,2,6,standard,3115.36,5084.11
+1526,Punjab,11,6,6,luxury,2706.7,266946.0
+1527,Tamil Nadu,8,1,1,luxury,3306.69,49832.61
+1528,Himachal Pradesh,10,3,4,luxury,4565.7,312903.4
+1529,West Bengal,10,2,10,budget,3131.27,53499.89
+1530,Karnataka,7,5,2,premium,2356.34,124424.23
+1531,West Bengal,2,1,12,budget,3397.11,5668.24
+1532,Punjab,5,4,11,budget,2394.67,37990.09
+1533,Goa,12,5,2,premium,5277.16,339515.74
+1534,Ladakh,1,1,8,luxury,5175.7,10507.74
+1535,Goa,13,6,6,standard,3863.51,209599.67
+1536,Maharashtra,12,5,10,budget,2733.36,127044.82
+1537,Uttar Pradesh,4,1,5,premium,2386.72,13181.31
+1538,Ladakh,12,6,1,luxury,4594.54,654747.11
+1539,Tamil Nadu,1,3,5,luxury,3513.34,18876.2
+1540,Andaman,3,6,5,standard,3753.77,74095.67
+1541,Goa,13,3,5,standard,3694.87,134742.7
+1542,Ladakh,3,4,12,standard,3566.25,61475.08
+1543,Maharashtra,4,4,11,budget,2575.59,33395.67
+1544,Rajasthan,1,3,9,standard,2832.07,8162.56
+1545,Goa,1,4,2,premium,4190.57,22088.25
+1546,Andaman,13,3,10,premium,3355.3,268462.4
+1547,Uttar Pradesh,7,5,10,premium,3318.54,145946.61
+1548,Punjab,3,1,12,budget,3121.18,7187.18
+1549,Punjab,13,3,4,budget,2688.41,88522.86
+1550,West Bengal,5,4,8,budget,2039.72,32005.39
+1551,Karnataka,6,3,5,premium,2992.29,68864.18
+1552,Himachal Pradesh,3,1,7,budget,4259.37,8536.56
+1553,Maharashtra,1,3,3,luxury,1987.86,14537.2
+1554,Uttarakhand,4,5,11,luxury,3986.3,142219.76
+1555,Ladakh,5,4,12,budget,4842.66,89619.61
+1556,West Bengal,11,4,3,premium,1915.85,134485.96
+1557,Tamil Nadu,9,6,8,premium,3582.92,215803.99
+1558,Kerala,11,1,2,premium,4062.57,65468.43
+1559,Karnataka,3,1,11,premium,2379.46,14449.49
+1560,Karnataka,8,2,2,standard,3247.2,44961.42
+1561,Maharashtra,3,5,12,premium,3134.78,66531.05
+1562,Kerala,14,5,7,premium,4202.96,304303.14
+1563,Punjab,1,3,6,luxury,2376.07,13818.54
+1564,Goa,6,6,5,luxury,4838.39,294108.62
+1565,Tamil Nadu,3,5,1,premium,3333.78,66752.87
+1566,Ladakh,8,2,8,standard,4467.93,63420.7
+1567,Uttarakhand,8,4,9,premium,2338.37,107949.77
+1568,West Bengal,8,3,3,premium,1962.61,81528.64
+1569,Uttar Pradesh,14,3,1,premium,2147.95,140969.17
+1570,Kerala,4,4,5,budget,4444.23,47267.52
+1571,West Bengal,7,3,5,standard,2797.47,53127.52
+1572,Maharashtra,5,3,5,luxury,2945.67,81928.52
+1573,Kerala,11,3,4,budget,3097.59,87087.35
+1574,West Bengal,7,1,2,budget,3679.95,15526.49
+1575,Rajasthan,13,5,9,luxury,3365.1,387538.91
+1576,Himachal Pradesh,7,1,1,premium,4123.1,40356.68
+1577,Andaman,8,4,9,standard,5433.93,168842.61
+1578,Andaman,2,4,9,premium,3114.53,47493.01
+1579,West Bengal,8,1,11,standard,2575.44,22974.88
+1580,Ladakh,13,1,7,standard,4605.63,52338.99
+1581,Goa,4,4,10,premium,3678.62,96545.33
+1582,West Bengal,10,1,10,budget,2629.52,23994.15
+1583,Uttarakhand,5,5,12,premium,3827.55,132632.83
+1584,Maharashtra,3,2,6,luxury,2711.76,27991.2
+1585,Uttarakhand,14,3,7,luxury,3217.09,219956.32
+1586,Uttarakhand,4,1,9,budget,3956.84,9432.5
+1587,Ladakh,5,4,3,premium,6046.53,148628.44
+1588,Ladakh,9,6,4,luxury,6029.22,546909.43
+1589,Rajasthan,7,1,4,luxury,2322.06,46471.92
+1590,Punjab,2,6,5,luxury,2887.73,59482.47
+1591,Uttar Pradesh,2,2,5,budget,3605.75,8409.01
+1592,Rajasthan,10,1,9,budget,3062.01,22383.87
+1593,Uttar Pradesh,3,6,10,standard,2506.85,47284.53
+1594,Uttar Pradesh,9,6,9,premium,2619.68,209086.45
+1595,Ladakh,13,6,10,budget,5091.03,351145.01
+1596,West Bengal,8,5,7,standard,3024.0,77531.67
+1597,Goa,14,1,7,standard,5046.88,48296.71
+1598,Uttar Pradesh,10,5,2,budget,2407.2,86181.78
+1599,Karnataka,11,1,9,budget,3071.12,23871.94
+1600,Ladakh,13,5,5,standard,5307.22,330285.56
+1601,Uttar Pradesh,5,2,9,standard,2071.27,20574.38
+1602,Goa,5,1,3,luxury,5059.04,51596.17
+1603,Himachal Pradesh,12,3,7,premium,4490.9,210695.18
+1604,Tamil Nadu,10,1,9,standard,3956.94,34026.74
+1605,Maharashtra,6,1,1,premium,2601.23,23621.85
+1606,Punjab,11,5,2,standard,1861.61,108178.31
+1607,Andaman,5,6,9,premium,3593.99,156609.53
+1608,West Bengal,7,2,3,luxury,3389.52,94640.15
+1609,Kerala,2,3,7,luxury,4879.14,45611.64
+1610,Karnataka,10,6,6,budget,3148.4,100254.31
+1611,Maharashtra,6,3,8,premium,3904.18,71262.87
+1612,Maharashtra,12,6,8,standard,2877.27,158930.86
+1613,Uttarakhand,4,4,12,budget,4143.1,39891.58
+1614,Punjab,10,5,7,standard,3238.78,114138.14
+1615,Tamil Nadu,12,5,6,standard,2789.31,125017.36
+1616,Ladakh,1,1,1,standard,4436.32,4414.97
+1617,Uttarakhand,9,2,4,premium,2333.91,69488.65
+1618,West Bengal,14,1,1,premium,2934.31,59161.08
+1619,Rajasthan,6,5,7,budget,3277.15,45476.5
+1620,Kerala,5,4,1,standard,4359.39,72329.04
+1621,Uttarakhand,4,2,4,luxury,3233.83,64800.13
+1622,Rajasthan,11,5,6,standard,2679.31,140277.9
+1623,Uttarakhand,1,4,5,luxury,2925.67,19616.19
+1624,Punjab,6,2,12,premium,2016.06,44965.21
+1625,Punjab,7,1,5,premium,3190.83,26614.94
+1626,Uttarakhand,8,5,1,standard,2292.92,106927.79
+1627,Uttar Pradesh,8,5,6,premium,3477.75,130544.57
+1628,West Bengal,10,4,1,premium,3108.32,167827.73
+1629,Uttar Pradesh,12,3,11,luxury,3463.13,208550.19
+1630,Uttarakhand,13,3,1,luxury,2352.92,231112.13
+1631,Uttarakhand,5,3,7,luxury,4078.34,91676.89
+1632,Himachal Pradesh,10,2,6,premium,2389.2,81466.85
+1633,Uttarakhand,14,6,9,standard,2294.52,205206.16
+1634,Rajasthan,10,6,4,premium,3197.84,248301.61
+1635,Karnataka,13,4,3,premium,3826.41,249453.23
+1636,Tamil Nadu,6,4,11,budget,2799.23,47754.25
+1637,Karnataka,10,6,11,premium,2688.72,262205.17
+1638,Uttar Pradesh,1,4,11,budget,2570.62,7790.52
+1639,Kerala,11,1,3,luxury,3379.9,83183.55
+1640,Punjab,14,2,8,luxury,2369.79,119129.76
+1641,Goa,4,5,9,premium,3562.87,97054.61
+1642,West Bengal,14,1,10,budget,3002.81,31968.65
+1643,Uttar Pradesh,4,5,7,premium,2828.44,60572.84
+1644,Himachal Pradesh,6,6,9,standard,3922.75,134043.75
+1645,Karnataka,4,4,12,premium,3884.9,90631.87
+1646,Kerala,6,5,7,budget,4819.53,68144.16
+1647,Himachal Pradesh,2,3,9,standard,3183.36,16798.98
+1648,Uttar Pradesh,5,5,4,standard,3414.73,74364.96
+1649,Tamil Nadu,1,3,8,premium,2591.63,10297.33
+1650,Goa,13,2,6,budget,4530.47,63405.69
+1651,Ladakh,12,2,7,luxury,3972.96,229518.07
+1652,Maharashtra,5,2,9,luxury,3412.74,64785.65
+1653,Punjab,1,5,2,luxury,3056.09,23323.14
+1654,Maharashtra,5,1,11,budget,3113.98,11404.96
+1655,Punjab,1,6,1,luxury,1896.13,24393.78
+1656,Uttarakhand,14,1,1,premium,3732.17,72424.36
+1657,Maharashtra,14,1,4,standard,2605.65,45057.15
+1658,Rajasthan,2,1,8,standard,2907.6,6044.26
+1659,Uttarakhand,10,3,8,budget,4012.63,53602.15
+1660,Maharashtra,10,1,11,standard,3245.53,37642.46
+1661,Kerala,2,5,12,luxury,3329.48,84045.99
+1662,Uttarakhand,12,6,5,premium,4105.02,276979.6
+1663,Himachal Pradesh,9,6,10,budget,3241.97,162983.48
+1664,Maharashtra,10,3,6,luxury,3724.94,184799.86
+1665,Tamil Nadu,13,4,1,luxury,2899.18,300335.72
+1666,Andaman,10,3,11,luxury,4633.2,310607.31
+1667,Uttarakhand,3,5,6,budget,3554.99,26628.88
+1668,Rajasthan,2,4,10,budget,2622.24,15058.93
+1669,Rajasthan,5,1,3,luxury,2721.2,30677.71
+1670,Kerala,14,2,9,standard,4135.32,99649.91
+1671,Maharashtra,9,1,4,premium,2771.2,42447.33
+1672,Andaman,7,6,12,premium,4745.0,308622.04
+1673,Uttar Pradesh,12,5,9,standard,2286.56,131735.59
+1674,Himachal Pradesh,5,6,9,budget,2997.46,66566.71
+1675,Maharashtra,3,1,10,premium,3622.98,19097.05
+1676,Maharashtra,6,1,5,premium,2254.05,21563.45
+1677,Tamil Nadu,1,2,10,premium,3732.93,12480.21
+1678,Punjab,6,6,5,standard,2447.11,72408.63
+1679,Karnataka,13,3,12,premium,2608.32,202977.15
+1680,Tamil Nadu,10,6,11,premium,3770.28,291026.03
+1681,West Bengal,14,2,2,standard,1994.9,70096.42
+1682,Punjab,5,1,6,standard,2156.43,10653.53
+1683,Andaman,8,1,11,luxury,3016.37,72591.81
+1684,Uttarakhand,6,4,3,luxury,3864.18,133088.39
+1685,Himachal Pradesh,14,4,9,budget,3240.18,143255.34
+1686,Ladakh,8,5,3,premium,4192.72,296081.18
+1687,Uttar Pradesh,4,2,12,budget,2265.88,20116.06
+1688,Karnataka,11,3,11,premium,4257.79,163865.57
+1689,Rajasthan,9,5,5,budget,2955.3,89241.79
+1690,Uttar Pradesh,10,6,10,standard,2715.6,172857.7
+1691,Kerala,12,4,3,budget,4508.65,148916.85
+1692,Karnataka,6,6,10,budget,3722.06,79848.01
+1693,Uttarakhand,8,3,9,luxury,3677.81,147516.66
+1694,Karnataka,11,5,10,luxury,3447.38,357372.66
+1695,Karnataka,5,6,9,premium,3572.51,112887.09
+1696,Punjab,3,4,8,luxury,3393.89,59936.2
+1697,Rajasthan,2,3,5,luxury,4436.16,41308.86
+1698,Goa,3,4,12,budget,3854.68,36435.24
+1699,Goa,7,5,1,luxury,5262.69,273087.57
+1700,Uttarakhand,9,2,9,premium,2261.51,67698.24
+1701,West Bengal,2,4,10,luxury,2216.95,50224.75
+1702,Andaman,4,1,2,standard,3131.39,19144.85
+1703,Karnataka,1,1,11,standard,3317.92,3308.79
+1704,Goa,4,6,10,budget,3137.95,58034.9
+1705,Rajasthan,11,2,9,standard,2822.31,53389.62
+1706,Rajasthan,3,4,5,premium,2902.85,47326.22
+1707,Punjab,14,1,9,luxury,3390.99,75643.6
+1708,Goa,12,3,3,standard,4589.58,153660.66
+1709,Andaman,9,6,9,luxury,5716.07,553462.83
+1710,Kerala,11,5,3,premium,3528.29,260513.69
+1711,Andaman,13,1,10,budget,3699.72,52985.64
+1712,West Bengal,2,1,6,luxury,2501.35,9766.6
+1713,Uttarakhand,4,3,4,premium,3370.13,66334.86
+1714,Himachal Pradesh,13,2,12,budget,4346.73,94021.56
+1715,Kerala,8,5,7,premium,3978.59,149619.91
+1716,Punjab,4,6,8,budget,2172.07,31030.21
+1717,Ladakh,6,4,7,budget,3850.39,71475.68
+1718,Uttarakhand,12,5,7,luxury,2525.07,275128.4
+1719,West Bengal,14,5,9,budget,2909.93,114713.57
+1720,Uttar Pradesh,14,6,9,premium,2860.43,284602.01
+1721,Uttarakhand,6,6,4,luxury,3170.09,222494.04
+1722,Tamil Nadu,8,3,2,luxury,2789.01,139916.59
+1723,Maharashtra,9,3,10,budget,3626.11,62758.38
+1724,Ladakh,9,6,11,luxury,4785.32,569498.06
+1725,Karnataka,7,6,3,standard,4298.56,146422.91
+1726,Rajasthan,10,4,11,standard,3070.19,132004.02
+1727,Ladakh,5,6,8,standard,4500.2,131803.62
+1728,Andaman,12,4,3,budget,3124.99,137471.51
+1729,Goa,6,5,10,luxury,4744.42,296316.47
+1730,Himachal Pradesh,2,6,3,standard,2707.38,41482.38
+1731,Rajasthan,14,3,8,budget,2707.75,79375.73
+1732,Uttarakhand,5,4,11,luxury,2331.47,110973.92
+1733,Himachal Pradesh,8,4,9,luxury,2520.75,160255.59
+1734,Himachal Pradesh,5,3,1,luxury,2779.19,114996.26
+1735,Maharashtra,6,1,1,premium,2231.25,22064.29
+1736,Karnataka,9,6,1,premium,2605.07,201372.64
+1737,Uttar Pradesh,4,4,10,budget,2487.42,33958.29
+1738,Uttar Pradesh,11,5,6,luxury,3031.97,225468.17
+1739,Uttar Pradesh,14,6,3,premium,2455.73,261012.5
+1740,Tamil Nadu,6,1,4,luxury,3504.06,44548.89
+1741,Ladakh,6,6,6,luxury,6065.95,359379.07
+1742,Tamil Nadu,1,4,6,standard,3053.49,10111.63
+1743,Ladakh,3,1,5,standard,4250.48,14960.22
+1744,Punjab,14,6,2,standard,1765.06,143703.62
+1745,West Bengal,6,6,9,budget,1894.55,60268.23
+1746,Uttarakhand,14,5,2,standard,2560.27,195420.75
+1747,Tamil Nadu,11,5,2,standard,3384.71,124392.37
+1748,Ladakh,2,6,10,luxury,4145.91,111915.45
+1749,Andaman,3,4,7,standard,5498.79,55038.65
+1750,Punjab,14,1,1,premium,1860.89,44157.75
+1751,Maharashtra,13,5,3,luxury,3073.32,414501.58
+1752,Tamil Nadu,11,3,4,budget,3328.88,73012.4
+1753,Tamil Nadu,9,2,3,standard,3710.93,65230.49
+1754,Ladakh,2,3,5,premium,3665.66,38215.32
+1755,Punjab,5,4,10,budget,2847.24,41557.44
+1756,Maharashtra,3,1,1,budget,3731.68,7497.84
+1757,Tamil Nadu,12,5,3,premium,3646.12,269388.34
+1758,Maharashtra,12,1,5,luxury,2274.94,60401.45
+1759,Tamil Nadu,13,3,6,standard,3153.92,111532.92
+1760,Himachal Pradesh,13,1,4,luxury,3175.7,106496.93
+1761,Karnataka,8,2,3,luxury,3549.42,121371.02
+1762,Karnataka,4,5,3,luxury,3057.83,123812.74
+1763,Ladakh,7,1,7,standard,4134.8,29010.03
+1764,Goa,2,6,4,premium,3802.15,68630.27
+1765,Goa,10,1,6,standard,4525.73,33508.25
+1766,Karnataka,1,4,8,premium,3812.15,14807.23
+1767,Punjab,12,3,7,premium,2779.46,119144.44
+1768,Kerala,10,6,12,luxury,2912.97,391845.81
+1769,Punjab,13,5,9,luxury,2625.28,294728.26
+1770,Ladakh,9,2,4,budget,5757.3,79982.51
+1771,Kerala,5,1,2,budget,4514.95,14102.8
+1772,Uttarakhand,10,6,2,standard,3258.09,158992.85
+1773,Uttar Pradesh,4,4,12,premium,1834.37,60184.16
+1774,Uttar Pradesh,7,6,6,premium,3208.79,129204.69
+1775,Uttarakhand,6,3,10,standard,2461.56,55090.77
+1776,Andaman,10,2,1,standard,4153.5,101019.34
+1777,Goa,7,4,9,standard,4767.39,94732.76
+1778,Goa,9,1,12,budget,5251.1,35587.96
+1779,Maharashtra,2,2,12,standard,3245.22,14686.12
+1780,Punjab,1,6,6,premium,2902.19,15277.7
+1781,Kerala,10,4,7,budget,3682.68,89291.17
+1782,Karnataka,11,3,4,standard,3910.06,128133.85
+1783,West Bengal,1,1,4,standard,3389.87,3676.75
+1784,Uttarakhand,1,2,10,luxury,2140.36,13006.94
+1785,Uttar Pradesh,12,5,7,standard,3345.48,137486.24
+1786,West Bengal,11,1,4,luxury,3229.57,80656.1
+1787,Uttar Pradesh,14,6,5,budget,2921.31,139717.29
+1788,Punjab,1,1,2,luxury,2724.16,5430.0
+1789,Punjab,1,6,10,luxury,2797.79,31978.47
+1790,Kerala,5,2,4,premium,3038.63,54296.84
+1791,Maharashtra,13,2,4,standard,2941.24,72883.93
+1792,Maharashtra,9,3,1,premium,3780.26,120424.54
+1793,Andaman,8,1,2,standard,4015.11,40916.77
+1794,Ladakh,6,1,1,luxury,5735.73,80237.21
+1795,Uttar Pradesh,9,3,1,luxury,3516.75,154185.37
+1796,Kerala,9,2,10,budget,4774.85,67954.81
+1797,Goa,4,1,3,premium,3495.6,25704.45
+1798,Rajasthan,12,3,7,premium,3910.9,146402.26
+1799,Punjab,11,5,8,standard,2886.89,111090.28
+1800,Uttar Pradesh,8,5,3,luxury,2084.99,206328.37
+1801,Punjab,11,3,4,luxury,2283.25,146190.05
+1802,Punjab,14,6,3,budget,2477.13,139247.01
+1803,Ladakh,13,6,6,luxury,5651.22,670641.94
+1804,Tamil Nadu,14,5,7,standard,3960.15,193990.56
+1805,Ladakh,1,4,4,standard,3643.97,16628.82
+1806,Ladakh,5,4,4,budget,5822.53,87698.15
+1807,Uttarakhand,7,4,6,luxury,3201.58,144997.36
+1808,Ladakh,6,6,5,standard,3392.51,131118.25
+1809,West Bengal,10,4,6,budget,2903.68,62309.3
+1810,Karnataka,3,2,5,luxury,3606.96,37355.43
+1811,Andaman,4,1,9,premium,3417.37,24607.36
+1812,Uttarakhand,10,4,11,budget,2341.59,81951.99
+1813,Tamil Nadu,8,3,9,luxury,3504.97,151857.44
+1814,Kerala,3,4,2,budget,4114.88,34015.17
+1815,West Bengal,1,6,4,premium,2667.05,25221.81
+1816,Punjab,4,4,4,premium,1759.13,52593.95
+1817,Maharashtra,2,1,6,premium,2729.07,6440.19
+1818,Uttarakhand,3,1,2,standard,4178.19,11225.32
+1819,Kerala,5,2,4,luxury,4127.71,96013.02
+1820,Himachal Pradesh,6,3,1,premium,3147.13,111741.24
+1821,Karnataka,2,2,5,standard,2575.33,10178.23
+1822,Kerala,1,4,11,standard,3117.76,13902.51
+1823,Andaman,14,3,12,luxury,4870.26,515473.48
+1824,Rajasthan,5,4,3,luxury,2390.05,124740.09
+1825,Uttar Pradesh,14,3,3,standard,3146.73,126616.33
+1826,Goa,4,5,10,luxury,4505.3,181920.1
+1827,Himachal Pradesh,9,4,10,standard,2966.04,131678.29
+1828,Punjab,11,2,2,budget,3194.12,45550.65
+1829,Uttar Pradesh,5,2,1,premium,3262.57,36767.47
+1830,Rajasthan,4,1,6,standard,2610.28,10525.91
+1831,Karnataka,4,2,7,standard,2915.77,23174.49
+1832,Kerala,2,3,7,budget,2545.22,10854.37
+1833,Kerala,5,4,9,standard,4378.1,60409.68
+1834,Goa,6,1,9,budget,3178.79,14604.25
+1835,Goa,8,6,1,standard,3971.28,144638.44
+1836,West Bengal,5,5,9,premium,3638.94,92605.75
+1837,Ladakh,6,1,2,luxury,3853.56,59837.98
+1838,Himachal Pradesh,11,3,12,luxury,3032.17,306657.97
+1839,Rajasthan,11,5,8,standard,3718.52,156938.11
+1840,Rajasthan,11,5,11,premium,3139.32,267642.46
+1841,West Bengal,12,1,10,luxury,3255.89,80222.95
+1842,Uttar Pradesh,12,5,3,luxury,2069.87,331397.59
+1843,Kerala,4,3,2,budget,2922.93,30714.08
+1844,Karnataka,1,1,10,standard,3614.18,3791.38
+1845,Tamil Nadu,6,1,10,luxury,3177.09,44572.35
+1846,Andaman,14,1,4,luxury,4936.95,159049.15
+1847,Rajasthan,3,4,6,budget,4180.65,23681.5
+1848,West Bengal,5,4,5,budget,3701.14,41633.13
+1849,Maharashtra,11,1,3,budget,3252.16,24643.66
+1850,Ladakh,13,5,10,luxury,5843.47,756784.35
+1851,Uttar Pradesh,8,3,8,standard,2912.48,56589.76
+1852,Maharashtra,5,3,2,budget,2509.01,28576.64
+1853,Andaman,3,3,10,budget,3009.51,29921.33
+1854,Uttar Pradesh,13,6,12,luxury,3625.83,606036.33
+1855,Rajasthan,14,4,12,standard,4174.09,217052.31
+1856,Himachal Pradesh,4,5,9,luxury,3294.37,133400.81
+1857,Tamil Nadu,11,6,11,premium,3494.32,324153.22
+1858,Punjab,8,2,9,luxury,1862.34,73102.6
+1859,Uttar Pradesh,2,4,7,luxury,1968.53,32128.14
+1860,Karnataka,4,5,12,budget,3676.93,51586.26
+1861,Karnataka,2,3,2,luxury,3859.98,38764.22
+1862,Uttar Pradesh,10,5,3,premium,3271.12,174479.33
+1863,Uttarakhand,6,2,2,standard,3354.7,35617.78
+1864,Goa,9,2,4,luxury,5204.95,183391.83
+1865,Himachal Pradesh,3,4,3,luxury,4410.68,116213.7
+1866,Karnataka,8,3,5,budget,3051.48,50757.4
+1867,Maharashtra,10,5,7,budget,1991.9,70967.54
+1868,Punjab,6,1,10,standard,3289.41,20884.29
+1869,Uttar Pradesh,3,3,6,budget,3525.96,16286.85
+1870,Tamil Nadu,2,1,2,standard,2340.51,5158.12
+1871,Uttarakhand,9,5,10,premium,3745.54,250427.2
+1872,Rajasthan,10,5,3,budget,3121.65,103263.73
+1873,Uttar Pradesh,4,4,4,luxury,2138.57,81291.85
+1874,Himachal Pradesh,6,6,3,luxury,3199.86,305455.5
+1875,Punjab,6,1,10,luxury,2160.59,30709.21
+1876,Karnataka,4,4,4,premium,3050.17,71149.24
+1877,Andaman,4,5,7,luxury,5490.53,175234.69
+1878,Kerala,10,5,4,budget,3294.0,141532.74
+1879,Ladakh,7,2,9,premium,4346.99,109921.35
+1880,Andaman,12,2,1,budget,5766.93,115942.79
+1881,Andaman,4,6,1,premium,5684.81,184314.13
+1882,Karnataka,5,1,4,luxury,3875.46,37742.52
+1883,Andaman,1,6,9,standard,3404.21,21395.2
+1884,Karnataka,7,2,3,luxury,3200.19,80704.84
+1885,Kerala,10,5,8,premium,3965.26,186048.71
+1886,Rajasthan,14,3,4,premium,3488.55,230676.24
+1887,Goa,3,6,7,standard,5088.39,57680.05
+1888,Himachal Pradesh,7,6,11,standard,4349.3,187935.45
+1889,Tamil Nadu,2,1,1,budget,3485.24,4981.62
+1890,Punjab,11,4,11,premium,2867.71,152317.3
+1891,Maharashtra,9,6,9,premium,3874.45,220094.12
+1892,Uttarakhand,2,3,2,luxury,2479.1,33523.4
+1893,West Bengal,6,1,6,luxury,3470.27,37031.53
+1894,Andaman,2,6,10,premium,5508.56,100694.43
+1895,Maharashtra,1,4,1,luxury,2191.86,22520.59
+1896,Tamil Nadu,13,5,8,budget,2940.95,122764.66
+1897,Rajasthan,13,1,4,budget,4131.77,37153.28
+1898,Andaman,2,3,8,premium,5339.61,44789.25
+1899,Uttar Pradesh,13,3,6,luxury,2773.7,175865.29
+1900,Tamil Nadu,1,5,12,budget,2190.64,11077.52
+1901,Maharashtra,13,3,5,budget,2866.37,67915.37
+1902,Punjab,8,6,4,premium,2380.85,177011.78
+1903,Punjab,2,2,2,premium,2812.83,13551.18
+1904,Himachal Pradesh,1,1,6,standard,3352.66,3529.07
+1905,Maharashtra,2,3,7,budget,3501.92,12936.71
+1906,Punjab,6,6,7,premium,3491.11,122811.91
+1907,Karnataka,12,6,11,premium,3207.63,304806.77
+1908,Punjab,5,2,5,premium,2377.63,35313.02
+1909,Tamil Nadu,10,1,5,premium,2683.03,37423.46
+1910,Kerala,2,5,3,premium,2760.01,49625.46
+1911,Karnataka,10,5,1,luxury,3182.76,347714.7
+1912,Himachal Pradesh,12,1,11,budget,2438.46,32669.92
+1913,Uttar Pradesh,12,1,7,premium,3025.14,42496.16
+1914,Karnataka,14,2,2,budget,3471.9,76503.43
+1915,Goa,6,2,7,standard,3495.75,37177.23
+1916,Andaman,3,3,4,premium,5087.05,81101.51
+1917,Maharashtra,7,2,10,luxury,3889.14,126765.3
+1918,Himachal Pradesh,11,3,10,standard,3412.12,145147.54
+1919,Goa,8,6,8,luxury,4280.47,340646.48
+1920,Punjab,12,6,12,standard,3254.84,234246.63
+1921,Tamil Nadu,4,3,8,standard,3348.62,29038.14
+1922,Uttarakhand,1,5,1,standard,3333.35,15255.35
+1923,Karnataka,10,1,6,luxury,2855.0,52109.13
+1924,Ladakh,9,3,1,luxury,3867.55,266405.6
+1925,Andaman,11,3,3,standard,4021.19,137915.72
+1926,Karnataka,6,3,9,premium,4280.0,96417.08
+1927,Rajasthan,13,5,6,budget,2755.54,108146.79
+1928,Goa,1,2,11,luxury,4465.2,16470.39
+1929,Karnataka,7,2,5,luxury,2440.4,72637.99
+1930,Uttar Pradesh,11,2,4,budget,3052.32,49673.0
+1931,Uttarakhand,3,3,11,luxury,3123.94,65201.65
+1932,Andaman,9,5,5,budget,4195.44,135445.76
+1933,Tamil Nadu,14,2,10,budget,3544.48,85002.1
+1934,Andaman,6,5,6,premium,4304.35,162553.25
+1935,Ladakh,4,5,6,budget,4930.99,56374.72
+1936,Goa,11,3,6,budget,5219.93,93944.17
+1937,Uttarakhand,5,1,1,luxury,3414.25,37649.23
+1938,West Bengal,4,2,3,premium,3676.95,38660.43
+1939,Tamil Nadu,2,3,2,budget,3540.23,14923.22
+1940,Rajasthan,14,6,1,luxury,2603.29,380963.56
+1941,Punjab,5,1,5,budget,1835.84,8252.61
+1942,Ladakh,13,6,1,luxury,5612.28,804398.0
+1943,Ladakh,12,5,8,luxury,3515.28,502145.89
+1944,Punjab,4,5,2,luxury,3431.79,113840.73
+1945,Punjab,7,4,1,luxury,2404.51,156349.51
+1946,Uttarakhand,7,3,12,standard,3410.56,67478.29
+1947,Kerala,4,1,5,premium,4355.95,23519.34
+1948,Tamil Nadu,3,2,5,premium,3857.02,26439.55
+1949,Uttar Pradesh,7,3,12,standard,3104.2,60656.33
+1950,Goa,6,1,3,premium,3909.5,37475.69
+1951,Maharashtra,13,2,11,standard,3443.44,90557.21
+1952,Rajasthan,2,4,9,premium,2340.81,31089.09
+1953,Kerala,1,3,4,luxury,4776.88,23667.24
+1954,Andaman,7,3,1,budget,4374.56,79497.26
+1955,Rajasthan,8,6,5,budget,3147.74,91832.28
+1956,Goa,12,5,2,budget,3085.35,137684.96
+1957,Tamil Nadu,2,5,12,budget,2222.49,20028.99
+1958,Ladakh,13,3,2,budget,4945.45,153397.32
+1959,Uttar Pradesh,12,4,12,premium,2989.23,232848.79
+1960,Himachal Pradesh,10,4,2,standard,3739.83,135461.84
+1961,Karnataka,13,5,5,luxury,2377.24,288416.51
+1962,West Bengal,3,2,6,budget,3171.78,11583.41
+1963,Tamil Nadu,8,3,7,luxury,2134.3,96297.12
+1964,Rajasthan,1,4,6,budget,3087.7,6940.56
+1965,Himachal Pradesh,10,1,10,standard,3684.85,47679.05
+1966,Karnataka,3,1,11,budget,3984.39,9317.4
+1967,Tamil Nadu,9,1,7,budget,3721.99,17836.3
+1968,Karnataka,11,1,1,luxury,3270.19,70826.99
+1969,Ladakh,11,2,9,budget,6246.57,100504.12
+1970,Himachal Pradesh,12,1,9,standard,3443.8,45445.28
+1971,Rajasthan,11,1,4,standard,4069.18,45909.27
+1972,Tamil Nadu,1,5,3,luxury,2200.88,25068.55
+1973,Goa,14,4,7,luxury,5316.69,419034.65
+1974,Kerala,3,3,2,budget,3588.06,22018.44
+1975,Andaman,7,3,12,budget,4453.0,86843.57
+1976,Maharashtra,4,2,12,budget,3193.82,22891.18
+1977,Uttarakhand,8,1,3,budget,3506.03,22670.94
+1978,Tamil Nadu,13,6,1,luxury,3385.94,493442.55
+1979,Ladakh,10,3,7,premium,5385.24,182102.76
+1980,Maharashtra,11,1,5,premium,3226.16,40284.19
+1981,Tamil Nadu,5,1,3,premium,3776.21,23610.68
+1982,Andaman,12,3,6,premium,4491.52,206960.35
+1983,Maharashtra,1,3,7,standard,3144.44,7148.6
+1984,Kerala,8,1,3,standard,4137.23,35863.76
+1985,Uttarakhand,7,5,3,luxury,3054.49,218667.61
+1986,Uttar Pradesh,3,4,11,standard,3193.0,35587.85
+1987,Uttar Pradesh,3,2,7,budget,3104.04,10200.71
+1988,Andaman,7,5,5,standard,4535.51,170769.1
+1989,Himachal Pradesh,5,2,12,standard,4286.44,50296.41
+1990,Uttarakhand,1,1,8,budget,2475.85,3000.0
+1991,Himachal Pradesh,14,3,11,standard,3031.47,171677.48
+1992,Rajasthan,3,2,12,budget,3630.76,18768.84
+1993,Uttar Pradesh,4,4,9,luxury,1855.25,71193.42
+1994,Goa,13,3,4,luxury,4115.68,344663.57
+1995,Ladakh,5,6,9,luxury,4276.95,272118.65
+1996,Andaman,9,5,12,standard,4830.69,229870.56
+1997,Tamil Nadu,13,4,5,standard,3826.17,139863.93
+1998,Andaman,10,1,2,budget,3166.01,31842.86
+1999,Karnataka,3,3,9,premium,3539.58,35625.15
+2000,Ladakh,14,4,11,premium,4946.78,369263.79
+2001,Goa,2,1,8,budget,3325.76,5248.22
+2002,Karnataka,7,2,7,luxury,4089.51,82683.39
+2003,Himachal Pradesh,5,6,2,luxury,3873.53,214303.27
+2004,Punjab,14,1,12,premium,2640.68,58432.31
+2005,Maharashtra,12,1,4,standard,3212.52,38421.85
+2006,Uttar Pradesh,5,3,1,luxury,2465.84,84888.56
+2007,Uttarakhand,4,2,9,budget,4170.71,22230.52
+2008,Goa,4,3,6,premium,4250.08,56942.9
+2009,Uttarakhand,10,6,9,standard,2410.26,146707.51
+2010,Maharashtra,4,1,2,premium,2162.05,14097.33
+2011,Rajasthan,1,5,5,standard,3408.26,13336.52
+2012,Ladakh,9,5,3,budget,3330.61,145626.1
+2013,Andaman,8,3,3,premium,3162.52,139864.62
+2014,West Bengal,1,4,5,standard,3247.21,10676.97
+2015,Goa,8,4,2,budget,2979.08,72121.9
+2016,Ladakh,4,5,3,budget,3857.27,67475.14
+2017,Himachal Pradesh,12,1,4,budget,4220.57,44471.03
+2018,Maharashtra,7,1,2,luxury,3209.13,50819.25
+2019,Kerala,7,2,3,luxury,4231.45,121136.1
+2020,Himachal Pradesh,3,4,10,budget,4023.06,37246.46
+2021,Uttar Pradesh,14,3,7,budget,3606.1,70492.89
+2022,Maharashtra,10,6,3,premium,3200.87,297071.75
+2023,Uttarakhand,1,1,6,budget,2249.11,3000.0
+2024,Rajasthan,13,5,1,budget,3880.8,144356.94
+2025,Punjab,11,5,10,budget,2143.29,87657.32
+2026,Tamil Nadu,4,6,6,premium,3631.72,73848.53
+2027,Ladakh,4,5,4,standard,3226.73,97665.33
+2028,Ladakh,9,4,10,standard,5430.93,202447.2
+2029,Andaman,2,6,11,luxury,4200.22,105037.13
+2030,Maharashtra,1,3,1,luxury,3529.87,19008.37
+2031,Maharashtra,10,1,11,standard,2794.24,28844.0
+2032,West Bengal,10,6,7,standard,2572.25,124892.24
+2033,Uttar Pradesh,4,3,11,premium,3168.09,57352.72
+2034,Rajasthan,14,6,5,luxury,4190.51,513362.87
+2035,Kerala,14,4,12,premium,3435.09,364913.32
+2036,Maharashtra,3,4,3,premium,2751.83,46661.54
+2037,Uttar Pradesh,9,2,1,luxury,2347.63,98238.89
+2038,Andaman,13,1,6,luxury,5477.83,118926.94
+2039,Rajasthan,7,1,3,standard,2370.01,19593.44
+2040,Tamil Nadu,5,3,11,standard,2892.26,44429.07
+2041,Himachal Pradesh,4,3,1,premium,4707.39,72944.8
+2042,Goa,5,1,6,luxury,5118.22,40871.96
+2043,Karnataka,9,4,10,premium,4035.11,206904.01
+2044,Karnataka,10,1,8,standard,2744.22,22892.09
+2045,Uttar Pradesh,12,1,1,budget,3618.51,26448.79
+2046,Tamil Nadu,1,3,4,premium,3663.54,17205.37
+2047,Uttarakhand,4,3,8,premium,2726.72,42689.79
+2048,Andaman,12,6,5,budget,3166.29,187538.58
+2049,Karnataka,3,3,8,standard,3277.62,24665.17
+2050,Ladakh,2,4,12,premium,5680.97,78943.36
+2051,Andaman,13,3,11,premium,5752.64,301652.49
+2052,Goa,12,1,11,premium,3826.19,61175.27
+2053,Punjab,2,5,3,premium,1815.96,36710.87
+2054,Punjab,14,2,12,standard,2679.26,84547.1
+2055,Andaman,10,3,9,standard,4039.35,120572.58
+2056,Goa,6,4,6,luxury,2946.34,164618.98
+2057,Uttarakhand,10,5,9,standard,2480.18,116916.42
+2058,West Bengal,6,4,9,budget,2866.99,43255.5
+2059,Karnataka,4,4,5,standard,4129.39,41718.05
+2060,Kerala,12,1,4,budget,2560.14,33305.84
+2061,Kerala,9,5,1,budget,2592.51,103910.59
+2062,Uttarakhand,5,1,7,premium,3545.69,22918.29
+2063,Uttarakhand,4,2,11,premium,2218.97,34460.25
+2064,Ladakh,5,5,10,standard,4351.91,136454.3
+2065,Himachal Pradesh,14,3,3,budget,2392.67,105951.95
+2066,Rajasthan,11,5,12,luxury,3435.67,356065.41
+2067,Kerala,6,3,1,luxury,3665.63,151431.37
+2068,Punjab,10,4,4,luxury,2142.82,221698.02
+2069,Andaman,10,1,11,standard,3440.96,50824.61
+2070,Rajasthan,8,6,6,premium,2715.18,162934.43
+2071,Andaman,9,4,3,premium,5394.35,277647.74
+2072,Uttar Pradesh,1,1,10,standard,3090.71,3000.0
+2073,Tamil Nadu,3,3,2,premium,3368.04,43761.94
+2074,Goa,5,4,3,premium,3067.34,100512.51
+2075,Uttarakhand,1,3,12,premium,2989.41,14866.91
+2076,Rajasthan,5,5,4,budget,4311.81,66765.43
+2077,Andaman,12,3,8,standard,3535.11,144196.3
+2078,Uttarakhand,10,6,7,budget,2842.24,115292.12
+2079,Tamil Nadu,2,6,8,standard,2487.53,30445.04
+2080,Himachal Pradesh,4,5,7,luxury,2473.29,127773.7
+2081,Tamil Nadu,8,1,1,premium,3134.1,35002.93
+2082,Punjab,8,4,12,luxury,2962.63,212565.44
+2083,Goa,4,3,3,premium,3993.71,85488.36
+2084,Tamil Nadu,1,5,1,premium,3629.02,23403.55
+2085,West Bengal,13,3,2,premium,3572.35,166456.06
+2086,Ladakh,14,2,6,standard,4927.43,102131.1
+2087,West Bengal,13,3,3,premium,3014.18,173039.39
+2088,Maharashtra,2,1,2,luxury,3262.44,12191.2
+2089,Kerala,12,3,7,luxury,4117.84,265656.7
+2090,Rajasthan,2,2,3,luxury,2892.69,27647.48
+2091,Rajasthan,4,5,10,standard,4263.05,65889.6
+2092,Tamil Nadu,9,5,4,premium,2656.62,193050.51
+2093,Tamil Nadu,12,4,3,budget,3144.2,108698.16
+2094,Ladakh,9,6,5,luxury,4682.38,477268.87
+2095,Kerala,11,2,2,budget,3272.07,64870.27
+2096,Karnataka,11,3,7,budget,4288.98,75463.01
+2097,Uttar Pradesh,1,1,5,premium,2146.97,3170.11
+2098,Ladakh,13,5,9,budget,6250.93,249661.25
+2099,Andaman,2,4,9,standard,3249.54,30006.04
+2100,West Bengal,10,1,5,luxury,3020.95,59673.15
+2101,Tamil Nadu,14,4,10,premium,2719.19,282850.38
+2102,West Bengal,6,2,6,standard,2588.37,25940.84
+2103,Karnataka,5,6,6,budget,2528.8,38138.43
+2104,Himachal Pradesh,5,3,1,premium,4072.75,85033.86
+2105,Tamil Nadu,5,3,2,standard,4018.07,50909.65
+2106,Karnataka,8,2,6,premium,3274.93,60084.34
+2107,Goa,3,3,12,luxury,4349.35,88825.71
+2108,Goa,7,2,7,premium,3111.92,62942.81
+2109,West Bengal,5,1,12,premium,2134.2,20938.46
+2110,Kerala,3,1,11,luxury,4043.62,23364.39
+2111,Himachal Pradesh,11,6,9,luxury,4758.73,560973.73
+2112,Goa,14,4,9,premium,4086.5,285446.13
+2113,Kerala,7,3,8,standard,3263.74,52672.17
+2114,Ladakh,10,4,4,standard,6180.73,250375.24
+2115,Ladakh,1,2,9,luxury,5794.33,21850.2
+2116,Karnataka,13,3,10,premium,4278.65,222044.14
+2117,Goa,7,6,10,standard,4182.24,162753.07
+2118,Rajasthan,2,3,4,luxury,2734.33,37999.69
+2119,Ladakh,8,4,11,standard,5670.51,154817.68
+2120,Himachal Pradesh,4,4,7,budget,4089.05,41098.55
+2121,Andaman,4,4,2,budget,4868.09,60611.04
+2122,Andaman,13,5,9,budget,4401.03,192480.44
+2123,Kerala,3,4,8,budget,4068.02,29297.17
+2124,Punjab,13,6,12,budget,2156.98,159708.8
+2125,Tamil Nadu,11,3,12,luxury,3353.02,258546.35
+2126,West Bengal,11,2,3,luxury,3516.58,136782.63
+2127,Himachal Pradesh,6,3,4,luxury,4428.39,159371.65
+2128,Himachal Pradesh,10,6,2,premium,3452.06,324685.85
+2129,Maharashtra,4,2,2,budget,2280.49,14261.77
+2130,Goa,5,1,2,luxury,2989.36,35705.43
+2131,Punjab,13,5,2,standard,3228.37,168736.16
+2132,Maharashtra,4,2,4,premium,3295.43,46769.89
+2133,Andaman,1,6,1,standard,3885.38,23846.98
+2134,West Bengal,3,6,10,budget,1996.11,33687.39
+2135,Tamil Nadu,10,1,6,luxury,2119.49,52186.37
+2136,Punjab,7,3,2,standard,2603.45,53117.81
+2137,Karnataka,5,6,9,budget,3386.77,60740.7
+2138,Goa,8,4,1,budget,5196.21,101073.11
+2139,Maharashtra,12,6,11,budget,2947.29,159254.59
+2140,Goa,12,6,12,budget,3245.05,189348.15
+2141,Karnataka,2,4,9,standard,3604.23,19397.77
+2142,Uttarakhand,5,4,11,budget,2203.25,39781.61
+2143,Tamil Nadu,2,5,7,luxury,2523.51,51713.21
+2144,Himachal Pradesh,2,6,9,budget,3105.46,27726.19
+2145,Himachal Pradesh,13,3,2,standard,3876.7,161967.22
+2146,Ladakh,13,5,3,standard,4689.42,362091.85
+2147,Rajasthan,8,3,3,luxury,3043.03,160141.35
+2148,Uttarakhand,7,3,11,budget,3286.53,46222.04
+2149,Uttarakhand,8,1,9,premium,2224.83,31352.9
+2150,Rajasthan,6,5,4,premium,3725.15,167226.87
+2151,Tamil Nadu,11,3,9,luxury,2180.26,153035.78
+2152,Tamil Nadu,2,3,6,premium,3578.12,24543.07
+2153,Tamil Nadu,4,6,10,premium,3696.31,123004.88
+2154,Uttarakhand,8,3,9,standard,2728.97,62665.44
+2155,Uttarakhand,4,5,5,budget,3749.67,45766.14
+2156,Himachal Pradesh,12,3,10,budget,4594.94,127011.07
+2157,Tamil Nadu,13,6,4,standard,2652.3,210185.18
+2158,Ladakh,4,3,6,standard,6029.32,55978.25
+2159,Goa,1,1,3,luxury,3788.78,8827.7
+2160,Uttarakhand,4,2,7,luxury,2568.81,38026.46
+2161,Uttarakhand,12,6,8,standard,2494.57,159286.94
+2162,Himachal Pradesh,3,5,2,standard,2490.24,46218.78
+2163,Uttarakhand,12,5,6,premium,2519.0,192967.69
+2164,Andaman,5,6,3,luxury,4407.12,303404.94
+2165,Rajasthan,11,4,11,luxury,2377.16,274392.3
+2166,Himachal Pradesh,7,5,11,standard,3767.77,150519.68
+2167,Karnataka,9,6,7,standard,3482.87,138516.1
+2168,Punjab,6,1,3,premium,1981.19,21907.74
+2169,Karnataka,7,4,7,premium,3715.75,125244.72
+2170,Andaman,6,3,2,premium,5804.35,156526.79
+2171,Tamil Nadu,8,6,3,luxury,2472.67,257944.12
+2172,Uttar Pradesh,11,2,5,budget,2495.08,38603.33
+2173,Tamil Nadu,6,1,11,premium,2045.46,26118.75
+2174,Uttar Pradesh,10,6,7,premium,3511.78,188155.75
+2175,Uttarakhand,11,3,10,standard,2138.17,79820.87
+2176,Andaman,1,3,12,luxury,4541.46,42084.84
+2177,Uttarakhand,12,3,4,standard,3276.37,112830.48
+2178,Maharashtra,4,3,7,premium,2911.18,42837.31
+2179,Goa,10,6,9,standard,4098.32,184682.7
+2180,West Bengal,11,5,7,budget,2303.82,78485.89
+2181,Himachal Pradesh,7,1,6,budget,2939.71,16395.88
+2182,Andaman,1,2,4,premium,5220.92,16682.65
+2183,Andaman,8,4,1,standard,4746.03,144240.35
+2184,Ladakh,6,5,1,standard,5151.44,157188.12
+2185,Andaman,3,4,9,luxury,4634.28,112550.19
+2186,Andaman,9,3,3,budget,4105.72,108299.5
+2187,Uttar Pradesh,13,6,2,premium,2884.21,289477.15
+2188,Maharashtra,2,2,2,luxury,3276.83,23758.09
+2189,Maharashtra,4,5,7,luxury,2214.69,83975.38
+2190,Rajasthan,5,2,8,luxury,3296.13,49703.51
+2191,Andaman,1,3,9,luxury,3492.17,24567.1
+2192,Kerala,14,4,6,standard,2723.05,133301.51
+2193,Karnataka,6,6,8,standard,3529.29,90997.29
+2194,Rajasthan,3,3,10,standard,4471.62,31108.71
+2195,Uttarakhand,13,4,12,luxury,2738.41,347838.4
+2196,Karnataka,1,6,4,premium,3352.17,26333.45
+2197,Tamil Nadu,12,6,2,budget,2587.96,148349.85
+2198,Rajasthan,10,6,4,luxury,2682.7,320292.2
+2199,Uttar Pradesh,11,6,7,standard,2540.82,131739.08
+2200,Kerala,14,6,9,premium,2489.68,359054.1
+2201,Tamil Nadu,4,4,11,budget,2435.22,33997.85
+2202,Himachal Pradesh,10,2,10,budget,3744.36,76813.84
+2203,Uttarakhand,6,6,1,standard,3010.94,93442.72
+2204,Maharashtra,13,6,3,luxury,2061.42,407146.45
+2205,West Bengal,10,5,4,luxury,2133.14,282947.93
+2206,Ladakh,4,6,3,premium,3947.65,166690.14
+2207,Ladakh,7,5,11,luxury,4234.09,377580.58
+2208,Punjab,9,5,3,standard,1841.41,90607.3
+2209,West Bengal,9,6,10,premium,2993.16,232094.29
+2210,Tamil Nadu,5,1,7,luxury,3145.23,26462.14
+2211,Kerala,3,1,5,standard,2870.42,9997.02
+2212,Punjab,5,4,4,premium,3416.05,82324.13
+2213,Ladakh,11,2,1,premium,5972.72,180481.61
+2214,Maharashtra,13,4,2,budget,2958.17,114213.93
+2215,Andaman,1,5,5,standard,3401.79,19764.65
+2216,Tamil Nadu,4,5,1,premium,3972.42,89852.38
+2217,Uttarakhand,7,5,2,luxury,2610.59,205678.36
+2218,West Bengal,5,4,1,standard,2941.56,58027.8
+2219,Ladakh,13,2,3,budget,3248.72,88630.61
+2220,Andaman,3,3,7,budget,5305.72,33955.29
+2221,Andaman,8,2,10,premium,4789.19,139123.36
+2222,Kerala,11,5,12,standard,4739.34,266189.24
+2223,Maharashtra,8,4,6,standard,3563.21,82508.69
+2224,Karnataka,6,5,5,standard,2737.32,71875.85
+2225,Kerala,11,6,5,standard,3599.89,208852.34
+2226,Maharashtra,4,5,2,premium,3865.23,84353.71
+2227,Andaman,9,4,1,budget,4751.96,122686.63
+2228,West Bengal,1,3,11,budget,2783.03,6109.94
+2229,Uttarakhand,13,2,9,standard,3936.44,79649.62
+2230,Tamil Nadu,12,3,9,budget,2787.93,64985.17
+2231,West Bengal,14,6,10,premium,2257.51,309335.73
+2232,Kerala,2,1,7,premium,3376.72,9071.93
+2233,Kerala,10,3,12,budget,3641.1,96032.46
+2234,West Bengal,9,6,7,premium,2828.65,149062.84
+2235,Tamil Nadu,4,5,1,standard,3262.74,55805.16
+2236,Punjab,14,2,10,luxury,2860.24,177786.3
+2237,Karnataka,2,5,12,budget,3358.69,24592.62
+2238,Punjab,11,5,7,luxury,3125.71,262151.63
+2239,Uttar Pradesh,9,2,4,luxury,3305.7,117828.17
+2240,Maharashtra,1,2,7,premium,2831.08,7735.36
+2241,Maharashtra,3,4,5,luxury,3327.82,67983.91
+2242,Uttarakhand,11,3,2,standard,2377.27,74026.82
+2243,Uttar Pradesh,14,2,10,standard,2954.08,90766.36
+2244,Kerala,13,1,2,budget,2701.35,27892.89
+2245,Ladakh,12,6,4,budget,6138.92,343566.86
+2246,Tamil Nadu,1,5,8,budget,2899.27,7524.73
+2247,Karnataka,12,4,10,luxury,3684.38,347296.11
+2248,Punjab,3,5,9,luxury,2590.85,61382.48
+2249,Tamil Nadu,13,4,7,budget,2485.72,84732.69
+2250,Rajasthan,9,1,6,standard,3594.87,25800.56
+2251,Goa,12,1,10,luxury,3038.38,96084.69
+2252,Karnataka,11,2,1,premium,4298.07,131550.72
+2253,Uttar Pradesh,10,3,9,budget,2611.66,63920.89
+2254,West Bengal,12,2,5,premium,2448.98,82728.32
+2255,Ladakh,11,1,1,standard,3696.35,50996.21
+2256,Uttar Pradesh,13,2,6,luxury,3637.31,132763.53
+2257,Rajasthan,9,2,10,budget,3403.24,46682.41
+2258,Punjab,5,5,12,luxury,2201.59,146211.26
+2259,Karnataka,6,6,5,budget,2991.14,62491.89
+2260,Tamil Nadu,13,5,8,budget,3691.65,125239.46
+2261,Andaman,8,1,6,standard,4188.87,29660.6
+2262,West Bengal,4,2,12,premium,2228.07,34264.57
+2263,Maharashtra,7,4,11,premium,3782.42,139229.97
+2264,Maharashtra,9,2,12,premium,2380.66,66837.35
+2265,Rajasthan,9,1,4,premium,3202.25,47355.76
+2266,Uttarakhand,3,5,3,budget,2734.8,32654.9
+2267,Punjab,9,5,2,budget,3299.79,79914.25
+2268,Himachal Pradesh,6,5,3,standard,3486.66,115775.53
+2269,Andaman,4,6,12,premium,5109.0,179277.13
+2270,Punjab,12,2,1,luxury,3178.51,143461.53
+2271,Andaman,14,1,2,standard,3478.67,55239.4
+2272,Uttar Pradesh,6,6,1,budget,2274.17,54713.47
+2273,Goa,1,3,7,premium,3433.97,12242.08
+2274,Uttar Pradesh,8,2,8,luxury,2527.75,66313.43
+2275,Tamil Nadu,5,1,9,premium,2175.43,14422.09
+2276,Goa,1,5,2,standard,3604.42,15141.72
+2277,Andaman,2,2,3,premium,3769.37,24692.88
+2278,Karnataka,5,4,12,premium,3110.52,98688.16
+2279,Karnataka,1,1,4,budget,2885.33,3000.0
+2280,Ladakh,14,3,2,premium,3534.25,263982.06
+2281,Karnataka,9,1,3,luxury,2635.34,61730.49
+2282,West Bengal,10,5,5,budget,3400.65,95492.17
+2283,Uttarakhand,7,2,6,budget,3621.61,29045.77
+2284,Uttar Pradesh,4,2,3,premium,3069.14,37010.36
+2285,Goa,7,4,5,standard,3458.03,77262.23
+2286,Tamil Nadu,6,4,9,standard,2097.46,56453.05
+2287,Kerala,10,5,12,premium,2810.3,238148.38
+2288,Karnataka,8,2,8,luxury,3392.28,84103.49
+2289,Tamil Nadu,7,2,5,budget,2244.81,27473.26
+2290,West Bengal,6,6,11,budget,2874.7,90784.18
+2291,Goa,6,5,1,premium,3303.51,156995.5
+2292,Uttarakhand,2,3,3,premium,4120.45,29156.43
+2293,Himachal Pradesh,11,3,1,luxury,2765.24,240460.45
+2294,Goa,6,3,12,budget,2836.13,50253.6
+2295,Uttar Pradesh,1,5,10,luxury,3112.87,35508.8
+2296,Andaman,5,4,12,premium,5679.21,198350.68
+2297,Uttar Pradesh,9,5,10,budget,2779.17,90253.51
+2298,Rajasthan,2,5,6,standard,2902.24,22573.88
+2299,Himachal Pradesh,8,4,12,standard,3236.72,135246.0
+2300,Punjab,9,5,2,premium,2430.8,168021.99
+2301,Andaman,6,1,12,budget,5671.96,28508.79
+2302,Ladakh,6,6,4,luxury,6176.42,481031.67
+2303,Uttarakhand,3,1,5,luxury,2863.46,17751.1
+2304,Andaman,1,6,11,luxury,5726.16,62168.18
+2305,Himachal Pradesh,14,3,3,luxury,4672.37,431127.76
+2306,Kerala,10,1,7,premium,4763.34,56125.75
+2307,Karnataka,6,1,7,standard,4150.88,19556.97
+2308,Punjab,6,4,6,standard,2539.4,51899.98
+2309,Karnataka,8,6,7,budget,2760.5,83409.24
+2310,Himachal Pradesh,11,1,5,premium,2907.5,39459.23
+2311,Karnataka,13,4,8,luxury,3387.19,297087.26
+2312,Tamil Nadu,6,6,1,luxury,2739.86,193980.22
+2313,Rajasthan,8,1,11,budget,2331.83,18595.24
+2314,West Bengal,4,6,10,premium,2116.64,90301.06
+2315,Uttar Pradesh,10,5,5,budget,2849.33,98510.79
+2316,Punjab,11,5,10,standard,3456.28,154065.63
+2317,Ladakh,8,6,5,budget,5311.57,171733.71
+2318,Goa,10,6,10,luxury,3305.04,480550.23
+2319,Maharashtra,1,6,10,standard,3796.01,19669.37
+2320,Maharashtra,6,2,8,luxury,3000.13,57081.12
+2321,Uttarakhand,13,3,7,standard,3261.06,113279.31
+2322,Karnataka,7,6,4,standard,3772.83,136347.75
+2323,Punjab,9,4,10,luxury,2535.25,174541.75
+2324,Punjab,10,2,9,budget,2388.61,30672.95
+2325,Himachal Pradesh,6,3,4,luxury,2893.09,134777.22
+2326,Tamil Nadu,7,1,1,standard,3200.8,20053.14
+2327,Uttar Pradesh,4,3,3,budget,3455.28,28091.3
+2328,Himachal Pradesh,5,3,8,standard,4674.6,50944.06
+2329,Karnataka,5,4,12,standard,2349.84,62501.73
+2330,Himachal Pradesh,1,2,9,luxury,3944.39,15521.2
+2331,Ladakh,10,1,4,luxury,5455.07,120569.51
+2332,Andaman,7,4,9,premium,3637.71,155062.95
+2333,Andaman,12,2,1,premium,3400.76,171950.84
+2334,Ladakh,8,1,11,premium,5079.75,72619.79
+2335,Kerala,12,2,6,luxury,3336.37,142270.14
+2336,Karnataka,11,4,9,budget,3092.39,90648.38
+2337,Goa,7,3,2,luxury,3838.28,162547.93
+2338,Himachal Pradesh,9,6,2,premium,3989.76,250312.16
+2339,Maharashtra,5,1,5,budget,2125.95,8520.88
+2340,Kerala,14,2,4,standard,2895.4,84032.27
+2341,Himachal Pradesh,11,2,12,premium,4536.99,158458.9
+2342,Punjab,11,2,2,standard,3004.98,57249.48
+2343,Tamil Nadu,2,3,9,premium,2128.03,22269.93
+2344,Goa,8,5,8,budget,3049.17,99058.59
+2345,Tamil Nadu,11,5,3,budget,3868.9,133891.49
+2346,Rajasthan,8,2,4,standard,2662.37,48374.09
+2347,Uttarakhand,4,5,12,premium,3335.64,99265.98
+2348,West Bengal,1,6,2,premium,3379.14,23695.05
+2349,Himachal Pradesh,10,6,10,luxury,3761.52,563875.83
+2350,Andaman,12,5,3,luxury,4703.28,582090.25
+2351,Maharashtra,9,2,11,premium,2739.24,75049.53
+2352,Rajasthan,6,4,7,budget,3032.19,47244.47
+2353,Uttar Pradesh,2,5,8,standard,2998.86,19366.9
+2354,Uttar Pradesh,1,1,4,budget,2121.34,3000.0
+2355,Punjab,11,2,2,luxury,2062.18,91996.11
+2356,Ladakh,6,1,1,premium,5183.27,51296.28
+2357,Uttarakhand,9,5,10,premium,2267.4,171088.4
+2358,Himachal Pradesh,14,1,5,luxury,3276.55,106358.41
+2359,Maharashtra,6,3,8,luxury,2902.58,103656.67
+2360,Rajasthan,5,2,2,standard,3847.39,32249.67
+2361,Karnataka,11,2,1,standard,2288.09,68984.35
+2362,Andaman,8,5,3,premium,4230.24,228934.13
+2363,Ladakh,2,1,10,luxury,4726.72,23477.71
+2364,Goa,3,3,12,budget,3965.15,29806.58
+2365,Punjab,8,4,6,budget,2170.16,38945.48
+2366,West Bengal,10,3,10,budget,2323.45,70379.4
+2367,Rajasthan,7,1,4,premium,4207.65,39432.07
+2368,Uttar Pradesh,1,2,9,budget,2068.73,3048.98
+2369,Ladakh,10,2,1,standard,4155.11,106672.81
+2370,Kerala,1,2,5,budget,3314.89,4684.61
+2371,Maharashtra,2,2,5,luxury,2139.78,21208.11
+2372,Uttarakhand,7,4,9,budget,3911.76,67243.89
+2373,Himachal Pradesh,14,5,12,luxury,2923.99,545083.16
+2374,Karnataka,12,1,8,premium,3232.0,46538.13
+2375,Andaman,11,5,11,luxury,4827.99,530139.68
+2376,Tamil Nadu,8,6,10,luxury,3603.9,313915.75
+2377,Maharashtra,4,6,11,premium,2405.78,90268.01
+2378,Rajasthan,1,4,12,premium,2633.83,20666.53
+2379,Andaman,4,1,5,budget,4975.82,14815.95
+2380,Rajasthan,7,3,11,premium,4165.95,118465.0
+2381,Kerala,5,1,9,standard,4483.45,21877.98
+2382,Rajasthan,13,4,12,luxury,3165.26,376386.64
+2383,Kerala,2,4,1,budget,3621.42,21018.01
+2384,Uttarakhand,14,2,6,premium,2480.53,98637.92
+2385,Uttarakhand,3,2,9,luxury,3645.81,36413.7
+2386,Maharashtra,8,3,4,luxury,2065.09,128068.07
+2387,West Bengal,1,3,2,budget,2187.7,5375.76
+2388,Maharashtra,7,6,4,budget,2170.09,87583.02
+2389,Andaman,7,4,11,budget,4784.94,119154.44
+2390,Uttarakhand,3,5,6,premium,3807.19,61604.7
+2391,Tamil Nadu,7,5,2,standard,2157.26,76417.15
+2392,Andaman,2,6,2,standard,4695.24,52792.34
+2393,Maharashtra,3,3,6,standard,2613.94,19824.54
+2394,Maharashtra,5,1,9,premium,2289.83,18366.18
+2395,Tamil Nadu,5,3,6,luxury,2898.73,65971.84
+2396,Tamil Nadu,8,5,11,luxury,3484.2,257079.29
+2397,Himachal Pradesh,14,6,10,luxury,2773.25,693604.17
+2398,Uttar Pradesh,14,3,5,premium,2497.82,141532.36
+2399,Rajasthan,3,1,2,budget,4075.99,7758.03
+2400,Rajasthan,2,6,3,premium,3962.03,59205.4
+2401,West Bengal,12,3,12,luxury,2089.56,206875.06
+2402,Tamil Nadu,13,1,10,budget,3436.59,30904.76
+2403,Andaman,3,2,1,premium,3328.7,39958.37
+2404,Punjab,3,6,4,premium,2694.87,58667.59
+2405,Karnataka,4,2,10,luxury,2867.1,55446.09
+2406,Punjab,9,2,9,budget,2241.88,29099.98
+2407,Karnataka,12,6,4,standard,3348.72,213848.63
+2408,Ladakh,9,6,10,standard,3428.27,248648.29
+2409,West Bengal,4,4,1,budget,1900.01,25973.76
+2410,Punjab,10,3,11,premium,2257.05,104942.46
+2411,Tamil Nadu,6,2,10,standard,2839.97,34239.48
+2412,Tamil Nadu,12,1,1,budget,2139.45,24750.66
+2413,Tamil Nadu,3,6,11,premium,3746.51,72719.17
+2414,West Bengal,7,4,5,budget,3211.04,50922.9
+2415,West Bengal,8,1,12,luxury,2330.74,59939.72
+2416,Punjab,13,1,9,budget,1799.3,20989.7
+2417,Karnataka,10,6,5,luxury,4314.01,374791.64
+2418,Rajasthan,7,3,10,premium,3404.73,100792.62
+2419,West Bengal,9,5,11,budget,2810.37,92332.85
+2420,Uttarakhand,13,6,8,standard,2669.72,145752.21
+2421,Andaman,9,2,2,luxury,3978.49,194526.27
+2422,Uttarakhand,6,2,7,premium,2950.0,45860.4
+2423,Andaman,13,4,1,premium,5268.06,380692.89
+2424,Punjab,13,5,7,premium,2760.92,202327.61
+2425,Kerala,1,5,9,budget,3042.52,11225.93
+2426,Goa,10,5,8,luxury,4900.1,348824.78
+2427,Himachal Pradesh,6,5,11,premium,4036.05,200116.21
+2428,Himachal Pradesh,6,2,4,premium,2698.03,67372.34
+2429,Punjab,2,6,9,premium,2107.14,29389.55
+2430,Karnataka,4,5,12,premium,4012.04,104485.75
+2431,Goa,7,3,3,standard,3809.04,72940.43
+2432,Goa,10,5,2,standard,4237.8,185575.43
+2433,Kerala,14,5,4,budget,4424.82,197978.45
+2434,Punjab,10,3,11,budget,2912.67,65679.5
+2435,Uttarakhand,7,6,10,luxury,2903.78,210538.64
+2436,Himachal Pradesh,3,6,8,luxury,2896.63,93362.76
+2437,West Bengal,6,2,3,standard,3157.67,35727.85
+2438,Punjab,13,2,12,standard,2583.09,81659.76
+2439,Tamil Nadu,2,1,11,luxury,2562.77,11028.04
+2440,Goa,9,2,10,budget,4358.16,62687.83
+2441,West Bengal,2,3,1,premium,2877.97,24841.66
+2442,Goa,12,5,1,luxury,3045.26,429732.7
+2443,Himachal Pradesh,3,6,4,premium,4252.74,98461.64
+2444,Uttarakhand,14,5,1,luxury,2732.54,361063.8
+2445,Andaman,14,1,4,standard,4932.85,70868.47
+2446,Ladakh,11,1,1,standard,4759.43,55836.21
+2447,Kerala,13,2,12,standard,2637.45,91934.98
+2448,Tamil Nadu,3,4,2,premium,2398.33,40420.4
+2449,Karnataka,5,3,5,standard,3085.59,43386.77
+2450,West Bengal,14,4,3,premium,2292.8,191015.2
+2451,Punjab,5,4,8,premium,3489.7,67648.26
+2452,Goa,1,3,1,standard,3691.55,11640.94
+2453,Tamil Nadu,10,5,9,premium,2956.28,196977.97
+2454,Punjab,7,3,2,premium,2580.94,76085.27
+2455,Maharashtra,1,4,3,standard,3812.97,13097.64
+2456,Uttarakhand,12,3,12,standard,3048.83,115345.17
+2457,Punjab,14,1,11,standard,2098.28,36059.29
+2458,West Bengal,5,4,5,premium,2273.11,71730.09
+2459,Kerala,3,4,4,budget,4522.68,38985.64
+2460,Uttarakhand,13,4,5,luxury,3807.15,331381.26
+2461,Ladakh,11,5,3,luxury,3522.46,506510.82
+2462,Maharashtra,9,1,5,standard,3237.27,20923.67
+2463,Punjab,1,6,2,premium,3224.7,22859.56
+2464,Himachal Pradesh,12,2,6,premium,3754.19,112608.17
+2465,Rajasthan,8,4,8,budget,2345.18,53433.68
+2466,Uttarakhand,10,3,12,premium,3570.37,145689.56
+2467,Maharashtra,13,5,5,standard,2191.59,127859.64
+2468,Andaman,2,5,11,standard,5037.23,49651.2
+2469,West Bengal,14,3,4,luxury,3596.41,285707.13
+2470,Karnataka,3,1,8,standard,3817.71,11287.43
+2471,Rajasthan,2,5,8,luxury,3738.11,60641.21
+2472,Uttar Pradesh,6,6,4,standard,2365.58,95573.4
+2473,Tamil Nadu,7,6,6,standard,2330.93,79714.37
+2474,Rajasthan,8,1,6,premium,3930.25,34466.66
+2475,Ladakh,4,5,5,budget,4226.03,60047.23
+2476,Maharashtra,8,1,11,budget,2637.2,19131.64
+2477,Rajasthan,14,5,1,budget,3534.3,159249.37
+2478,Maharashtra,6,4,5,budget,3198.44,43787.85
+2479,Goa,11,1,3,standard,4323.82,46364.7
+2480,Tamil Nadu,12,2,1,premium,3526.07,123173.44
+2481,Goa,5,5,2,standard,4691.78,97403.52
+2482,Uttarakhand,12,5,12,premium,3515.76,282010.72
+2483,Tamil Nadu,9,1,7,premium,3740.89,42130.26
+2484,Kerala,13,3,11,luxury,4895.09,387663.25
+2485,Andaman,11,2,8,budget,3078.44,63734.83
+2486,Uttarakhand,1,2,3,luxury,3475.08,14755.16
+2487,Tamil Nadu,5,6,6,premium,2530.56,86048.85
+2488,Kerala,1,1,12,budget,3871.57,3525.76
+2489,Maharashtra,4,4,11,luxury,3769.29,112308.24
+2490,Maharashtra,11,1,8,luxury,3640.63,65855.22
+2491,Ladakh,8,3,6,premium,5573.05,165589.46
+2492,Maharashtra,6,1,11,budget,2452.82,12129.73
+2493,Tamil Nadu,13,2,3,standard,2482.72,78051.92
+2494,Himachal Pradesh,6,4,10,premium,4645.42,183241.98
+2495,Punjab,12,5,5,premium,2365.08,169144.17
+2496,Uttar Pradesh,12,2,11,budget,1890.42,39542.98
+2497,Uttar Pradesh,10,3,1,premium,2505.91,100985.51
+2498,Maharashtra,3,1,3,budget,3175.61,6923.71
+2499,West Bengal,12,3,8,premium,2484.19,113412.56
+2500,Andaman,11,6,10,budget,5279.96,275979.46
+2501,Goa,3,3,8,premium,2747.89,37315.08
+2502,West Bengal,10,2,11,standard,3689.03,74170.48
+2503,Tamil Nadu,6,3,6,standard,2595.37,36443.41
+2504,Uttarakhand,4,4,11,luxury,2950.65,90066.87
+2505,Himachal Pradesh,13,2,11,standard,3020.16,112195.06
+2506,Punjab,8,5,8,premium,3470.72,128867.9
+2507,Ladakh,11,6,9,luxury,5517.11,559652.26
+2508,Tamil Nadu,12,3,6,premium,3483.98,128928.45
+2509,Karnataka,12,2,8,premium,3548.94,102462.98
+2510,Goa,6,4,3,luxury,5317.48,202023.7
+2511,Tamil Nadu,11,2,7,premium,2516.93,66599.63
+2512,Karnataka,5,2,5,premium,2478.26,41131.57
+2513,Uttar Pradesh,8,4,6,luxury,2626.57,153544.67
+2514,Punjab,7,6,4,luxury,2905.08,232247.13
+2515,Goa,2,2,10,standard,3960.68,17654.34
+2516,Kerala,1,5,10,budget,3070.36,10890.19
+2517,Andaman,11,6,4,luxury,3916.8,718547.47
+2518,Maharashtra,10,6,1,standard,2163.55,131195.08
+2519,Kerala,2,6,6,luxury,4620.81,73979.13
+2520,Uttarakhand,3,2,8,standard,2511.59,15441.61
+2521,Uttar Pradesh,5,2,2,premium,3527.25,44583.17
+2522,Kerala,12,6,9,standard,4549.68,283594.93
+2523,Kerala,3,3,10,premium,3441.89,57105.5
+2524,Rajasthan,6,4,12,premium,3032.14,116781.33
+2525,Uttarakhand,14,3,3,standard,2595.42,118365.89
+2526,Uttarakhand,2,5,1,standard,4106.39,31482.93
+2527,Tamil Nadu,13,4,1,premium,2139.63,224374.71
+2528,Karnataka,1,6,7,premium,2642.72,19887.43
+2529,Himachal Pradesh,7,4,4,luxury,3941.89,259266.37
+2530,Rajasthan,4,3,7,standard,3385.8,30005.24
+2531,Karnataka,9,3,10,budget,2860.89,70960.78
+2532,Goa,7,4,4,premium,4581.61,172136.82
+2533,Himachal Pradesh,1,5,10,premium,2506.8,23279.0
+2534,Punjab,7,4,9,standard,2693.69,59659.1
+2535,Himachal Pradesh,8,4,2,budget,3424.48,82762.89
+2536,Goa,3,3,10,luxury,3693.76,77815.93
+2537,Rajasthan,2,1,9,budget,4019.11,5177.05
+2538,Tamil Nadu,3,3,7,budget,3987.94,21365.49
+2539,Andaman,10,6,9,premium,4014.05,312093.84
+2540,Kerala,14,6,8,standard,4875.52,273427.97
+2541,Maharashtra,6,3,11,standard,2594.24,48267.26
+2542,Punjab,13,6,3,luxury,2849.83,420658.34
+2543,Goa,2,5,8,budget,3293.18,21026.56
+2544,Maharashtra,4,3,5,standard,2724.91,29795.95
+2545,Ladakh,2,1,11,standard,3610.22,9969.62
+2546,Uttar Pradesh,6,4,3,premium,2994.3,87172.01
+2547,Rajasthan,2,2,4,budget,3258.4,10970.11
+2548,Rajasthan,10,5,4,budget,3654.55,125304.39
+2549,Goa,6,2,9,premium,3571.8,58226.02
+2550,Rajasthan,8,5,4,budget,4362.21,105201.31
+2551,Kerala,12,6,4,budget,2653.71,146834.75
+2552,Ladakh,1,4,1,budget,4181.36,13665.01
+2553,Kerala,8,5,6,standard,4474.16,121644.47
+2554,Tamil Nadu,6,3,7,premium,3770.44,74074.99
+2555,Andaman,6,4,1,budget,5210.51,87394.76
+2556,Karnataka,8,1,6,luxury,3949.41,48228.59
+2557,Ladakh,10,4,2,standard,5403.07,175695.35
+2558,West Bengal,1,1,1,premium,2214.62,3281.86
+2559,Kerala,1,3,1,budget,4885.32,9421.85
+2560,Maharashtra,5,4,3,premium,3610.55,89104.17
+2561,Uttarakhand,8,2,12,luxury,3022.75,115862.99
+2562,Himachal Pradesh,11,2,7,standard,3103.8,77827.69
+2563,Rajasthan,9,4,8,luxury,2267.96,183047.67
+2564,Karnataka,2,1,4,budget,3589.28,5463.53
+2565,Uttar Pradesh,2,5,5,standard,2085.47,20644.96
+2566,Uttarakhand,10,2,7,premium,3692.0,77226.07
+2567,Uttarakhand,11,3,8,standard,3191.45,88897.05
+2568,Punjab,1,3,1,standard,2330.5,7093.38
+2569,Tamil Nadu,12,3,1,budget,3784.85,83951.7
+2570,Ladakh,3,1,10,standard,4231.16,17145.74
+2571,Karnataka,11,3,7,budget,3737.98,73019.94
+2572,Tamil Nadu,8,2,6,budget,3064.91,29551.38
+2573,Ladakh,9,1,7,premium,3692.49,53864.46
+2574,Andaman,12,6,5,premium,3663.18,411929.45
+2575,Karnataka,10,4,3,budget,3954.99,92922.08
+2576,Maharashtra,5,4,4,premium,3327.46,93709.46
+2577,Ladakh,6,4,2,luxury,5544.87,257568.55
+2578,Goa,6,6,10,premium,2671.21,162542.95
+2579,Ladakh,11,5,6,premium,4595.22,342010.2
+2580,Maharashtra,13,1,3,premium,2293.11,51266.22
+2581,Rajasthan,3,5,11,standard,2863.55,44745.14
+2582,Kerala,5,5,5,standard,4761.91,84016.28
+2583,Karnataka,8,6,8,luxury,4232.93,255968.45
+2584,Rajasthan,8,2,8,premium,2692.29,53778.31
+2585,Goa,11,1,12,premium,4504.72,74818.86
+2586,Himachal Pradesh,8,2,11,premium,3939.9,82556.02
+2587,Karnataka,3,3,2,premium,3155.72,38576.97
+2588,Kerala,9,3,9,premium,3372.42,128871.57
+2589,Rajasthan,12,6,8,premium,4287.72,373961.76
+2590,Himachal Pradesh,1,3,7,premium,3253.73,14668.65
+2591,Rajasthan,7,4,11,premium,3168.28,144721.07
+2592,Maharashtra,11,3,11,standard,2314.02,93090.68
+2593,West Bengal,3,4,3,premium,2398.38,43931.23
+2594,Uttar Pradesh,5,5,2,standard,1979.05,44536.05
+2595,Goa,2,6,7,premium,4310.08,41376.32
+2596,Tamil Nadu,9,6,7,luxury,2882.07,244613.01
+2597,Karnataka,3,4,12,luxury,4066.83,98440.15
+2598,Uttarakhand,3,3,10,premium,2551.58,38122.47
+2599,Maharashtra,14,1,3,luxury,3908.65,99871.0
+2600,Punjab,5,4,1,budget,2838.0,42986.53
+2601,Kerala,13,3,12,luxury,3778.68,320667.42
+2602,Kerala,4,6,10,budget,2827.2,57154.8
+2603,Ladakh,3,2,3,budget,5883.38,28271.53
+2604,Goa,1,5,1,standard,4722.88,22132.95
+2605,Himachal Pradesh,8,4,5,standard,3773.81,115546.6
+2606,Kerala,9,3,5,premium,4321.26,142794.31
+2607,Maharashtra,2,2,5,budget,2694.31,7872.03
+2608,Kerala,11,4,8,premium,4390.01,199161.97
+2609,Uttarakhand,6,5,12,luxury,3208.13,222660.74
+2610,Tamil Nadu,14,4,8,premium,3417.16,218622.18
+2611,Tamil Nadu,13,6,12,budget,3990.89,211856.46
+2612,Ladakh,13,1,11,premium,3712.18,96962.57
+2613,Andaman,7,1,1,luxury,3025.62,63790.24
+2614,Uttarakhand,5,6,8,standard,2646.3,62134.89
+2615,Goa,2,1,12,luxury,4000.47,16047.87
+2616,Tamil Nadu,12,1,10,premium,2870.12,54351.04
+2617,Himachal Pradesh,9,3,6,luxury,3523.4,163291.95
+2618,Kerala,7,4,7,luxury,3551.35,170434.64
+2619,Karnataka,12,4,9,standard,3315.94,134951.9
+2620,Tamil Nadu,3,2,12,standard,3646.35,22550.48
+2621,Goa,12,5,5,luxury,2870.54,333634.36
+2622,Goa,9,5,5,standard,2969.52,145792.37
+2623,Tamil Nadu,3,1,9,premium,2468.68,10927.32
+2624,Kerala,9,4,5,premium,4051.05,157867.86
+2625,Tamil Nadu,14,3,6,standard,3341.4,98155.52
+2626,Punjab,11,5,9,premium,2893.67,190582.93
+2627,Ladakh,7,6,11,luxury,3150.39,420383.05
+2628,Kerala,13,5,10,premium,4701.71,386547.86
+2629,Himachal Pradesh,6,6,3,premium,4131.94,185372.67
+2630,Kerala,6,6,2,premium,2564.14,136314.19
+2631,Andaman,8,2,11,budget,2953.07,52072.26
+2632,Ladakh,3,5,6,premium,5504.46,90227.15
+2633,Maharashtra,2,2,3,luxury,3040.85,27972.71
+2634,Karnataka,10,2,4,premium,2501.02,95440.13
+2635,Karnataka,1,5,8,premium,2561.3,18612.19
+2636,Kerala,4,3,1,standard,3206.78,44288.83
+2637,Uttarakhand,5,1,7,budget,3494.78,11195.92
+2638,Punjab,3,4,1,budget,2704.95,21075.71
+2639,Karnataka,11,3,11,budget,2346.93,69295.06
+2640,Kerala,6,4,1,standard,3989.97,85578.4
+2641,Maharashtra,14,6,5,luxury,2551.79,428610.83
+2642,Goa,7,2,7,standard,3563.26,37849.18
+2643,Kerala,14,4,5,premium,3480.56,230721.77
+2644,Kerala,6,6,12,standard,4114.24,147416.97
+2645,Andaman,9,1,3,premium,4121.52,53456.53
+2646,Uttar Pradesh,5,2,1,standard,2110.96,25905.88
+2647,Goa,9,2,10,standard,3535.9,70038.29
+2648,Ladakh,6,3,5,premium,5577.55,157889.08
+2649,Himachal Pradesh,11,5,5,luxury,4158.54,440794.71
+2650,Ladakh,8,4,11,standard,5474.16,206706.99
+2651,West Bengal,3,1,3,luxury,3082.61,19251.7
+2652,Tamil Nadu,3,2,3,luxury,3418.06,46312.27
+2653,Andaman,2,5,9,luxury,5275.33,110246.85
+2654,Kerala,6,2,7,luxury,4219.31,84705.09
+2655,Karnataka,11,2,8,standard,3436.89,64014.07
+2656,Andaman,11,2,10,standard,5106.44,112441.51
+2657,West Bengal,14,6,6,budget,3149.77,138509.3
+2658,Goa,10,5,9,premium,3962.69,217314.86
+2659,Uttar Pradesh,8,4,4,premium,2575.84,126302.82
+2660,Uttarakhand,9,1,9,standard,2503.83,23087.83
+2661,Kerala,2,4,10,standard,4079.89,32389.62
+2662,Goa,1,3,3,budget,4602.39,8767.04
+2663,Karnataka,4,2,12,premium,3380.53,41581.85
+2664,Himachal Pradesh,2,2,9,standard,2541.43,13708.69
+2665,Himachal Pradesh,13,5,4,premium,2715.67,323478.93
+2666,Andaman,1,2,5,budget,4867.59,6509.4
+2667,Ladakh,14,6,4,luxury,3599.89,721474.87
+2668,Rajasthan,9,5,1,standard,2566.69,124852.9
+2669,Kerala,5,6,7,budget,3163.8,58869.58
+2670,Andaman,1,5,3,premium,5149.35,35647.03
+2671,Rajasthan,8,3,9,budget,3740.93,55662.18
+2672,Tamil Nadu,3,5,1,budget,2346.14,31446.78
+2673,Uttarakhand,4,2,8,standard,3478.63,22740.58
+2674,Uttarakhand,10,1,10,standard,3195.63,32502.37
+2675,Himachal Pradesh,6,4,3,luxury,2606.38,177188.16
+2676,Uttarakhand,2,1,12,budget,3929.02,6437.28
+2677,Himachal Pradesh,7,6,8,standard,2616.52,99330.13
+2678,Andaman,1,5,11,luxury,3862.89,44357.58
+2679,Tamil Nadu,11,5,11,luxury,2447.45,286787.56
+2680,Kerala,13,6,10,budget,4534.66,217244.38
+2681,West Bengal,6,1,5,standard,2137.2,12946.49
+2682,Punjab,8,1,6,luxury,3146.38,48412.21
+2683,Punjab,5,4,5,premium,3180.35,75708.79
+2684,Karnataka,12,3,10,premium,3163.57,178720.92
+2685,Goa,2,4,4,standard,3018.68,26397.1
+2686,Uttar Pradesh,2,2,3,premium,1871.44,14365.09
+2687,West Bengal,1,6,4,standard,2776.6,15880.76
+2688,Rajasthan,8,1,5,premium,3548.6,36787.02
+2689,Andaman,9,4,5,standard,5232.22,173052.25
+2690,Tamil Nadu,4,4,10,budget,3035.7,37724.11
+2691,Punjab,3,2,8,premium,1835.8,17583.96
+2692,Punjab,4,4,4,luxury,2896.5,82266.69
+2693,Uttar Pradesh,3,4,8,budget,3509.52,20987.05
+2694,Kerala,8,6,10,standard,4206.53,182186.88
+2695,Karnataka,1,6,4,luxury,2974.65,42647.73
+2696,Kerala,11,6,10,standard,3748.58,239007.92
+2697,Ladakh,1,4,8,premium,5791.28,29395.09
+2698,Ladakh,6,5,7,budget,4327.2,85253.47
+2699,Uttarakhand,3,6,4,premium,4061.6,95654.78
+2700,Goa,11,4,3,luxury,4167.27,357310.61
+2701,Maharashtra,14,5,3,premium,3009.31,268699.76
+2702,Kerala,7,5,7,budget,3963.43,82161.93
+2703,Kerala,14,6,2,budget,4734.49,226720.57
+2704,Uttarakhand,4,1,3,budget,3749.43,11551.86
+2705,Kerala,8,6,11,luxury,2843.06,276612.68
+2706,Uttarakhand,10,6,2,standard,3530.72,174316.66
+2707,Maharashtra,3,4,11,budget,2007.72,23109.76
+2708,Goa,6,3,5,standard,4787.62,73794.7
+2709,Uttar Pradesh,10,5,4,standard,3071.24,146925.59
+2710,Goa,7,6,8,luxury,4918.48,319081.89
+2711,Karnataka,4,6,11,premium,3705.8,103728.14
+2712,Karnataka,3,2,1,budget,3525.88,16361.33
+2713,Karnataka,4,1,8,budget,2929.52,9284.65
+2714,West Bengal,1,5,6,luxury,3693.61,24595.92
+2715,Goa,13,2,10,premium,3492.72,156918.76
+2716,Tamil Nadu,5,4,3,standard,2618.34,55011.59
+2717,Kerala,14,1,7,premium,3144.79,60590.34
+2718,West Bengal,14,4,2,luxury,2228.87,312374.99
+2719,Tamil Nadu,14,3,2,luxury,2152.95,237757.85
+2720,Ladakh,9,4,7,premium,4955.03,209373.13
+2721,Goa,14,1,4,standard,3519.31,56574.5
+2722,Himachal Pradesh,12,3,4,premium,3441.21,229557.14
+2723,Uttarakhand,8,4,6,standard,3183.4,78010.75
+2724,Uttarakhand,7,6,12,standard,2371.13,109519.82
+2725,West Bengal,8,2,11,luxury,2389.69,97260.55
+2726,Uttarakhand,12,6,9,luxury,2414.3,387334.26
+2727,Uttarakhand,12,2,10,luxury,3636.85,205762.43
+2728,Maharashtra,5,2,5,budget,2684.22,18835.25
+2729,Himachal Pradesh,6,1,10,premium,2461.1,31183.69
+2730,West Bengal,12,3,2,budget,3412.45,83835.16
+2731,Goa,2,2,9,luxury,3709.22,32409.29
+2732,Uttar Pradesh,2,6,10,budget,2962.38,27775.77
+2733,Tamil Nadu,7,5,6,standard,2416.42,67113.67
+2734,Karnataka,6,3,11,luxury,2939.63,107351.21
+2735,Ladakh,8,2,5,budget,5627.96,60936.54
+2736,Tamil Nadu,12,4,6,premium,2893.72,159276.93
+2737,Uttar Pradesh,6,5,6,luxury,3616.07,149286.01
+2738,Uttar Pradesh,12,2,10,budget,3074.79,53562.82
+2739,Ladakh,6,3,3,budget,4546.0,77945.22
+2740,Punjab,8,1,9,budget,2392.86,12713.39
+2741,Kerala,4,6,5,standard,3310.17,79243.23
+2742,Rajasthan,14,1,8,budget,3799.89,32044.45
+2743,West Bengal,9,6,2,premium,3733.86,190854.35
+2744,Andaman,5,1,11,premium,5766.72,39618.05
+2745,Rajasthan,9,5,12,standard,2575.01,131572.3
+2746,Rajasthan,3,1,1,standard,2870.56,8214.21
+2747,West Bengal,1,2,7,luxury,2932.51,9354.19
+2748,Karnataka,13,6,4,premium,4255.82,426810.0
+2749,Rajasthan,1,1,10,premium,2371.5,4712.15
+2750,West Bengal,1,4,11,budget,2934.27,10052.04
+2751,Kerala,1,5,11,budget,4365.16,16763.15
+2752,Maharashtra,13,6,12,standard,2798.0,219601.03
+2753,Tamil Nadu,9,1,6,budget,2753.72,16358.62
+2754,Tamil Nadu,11,6,4,luxury,2742.53,342732.77
+2755,Punjab,7,3,10,premium,2687.37,82857.91
+2756,Karnataka,10,2,7,luxury,2998.0,113887.55
+2757,Tamil Nadu,3,6,5,budget,2767.87,39820.74
+2758,Tamil Nadu,6,6,6,standard,3654.76,87303.48
+2759,Tamil Nadu,6,3,2,luxury,2160.99,98398.11
+2760,Rajasthan,7,6,8,premium,4362.15,171366.83
+2761,Punjab,9,5,3,standard,2424.28,102218.99
+2762,Uttar Pradesh,12,6,12,budget,2948.64,155765.57
+2763,Goa,8,5,2,premium,4785.57,188962.43
+2764,Ladakh,14,4,3,budget,6081.67,251128.43
+2765,Goa,5,4,10,standard,2678.66,67094.61
+2766,Tamil Nadu,10,5,11,standard,2083.21,113566.54
+2767,Kerala,3,5,7,standard,4256.8,44982.39
+2768,Uttarakhand,7,3,3,premium,4009.05,117970.23
+2769,Maharashtra,6,3,6,standard,2027.37,36795.4
+2770,Punjab,10,2,5,luxury,2018.12,84263.84
+2771,Goa,9,5,3,premium,3901.99,213686.7
+2772,Uttarakhand,12,6,1,budget,3884.87,175024.7
+2773,Maharashtra,2,1,2,budget,2652.9,4611.7
+2774,Maharashtra,14,6,8,standard,3780.47,200923.67
+2775,Ladakh,3,1,8,budget,3732.55,8448.32
+2776,Uttarakhand,11,5,10,standard,4154.68,190160.96
+2777,Rajasthan,5,4,5,luxury,4190.22,155156.27
+2778,Maharashtra,7,1,4,standard,3582.76,24717.02
+2779,Maharashtra,8,5,4,luxury,2783.8,232877.77
+2780,Karnataka,8,6,1,premium,4131.13,243178.63
+2781,West Bengal,5,5,6,premium,3456.01,89199.04
+2782,Karnataka,13,6,8,premium,3497.51,287901.24
+2783,Ladakh,8,6,9,standard,3824.56,209551.83
+2784,Ladakh,14,4,11,premium,3715.99,363240.71
+2785,Tamil Nadu,8,5,9,standard,3550.33,94943.01
+2786,Ladakh,10,1,5,premium,3893.35,63404.2
+2787,Himachal Pradesh,5,6,12,budget,3090.52,97164.57
+2788,Kerala,1,2,7,luxury,2790.35,11381.84
+2789,Uttar Pradesh,1,4,5,budget,3101.29,7645.59
+2790,Uttarakhand,5,3,6,premium,2198.08,44797.88
+2791,Kerala,6,4,2,luxury,3280.32,172917.4
+2792,Kerala,2,4,11,premium,3511.9,39164.08
+2793,Andaman,11,5,4,premium,5565.19,455740.97
+2794,Ladakh,13,6,8,premium,6227.23,565596.92
+2795,Uttarakhand,5,1,1,standard,2604.13,16223.97
+2796,Andaman,10,4,3,luxury,5783.58,476138.8
+2797,Himachal Pradesh,10,2,3,standard,2991.16,73898.04
+2798,Rajasthan,12,4,6,premium,3708.98,192554.87
+2799,Punjab,14,1,11,budget,2110.09,29177.48
+2800,Ladakh,13,2,8,budget,4150.34,89872.95
+2801,Maharashtra,1,4,10,standard,2541.11,12346.2
+2802,Kerala,14,2,6,luxury,2550.31,139022.5
+2803,Punjab,1,1,10,premium,2904.21,4025.27
+2804,Andaman,2,6,5,standard,3135.4,42443.06
+2805,Punjab,7,3,6,standard,2601.07,42786.94
+2806,Himachal Pradesh,14,1,11,luxury,4049.03,141330.74
+2807,Uttarakhand,2,1,1,luxury,2429.94,12731.15
+2808,Rajasthan,9,5,4,luxury,3616.94,278166.74
+2809,Uttarakhand,11,6,11,premium,3646.56,336296.34
+2810,Tamil Nadu,3,4,5,budget,2201.62,19168.21
+2811,Karnataka,2,4,3,luxury,2821.45,43280.15
+2812,Rajasthan,8,3,11,budget,3143.73,56914.2
+2813,Rajasthan,10,4,8,premium,3385.36,163241.09
+2814,Rajasthan,11,5,5,luxury,4272.77,349608.63
+2815,Andaman,11,2,10,standard,3703.22,118470.33
+2816,Punjab,10,1,4,premium,2505.06,44800.73
+2817,Andaman,12,6,6,standard,5272.47,298241.33
+2818,Andaman,12,1,2,budget,5630.33,48663.23
+2819,Goa,9,6,3,budget,3900.2,128610.92
+2820,Kerala,2,5,6,budget,3647.46,21439.31
+2821,Himachal Pradesh,9,3,2,standard,4293.26,112254.94
+2822,Kerala,13,2,8,budget,3182.93,57263.74
+2823,Andaman,6,6,3,standard,4073.79,185682.02
+2824,Maharashtra,3,4,6,standard,2632.35,27119.03
+2825,Goa,7,2,3,standard,5215.95,68311.38
+2826,Andaman,13,3,7,premium,5377.04,226760.44
+2827,Punjab,5,2,4,premium,3112.59,46765.18
+2828,Goa,4,3,1,luxury,3734.92,92016.8
+2829,Rajasthan,14,6,2,budget,2379.05,165670.96
+2830,Punjab,8,4,2,standard,2685.56,67637.52
+2831,West Bengal,8,3,2,budget,2993.36,55365.32
+2832,West Bengal,4,1,2,standard,2955.15,10999.85
+2833,Uttarakhand,10,2,1,luxury,3648.85,134603.27
+2834,Kerala,12,2,9,premium,4235.66,116228.28
+2835,Andaman,2,2,6,standard,4274.12,16173.31
+2836,Uttar Pradesh,3,6,5,standard,2116.85,35224.5
+2837,Andaman,3,6,5,premium,3960.36,96957.88
+2838,Punjab,1,6,11,budget,3111.28,11350.23
+2839,Andaman,6,2,8,premium,3711.24,66521.49
+2840,Karnataka,13,5,12,luxury,2837.06,414609.58
+2841,Andaman,4,1,2,budget,3334.28,12874.66
+2842,Ladakh,4,5,6,standard,4311.85,77729.74
+2843,Ladakh,3,1,11,standard,3473.75,13797.04
+2844,Himachal Pradesh,9,4,11,luxury,3668.55,295481.08
+2845,West Bengal,2,4,9,premium,3034.99,27069.36
+2846,Goa,2,5,6,budget,3199.74,20588.28
+2847,Goa,9,1,6,budget,5060.73,24862.18
+2848,Tamil Nadu,13,6,2,budget,4014.7,185557.34
+2849,Goa,4,5,2,premium,5278.06,125931.67
+2850,West Bengal,2,2,4,standard,2182.63,11108.97
+2851,Rajasthan,1,2,12,luxury,2505.3,14522.61
+2852,Andaman,3,6,8,luxury,5042.49,132709.11
+2853,Uttarakhand,12,3,5,standard,3652.28,108949.07
+2854,Ladakh,2,1,4,standard,5893.8,11619.36
+2855,Himachal Pradesh,14,2,9,standard,4353.28,103397.19
+2856,Uttar Pradesh,14,6,6,standard,2495.31,153613.84
+2857,Andaman,10,2,8,premium,5779.57,147054.24
+2858,Maharashtra,14,4,3,premium,2042.51,189604.47
+2859,Maharashtra,9,6,2,premium,2875.31,213614.54
+2860,West Bengal,7,5,6,standard,3065.3,83250.87
+2861,Kerala,1,6,6,budget,2938.95,11319.8
+2862,Kerala,9,1,9,luxury,3418.71,66995.17
+2863,Punjab,13,2,6,budget,2967.74,42526.31
+2864,Uttar Pradesh,12,1,5,luxury,1836.17,51372.47
+2865,Himachal Pradesh,9,4,7,luxury,4742.09,312275.85
+2866,West Bengal,13,5,7,standard,3577.51,169156.33
+2867,Andaman,3,2,11,standard,3232.57,25354.19
+2868,Andaman,1,1,3,standard,5453.43,5585.83
+2869,Himachal Pradesh,11,1,5,standard,2927.4,41819.71
+2870,Goa,11,5,11,budget,3878.56,148379.0
+2871,Maharashtra,4,1,3,budget,2613.42,9456.62
+2872,Himachal Pradesh,9,6,4,standard,3827.22,178594.79
+2873,Rajasthan,8,6,12,budget,3991.82,139334.8
+2874,Karnataka,11,4,7,luxury,3526.4,271338.52
+2875,Uttar Pradesh,13,2,12,premium,2176.43,100018.9
+2876,Kerala,13,6,9,standard,3260.72,204196.43
+2877,West Bengal,1,1,3,budget,1942.76,3000.0
+2878,Goa,3,2,12,budget,4022.57,18841.38
+2879,Himachal Pradesh,6,1,4,luxury,4018.22,52817.95
+2880,Rajasthan,14,2,2,standard,2598.84,87864.87
+2881,Maharashtra,4,1,1,budget,2558.94,10261.61
+2882,Punjab,9,4,10,budget,3102.91,75011.7
+2883,Uttar Pradesh,7,6,12,premium,2186.49,166907.47
+2884,Kerala,5,6,7,standard,4039.18,84415.03
+2885,Goa,9,6,4,budget,2895.84,138033.92
+2886,Uttar Pradesh,1,2,3,premium,3180.76,7610.33
+2887,Kerala,14,6,6,luxury,2495.14,393837.01
+2888,Ladakh,11,4,4,standard,4518.09,253147.46
+2889,Goa,12,5,7,standard,5175.13,208340.84
+2890,Himachal Pradesh,14,4,8,premium,3879.08,270401.35
+2891,West Bengal,13,2,11,premium,2208.53,106688.1
+2892,Karnataka,13,4,7,premium,4102.55,247767.89
+2893,Maharashtra,5,1,11,luxury,2794.81,34634.85
+2894,Andaman,1,3,8,standard,4467.53,12629.22
+2895,Uttarakhand,10,3,8,budget,2892.3,61994.68
+2896,Ladakh,10,3,11,luxury,4395.02,341216.89
+2897,Tamil Nadu,13,5,5,budget,3740.87,135271.66
+2898,Karnataka,5,4,3,standard,4309.17,76173.88
+2899,Maharashtra,1,2,11,premium,3059.48,10222.96
+2900,Tamil Nadu,4,1,4,premium,2923.08,18032.45
+2901,Ladakh,4,2,8,standard,5154.4,35804.04
+2902,Uttarakhand,9,2,4,premium,2765.13,80270.2
+2903,Himachal Pradesh,2,1,7,premium,2432.61,8408.51
+2904,Uttar Pradesh,1,4,5,luxury,1985.23,15913.41
+2905,Andaman,10,3,9,luxury,5782.47,329411.88
+2906,Maharashtra,13,2,1,luxury,3913.23,192294.31
+2907,Ladakh,5,1,11,budget,5284.78,22671.27
+2908,Goa,6,3,1,budget,3275.2,45253.07
+2909,Andaman,6,5,11,standard,5259.4,154555.38
+2910,Tamil Nadu,2,4,11,budget,3244.23,19333.08
+2911,Rajasthan,9,4,9,standard,3945.56,123472.95
+2912,Goa,5,6,4,budget,3968.7,69690.93
+2913,Uttar Pradesh,4,5,5,premium,2857.58,69112.93
+2914,Kerala,14,2,4,premium,4561.61,169053.3
+2915,Kerala,12,1,6,luxury,2835.24,74146.62
+2916,Karnataka,10,1,10,luxury,2948.77,77064.16
+2917,Maharashtra,13,4,11,standard,2502.46,134384.03
+2918,Maharashtra,14,2,2,luxury,2596.2,166592.83
+2919,West Bengal,3,3,6,premium,2841.83,31215.78
+2920,Himachal Pradesh,8,6,7,luxury,4036.16,324523.5
+2921,Uttar Pradesh,13,3,11,premium,2130.69,141633.88
+2922,Maharashtra,7,3,6,standard,2725.93,44984.94
+2923,Ladakh,5,1,9,premium,4752.92,35460.28
+2924,Ladakh,13,3,7,standard,4586.5,150593.25
+2925,Karnataka,1,2,11,standard,4339.38,7876.6
+2926,Goa,11,1,4,premium,3541.28,61507.22
+2927,Uttar Pradesh,11,3,7,standard,3632.48,82751.8
+2928,Karnataka,1,4,12,standard,2874.34,14628.43
+2929,Himachal Pradesh,9,4,11,luxury,3765.95,306958.52
+2930,Uttar Pradesh,7,3,6,luxury,2415.22,100853.36
+2931,Punjab,13,5,10,standard,2986.09,177134.57
+2932,Himachal Pradesh,1,1,6,luxury,4303.06,7081.71
+2933,Punjab,7,2,11,budget,3326.14,34676.62
+2934,West Bengal,12,6,5,premium,2319.52,216616.42
+2935,Himachal Pradesh,11,6,2,standard,2868.56,198565.61
+2936,Andaman,9,6,7,luxury,4181.11,387910.95
+2937,Uttarakhand,12,5,10,budget,2150.7,117150.13
+2938,Uttarakhand,13,2,11,luxury,2648.3,181227.68
+2939,West Bengal,14,2,11,luxury,2395.44,154788.7
+2940,Uttar Pradesh,5,5,4,luxury,2506.6,124106.83
+2941,Goa,14,5,11,premium,4590.17,417183.25
+2942,Kerala,1,4,11,standard,3384.27,15177.25
+2943,Uttar Pradesh,4,5,6,budget,2668.92,27657.02
+2944,Uttarakhand,14,5,4,premium,2608.18,296107.15
+2945,West Bengal,12,3,11,premium,3703.85,173302.23
+2946,Andaman,3,6,4,standard,5254.77,101066.55
+2947,Uttar Pradesh,6,6,5,premium,2488.06,119967.02
+2948,Uttarakhand,11,5,1,budget,3594.22,126770.14
+2949,Himachal Pradesh,8,6,5,standard,4116.93,171921.94
+2950,Maharashtra,2,3,5,premium,2427.87,18313.5
+2951,Tamil Nadu,9,4,9,premium,2648.68,149361.55
+2952,Punjab,6,2,2,premium,3199.17,51630.24
+2953,Uttar Pradesh,13,6,10,standard,3627.14,226993.29
+2954,Uttarakhand,12,3,2,budget,2737.34,77940.94
+2955,Maharashtra,14,4,10,budget,2070.81,108329.76
+2956,Karnataka,5,3,3,budget,2399.7,32541.01
+2957,Andaman,3,3,10,premium,4224.6,75287.07
+2958,Himachal Pradesh,7,5,3,premium,4150.32,230435.55
+2959,Tamil Nadu,7,1,7,luxury,2831.77,36759.3
+2960,Karnataka,8,3,9,standard,3427.25,72481.95
+2961,Uttar Pradesh,6,6,9,standard,1834.48,75373.15
+2962,Himachal Pradesh,5,3,4,budget,3557.2,45568.56
+2963,Andaman,10,4,1,premium,5272.76,307588.26
+2964,Himachal Pradesh,8,4,12,budget,2955.18,103729.82
+2965,Maharashtra,13,2,4,standard,2395.57,75365.38
+2966,Tamil Nadu,3,5,11,luxury,2921.57,107658.18
+2967,Karnataka,4,1,5,budget,4033.13,10234.63
+2968,Rajasthan,12,5,4,standard,3306.49,191628.9
+2969,Uttarakhand,6,3,7,standard,4074.6,48242.6
+2970,Ladakh,1,4,5,luxury,4064.23,38693.08
+2971,Uttarakhand,12,4,7,budget,3110.24,76796.57
+2972,Tamil Nadu,7,6,1,standard,3638.87,124684.98
+2973,Rajasthan,3,6,8,budget,3514.01,35153.16
+2974,West Bengal,2,3,4,luxury,3115.32,40468.41
+2975,Uttar Pradesh,4,3,6,standard,1912.63,22737.66
+2976,Punjab,12,5,8,premium,3240.34,230397.73
+2977,Andaman,14,1,6,premium,5432.25,87883.89
+2978,Ladakh,9,3,11,premium,5527.36,226353.13
+2979,Kerala,12,1,4,luxury,3814.92,115050.07
+2980,Ladakh,5,3,11,premium,5724.62,131197.41
+2981,Goa,7,5,11,standard,3508.18,135306.41
+2982,Uttar Pradesh,8,1,4,standard,2615.59,21248.09
+2983,Goa,12,3,9,standard,5055.18,142971.6
+2984,Punjab,8,2,3,standard,3388.56,52869.21
+2985,Uttar Pradesh,8,4,11,luxury,3144.04,192806.87
+2986,Punjab,3,1,10,luxury,3439.87,22566.27
+2987,Andaman,4,2,10,premium,3194.66,50887.46
+2988,Maharashtra,5,2,7,luxury,3257.59,59958.73
+2989,Andaman,1,3,6,premium,5444.66,19177.13
+2990,Himachal Pradesh,9,6,10,budget,3155.21,113064.91
+2991,West Bengal,13,4,3,standard,2271.22,136778.82
+2992,West Bengal,7,3,7,luxury,2996.51,103983.35
+2993,Andaman,1,3,1,budget,5349.75,12361.86
+2994,Rajasthan,5,4,9,premium,3159.59,80862.47
+2995,Rajasthan,7,1,9,budget,3826.72,17513.67
+2996,Uttarakhand,1,6,10,luxury,2105.17,39984.1
+2997,Tamil Nadu,6,5,11,luxury,3271.07,203562.02
+2998,Uttar Pradesh,11,1,5,premium,2949.63,42989.42
+2999,Uttarakhand,12,3,8,budget,4019.42,75858.39
+3000,Maharashtra,8,6,2,luxury,2750.87,261416.49

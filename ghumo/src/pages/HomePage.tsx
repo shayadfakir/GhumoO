@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { toast } from 'react-hot-toast';
+import { toast } from '@/components/ui/sonner';
 import { useApp } from '../context/AppContext';
 import { isLoggedIn } from '@/lib/api';
 import BudgetCalculator from '../components/BudgetCalculator';
@@ -160,7 +160,7 @@ const HomePage = () => {
 
     // Require login for AI recommendations
     if (!isLoggedIn()) {
-      toast('Login required to fetch AI recommendations.');
+      toast.info('Login required to fetch AI recommendations.');
       navigate('/login');
       return;
     }
@@ -187,11 +187,11 @@ const HomePage = () => {
         </motion.div>
 
         {/* Input Cards Grid */}
-        <motion.div className="grid" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
+        <motion.div className="hp-grid" initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
           {/* Budget */}
-          <motion.div className="card card-wide" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <div className="card-header-with-icon">
-              <h2 className="card-title c-green">Your Budget</h2>
+          <motion.div className="hp-card hp-card-wide" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <div className="hp-card-header">
+              <h2 className="hp-card-title c-green">Your Budget</h2>
               <div className="calculator-container">
                 <button onClick={handleOpenCalculator} className="info-btn-calculator" aria-label="Open Trip Saver Calculator">
                   <i className="fas fa-calculator"></i>
@@ -199,30 +199,30 @@ const HomePage = () => {
                 <small className="budget-splitter-text">Budget Splitter</small>
               </div>
             </div>
-            <p className="card-desc">How much are you looking to spend?</p>
-            <input type="number" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="₹5000 - ₹10000..." className="input" />
+            <p className="hp-card-desc">How much are you looking to spend?</p>
+            <input type="number" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="₹5000 - ₹10000..." className="hp-input" />
           </motion.div>
 
           {/* Location */}
-          <motion.div className="card" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <h2 className="card-title c-orange">Location</h2>
-            <p className="card-desc">Any specific place in mind?</p>
-            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Agra, Jaipur, etc." className="input" />
+          <motion.div className="hp-card" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <h2 className="hp-card-title c-orange">Location</h2>
+            <p className="hp-card-desc">Any specific place in mind?</p>
+            <input type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Agra, Jaipur, etc." className="hp-input" />
           </motion.div>
 
           {/* Trip Date */}
-          <motion.div className="card" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <h2 className="card-title c-blue">Trip Date</h2>
-            <p className="card-desc">When are you planning to go?</p>
-            <input type="date" value={tripDate} onChange={(e) => setTripDate(e.target.value)} className="input" />
+          <motion.div className="hp-card" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <h2 className="hp-card-title c-blue">Trip Date</h2>
+            <p className="hp-card-desc">When are you planning to go?</p>
+            <input type="date" value={tripDate} onChange={(e) => setTripDate(e.target.value)} className="hp-input" />
           </motion.div>
 
           {/* Traveler Count Card */}
-          <motion.div className="card" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <h2 className="card-title c-green">Travelers</h2>
-            <p className="card-desc">How many of each traveler type are joining you?</p>
+          <motion.div className="hp-card" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <h2 className="hp-card-title c-green">Travelers</h2>
+            <p className="hp-card-desc">How many of each traveler type are joining you?</p>
             <div className="traveler-selector-group">
-              <select value={travelerType} onChange={(e) => handleTravelerTypeChange(e.target.value)} className="input">
+              <select value={travelerType} onChange={(e) => handleTravelerTypeChange(e.target.value)} className="hp-input">
                 <option value="" disabled>
                   Select traveler type...
                 </option>
@@ -235,7 +235,7 @@ const HomePage = () => {
                 type="number"
                 value={travelerCount}
                 onChange={(e) => setTravelerCount(e.target.value)}
-                className={`input ${showTravelerInput ? '' : 'hidden'}`}
+                className={`hp-input ${showTravelerInput ? '' : 'hidden'}`}
                 placeholder="Enter number..."
                 min="1"
               />
@@ -279,9 +279,9 @@ const HomePage = () => {
           </motion.div>
 
           {/* Mood */}
-          <motion.div className="card" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <h2 className="card-title c-blue">Mood</h2>
-            <p className="card-desc">Select the vibes you want for your trip:</p>
+          <motion.div className="hp-card" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <h2 className="hp-card-title c-blue">Mood</h2>
+            <p className="hp-card-desc">Select the vibes you want for your trip:</p>
             <div className="mood-options">
               {[
                 { value: 'relax', label: '🧘 Relaxing' },
@@ -303,10 +303,10 @@ const HomePage = () => {
           </motion.div>
 
           {/* Mode of Transport */}
-          <motion.div className="card card-wide" whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
-            <h2 className="card-title c-purple">Mode of Transport</h2>
-            <p className="card-desc">How do you prefer to travel?</p>
-            <select value={transport} onChange={(e) => setTransport(e.target.value)} className="input">
+          <motion.div className="hp-card hp-card-wide" whileHover={{ scale: 1.02, y: -4 }} transition={{ duration: 0.3 }}>
+            <h2 className="hp-card-title c-purple">Mode of Transport</h2>
+            <p className="hp-card-desc">How do you prefer to travel?</p>
+            <select value={transport} onChange={(e) => setTransport(e.target.value)} className="hp-input">
               <option value="">Select a mode...</option>
               <option value="Flight">✈️ Flight</option>
               <option value="Train">🚆 Train</option>
@@ -318,8 +318,15 @@ const HomePage = () => {
           </motion.div>
         </motion.div>
 
-        <motion.div className="btn-group" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
-          <button onClick={handleGetTrips} className="btn btn-primary">Get Trips</button>
+        <motion.div className="hp-btn-group" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}>
+          <motion.button
+            onClick={handleGetTrips}
+            className="hp-btn hp-btn-primary"
+            whileHover={{ scale: 1.05, y: -3 }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Get Trips
+          </motion.button>
         </motion.div>
       </div>
 

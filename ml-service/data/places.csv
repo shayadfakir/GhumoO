@@ -1,0 +1,21 @@
+id,name,description,tags,region,avg_cost,popularity
+1,Shirdi Sai Baba Temple,Main temple of Shirdi with strong spiritual significance and peaceful atmosphere.,spiritual|temple|culture,Maharashtra,2000,95
+2,Jaipur Fort Circuit,Heritage forts and palaces with rich history and Mughal-Rajput architecture.,history|heritage|culture,Rajasthan,9000,90
+3,Coorg Nature Escape,Coffee estates waterfalls and misty hills for a calm nature retreat.,nature|hill|scenic|relax,Karnataka,12000,84
+4,Rishikesh Adventure Trail,River rafting bungee jumping and yoga retreats along the Ganges.,adventure|trek|nature|spiritual,Uttarakhand,10000,88
+5,Goa Beach Holiday,Golden sand beaches water sports nightlife and Portuguese heritage.,beach|party|adventure,Goa,15000,92
+6,Varanasi Spiritual Walk,Ancient ghats evening aarti and deep cultural immersion on the Ganges.,spiritual|culture|heritage,Uttar Pradesh,6000,89
+7,Manali Mountain Trek,Snow-capped peaks paragliding and scenic Himalayan valleys.,mountain|adventure|nature|scenic,Himachal Pradesh,14000,87
+8,Kerala Backwaters,Cruise through palm-lined canals houseboats and lush green landscapes.,nature|relax|scenic,Kerala,18000,91
+9,Agra Taj Mahal Visit,Iconic marble monument and Mughal gardens with rich history.,heritage|history|culture,Uttar Pradesh,8000,96
+10,Hampi Ruins Exploration,Ancient Vijayanagara ruins boulder landscapes and temple complexes.,heritage|history|adventure,Karnataka,7000,82
+11,Darjeeling Tea Gardens,Hill station tea plantations toy train and Himalayan sunrise views.,nature|hill|scenic,West Bengal,11000,80
+12,Pondicherry French Quarter,Colonial architecture beaches cafes and relaxed coastal vibe.,beach|culture|relax,Tamil Nadu,9500,78
+13,Leh Ladakh Road Trip,High-altitude desert monasteries pangong lake and mountain passes.,adventure|mountain|scenic|spiritual,Ladakh,25000,93
+14,Mysore Palace Tour,Royal palace heritage markets and cultural festivals.,heritage|culture|history,Karnataka,6500,85
+15,Andaman Island Dive,Crystal clear waters coral reefs scuba diving and secluded beaches.,beach|adventure|nature,Andaman,22000,86
+16,Pushkar Camel Fair,Desert fair camel rides sacred lake and vibrant Rajasthani culture.,culture|heritage|adventure,Rajasthan,7500,79
+17,Munnar Hill Retreat,Tea gardens waterfalls wildlife and cool mountain climate.,nature|hill|relax,Kerala,10000,83
+18,Amritsar Golden Temple,Spiritual Sikh shrine community kitchen and Punjabi heritage.,spiritual|culture|heritage,Punjab,4500,94
+19,Udaipur Lake City,Palace hotels lake cruises and romantic Rajasthani architecture.,heritage|culture|relax,Rajasthan,13000,88
+20,Spiti Valley Expedition,Remote Buddhist villages high passes and stark mountain beauty.,adventure|mountain|spiritual|scenic,Himachal Pradesh,20000,81

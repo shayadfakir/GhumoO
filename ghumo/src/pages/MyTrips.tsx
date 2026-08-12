@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import toast from 'react-hot-toast';
+import { toast } from '@/components/ui/sonner';
 import { isLoggedIn } from '@/lib/api';
 
 const FALLBACK_TRIP_IMAGE =

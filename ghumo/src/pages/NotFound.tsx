@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 
 const NotFound: React.FC = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="text-center max-w-2xl mx-auto">
+    <div className="page-shell flex items-center justify-center relative overflow-hidden">
+      <div className="text-center max-w-2xl mx-auto relative z-10">
         {/* Animated 404 */}
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import toast from 'react-hot-toast';
+import { toast } from '@/components/ui/sonner';
 import { listMyPhotos, uploadPhoto, type UserPhoto } from '@/lib/api';
 import { API_BASE } from '@/lib/api';
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import toast from 'react-hot-toast';
+import { toast } from '@/components/ui/sonner';
 
 const BudgetCalculator: React.FC = () => {
   const { state, actions } = useApp();

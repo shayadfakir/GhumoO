@@ -1,8 +1,13 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import { login, saveToken } from "@/lib/api";
 import { useApp } from "@/context/AppContext";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -19,7 +24,6 @@ const LoginPage: React.FC = () => {
     try {
       const res = await login(username.trim(), password);
       saveToken(res.access_token);
-      // Set basic user info in context so the UI reflects the logged-in user
       actions.setUser({
         name: username.trim(),
         email: `${username.trim()}@example.com`,
@@ -28,70 +32,76 @@ const LoginPage: React.FC = () => {
       await actions.fetchTrips();
       await actions.fetchPreferences();
       navigate("/", { replace: true });
-    } catch (err: any) {
-      setError(err?.message || "Login failed");
+    } catch (err: unknown) {
+      setError((err as Error)?.message || "Login failed");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-[60vh] flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-xl border border-white/10 bg-card/60 backdrop-blur p-6 shadow-xl">
-        <h1 className="text-2xl font-semibold mb-1">Welcome back</h1>
-        <p className="text-sm text-muted-foreground mb-6">Sign in to continue</p>
+    <div className="page-shell flex items-center justify-center">
+      <motion.div
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md"
+      >
+        <Card className="glass-card border-white/10">
+          <CardHeader>
+            <CardTitle className="text-2xl">Welcome back</CardTitle>
+            <CardDescription>Sign in to continue planning your trips</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {error && (
+              <Alert variant="destructive" className="mb-4">
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
 
-        {error && (
-          <div className="mb-4 rounded-md border border-red-500/30 bg-red-500/10 text-red-200 px-3 py-2 text-sm">
-            {error}
-          </div>
-        )}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="username">Username</Label>
+                <Input
+                  id="username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="input-glass"
+                  placeholder="admin"
+                  autoComplete="username"
+                />
+              </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm mb-1">Username</label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full rounded-md border border-white/10 bg-background/60 px-3 py-2 outline-none focus:ring-2 focus:ring-primary"
-              placeholder="admin"
-              autoComplete="username"
-            />
-          </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="input-glass"
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                />
+              </div>
 
-          <div>
-            <label className="block text-sm mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-white/10 bg-background/60 px-3 py-2 outline-none focus:ring-2 focus:ring-primary"
-              placeholder="••••••••"
-              autoComplete="current-password"
-            />
-          </div>
+              <Button type="submit" disabled={loading} className="w-full btn-travel">
+                {loading ? "Signing in..." : "Sign in"}
+              </Button>
+            </form>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-md bg-primary text-primary-foreground py-2 font-medium hover:opacity-90 disabled:opacity-60"
-          >
-            {loading ? "Signing in..." : "Sign in"}
-          </button>
-        </form>
+            <p className="mt-4 text-xs text-muted-foreground">Demo credentials: admin / admin123</p>
 
-        <div className="mt-4 text-xs text-muted-foreground">
-          Demo credentials: admin / admin123
-        </div>
-
-        <div className="mt-6 text-sm text-muted-foreground flex items-center justify-between">
-          <span>New here?</span>
-          <Link to="/register" className="text-primary hover:underline">
-            Create account
-          </Link>
-        </div>
-      </div>
+            <div className="mt-6 text-sm text-muted-foreground flex items-center justify-between">
+              <span>New here?</span>
+              <Link to="/register" className="text-primary hover:underline font-medium">
+                Create account
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
     </div>
   );
 };

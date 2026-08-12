@@ -66,6 +66,29 @@
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-fast: all 0.15s ease-out;
+
+    /* Design tokens */
+    --spacing-page: 1rem;
+    --spacing-section: 2rem;
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --muted-foreground: 215 16% 40%;
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --glass-primary: rgba(255, 255, 255, 0.85);
+    --glass-secondary: rgba(248, 250, 252, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 0 40px rgba(104, 211, 145, 0.12);
   }
 }
 
@@ -85,25 +108,80 @@
     @apply backdrop-blur-xl border border-white/10 rounded-xl;
     background: var(--glass-primary);
     box-shadow: var(--shadow-glass);
+    transition: var(--transition-smooth);
+  }
+
+  .glass-card-interactive {
+    @apply glass-card;
+  }
+
+  .glass-card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: rgba(104, 211, 145, 0.25);
+    box-shadow: var(--shadow-glass), var(--shadow-glow);
   }
   
   /* Travel button variants */
   .btn-travel {
-    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground hover:shadow-lg transition-all;
+    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground font-medium rounded-lg;
+    @apply hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300;
   }
   
   .btn-glass {
-    @apply backdrop-blur-xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all;
+    @apply backdrop-blur-xl border border-white/10 bg-white/5 rounded-lg;
+    @apply hover:bg-white/10 hover:border-white/20 active:scale-95 transition-all duration-200;
+  }
+
+  /* Category / filter pill */
+  .filter-pill {
+    @apply px-5 py-2.5 rounded-full border text-sm font-medium transition-all duration-300;
+    @apply border-white/10 bg-white/5 text-muted-foreground;
+    @apply hover:border-primary/40 hover:text-foreground;
+  }
+
+  .filter-pill-active {
+    @apply border-primary bg-primary/20 text-primary shadow-[0_0_20px_rgba(104,211,145,0.15)];
   }
   
   /* Input styles */
   .input-glass {
-    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-foreground;
+    @apply placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply transition-all duration-300 outline-none;
+  }
+
+  .input-glass:focus {
+    box-shadow: 0 0 24px rgba(104, 211, 145, 0.12);
   }
   
   /* Gradient text */
   .gradient-text {
-    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+  }
+
+  /* Page layout — consistent spacing below fixed header */
+  .page-shell {
+    @apply min-h-screen pt-20 pb-12 px-4 relative;
+  }
+  
+  /* Skeleton shimmer */
+  .skeleton-shimmer {
+    @apply relative overflow-hidden bg-white/5;
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
   }
   
   /* Page transitions */
@@ -114,4 +192,71 @@
   .page-enter-active {
     @apply opacity-100 translate-y-0 transition-all duration-300;
   }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+/* Leaflet map — glass theme markers */
+.leaflet-dark-map {
+  background: hsl(var(--background));
+}
+
+.map-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.map-marker-dot {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  border: 2px solid white;
+  box-shadow: 0 0 12px rgba(104, 211, 145, 0.6);
+  z-index: 2;
+}
+
+.map-marker-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.35);
+  animation: marker-pulse 2s ease-out infinite;
+}
+
+.map-marker-active .map-marker-dot {
+  background: hsl(var(--secondary));
+  box-shadow: 0 0 16px rgba(147, 197, 253, 0.8);
+  transform: scale(1.15);
+}
+
+@keyframes marker-pulse {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(var(--card) / 0.95) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem !important;
+  color: hsl(var(--foreground));
+  box-shadow: var(--shadow-glass);
+}
+
+.leaflet-popup-tip {
+  background: hsl(var(--card) / 0.95) !important;
 }

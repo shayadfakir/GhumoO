@@ -1,5 +1,22 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface BudgetCalculatorProps {
   isOpen: boolean;
@@ -10,7 +27,7 @@ interface BudgetCalculatorProps {
     numberOfPersons: string;
     tripType: string;
   };
-  setData: (data: any) => void;
+  setData: (data: BudgetCalculatorProps['data']) => void;
   results: {
     estimatedCost: string;
     monthlySavings: string;
@@ -27,127 +44,102 @@ const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({
   setData,
   results,
   showResults,
-  onCalculate
+  onCalculate,
 }) => {
-  if (!isOpen) return null;
-
-  const handleInputChange = (field: string, value: string) => {
+  const handleInputChange = (field: keyof BudgetCalculatorProps['data'], value: string) => {
     setData({ ...data, [field]: value });
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-    >
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        className="bg-gray-800 rounded-2xl p-6 w-full max-w-md max-h-96 overflow-y-auto"
-      >
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-white">Trip Budget Calculator</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-white text-2xl leading-none"
-          >
-            ×
-          </button>
-        </div>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="glass-card border-white/10 sm:max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="gradient-text text-xl">Trip Budget Calculator</DialogTitle>
+        </DialogHeader>
 
-        <div className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Destination
-            </label>
-            <input
-              type="text"
+        <div className="space-y-4 mt-2">
+          <div className="space-y-2">
+            <Label htmlFor="tripPlace">Destination</Label>
+            <Input
+              id="tripPlace"
               value={data.tripPlace}
               onChange={(e) => handleInputChange('tripPlace', e.target.value)}
               placeholder="e.g., Paris, Goa, Dubai"
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-green-400"
+              className="input-glass border-white/10"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Months to Save
-            </label>
-            <input
+          <div className="space-y-2">
+            <Label htmlFor="monthsToSave">Months to Save</Label>
+            <Input
+              id="monthsToSave"
               type="number"
+              min={1}
               value={data.monthsToSave}
               onChange={(e) => handleInputChange('monthsToSave', e.target.value)}
               placeholder="e.g., 6"
-              min="1"
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-green-400"
+              className="input-glass border-white/10"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Number of Persons
-            </label>
-            <input
+          <div className="space-y-2">
+            <Label htmlFor="numberOfPersons">Number of Persons</Label>
+            <Input
+              id="numberOfPersons"
               type="number"
+              min={1}
               value={data.numberOfPersons}
               onChange={(e) => handleInputChange('numberOfPersons', e.target.value)}
               placeholder="e.g., 2"
-              min="1"
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-green-400"
+              className="input-glass border-white/10"
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1">
-              Trip Type
-            </label>
-            <select
-              value={data.tripType}
-              onChange={(e) => handleInputChange('tripType', e.target.value)}
-              className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-green-400"
-            >
-              <option value="saver">💰 Budget Saver</option>
-              <option value="comfortable">🏨 Comfortable</option>
-              <option value="elite">🌟 Elite Luxury</option>
-            </select>
+          <div className="space-y-2">
+            <Label>Trip Type</Label>
+            <Select value={data.tripType} onValueChange={(v) => handleInputChange('tripType', v)}>
+              <SelectTrigger className="input-glass border-white/10">
+                <SelectValue placeholder="Select trip type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="saver">💰 Budget Saver</SelectItem>
+                <SelectItem value="comfortable">🏨 Comfortable</SelectItem>
+                <SelectItem value="elite">🌟 Elite Luxury</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          <button
-            onClick={onCalculate}
-            className="w-full bg-gradient-to-r from-green-400 to-blue-400 text-white py-2 px-4 rounded-lg font-semibold hover:from-green-500 hover:to-blue-500 transition-all duration-200"
-          >
+          <Button onClick={onCalculate} className="w-full btn-travel">
             Calculate Savings
-          </button>
+          </Button>
 
           {showResults && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-4 p-4 bg-gray-700 rounded-lg border border-green-400"
             >
-              <h3 className="text-lg font-semibold text-green-400 mb-2">Your Savings Plan</h3>
-              <div className="space-y-2 text-sm text-gray-200">
-                <div className="flex justify-between">
-                  <span>Estimated Total Cost:</span>
-                  <span className="font-semibold text-green-400">{results.estimatedCost}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Monthly Savings Needed:</span>
-                  <span className="font-semibold text-blue-400">{results.monthlySavings}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Per Person Monthly:</span>
-                  <span className="font-semibold text-purple-400">{results.perPersonSavings}</span>
-                </div>
-              </div>
+              <Card className="glass-card border-primary/30">
+                <CardContent className="pt-4 space-y-2 text-sm">
+                  <h3 className="text-base font-semibold text-primary mb-3">Your Savings Plan</h3>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Estimated Total Cost</span>
+                    <span className="font-semibold text-primary">{results.estimatedCost}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Monthly Savings Needed</span>
+                    <span className="font-semibold text-secondary">{results.monthlySavings}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Per Person Monthly</span>
+                    <span className="font-semibold text-accent">{results.perPersonSavings}</span>
+                  </div>
+                </CardContent>
+              </Card>
             </motion.div>
           )}
         </div>
-      </motion.div>
-    </motion.div>
+      </DialogContent>
+    </Dialog>
   );
 };
 
