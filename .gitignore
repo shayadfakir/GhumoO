@@ -1,16 +1,52 @@
-# Root secrets / local env
+# ── Secrets / local env ───────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
 
+# ── Frontend (ghumo/) ────────────────────────────────────────────────────────
 ghumo/.env.local
 ghumo/node_modules/
 ghumo/dist/
 
+# ── Backend (server/) ────────────────────────────────────────────────────────
 server/.env
 server/node_modules/
 server/dist/
 server/uploads/
 
+# ── ML service (ml-service/) ─────────────────────────────────────────────────
+ml-service/.env
+ml-service/__pycache__/
+ml-service/**/__pycache__/
+ml-service/*.pyc
+ml-service/**/*.pyc
+
+# Model artefacts
+# *.joblib files in this repo are tiny (<20 KB) and ARE committed intentionally.
+# If you train large models (>50 MB) in the future, uncomment the lines below:
+# ml-service/models/*.joblib
+# ml-service/models/*.pkl
+
+# Synthetic training data (can be regenerated via generate_synthetic_trips.py)
+ml-service/data/
+
+# ── Python general ────────────────────────────────────────────────────────────
+__pycache__/
 *.pyc
+*.pyo
+*.pyd
+*.pkl
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── OS / editors ─────────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

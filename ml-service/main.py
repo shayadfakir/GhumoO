@@ -1,11 +1,17 @@
 """
 GhumoO ML microservice — place recommendations and budget prediction.
 
-Run:
+Run (dev):
     uvicorn main:app --reload --port 8001
+
+Run (production / Render):
+    python main.py
+    # Render injects $PORT automatically.
 """
 
 from __future__ import annotations
+
+import os
 
 from functools import lru_cache
 from pathlib import Path
@@ -15,6 +21,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -25,6 +32,36 @@ app = FastAPI(
     title="GhumoO ML Service",
     description="TF-IDF place recommendations and budget prediction for GhumoO",
     version="1.0.0",
+)
+
+# ---------------------------------------------------------------------------
+# CORS
+# ---------------------------------------------------------------------------
+# In production set BACKEND_URL to your Render Express service URL.
+# CORS_ORIGINS overrides the full list (comma-separated) when set.
+_default_origins = [
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+_backend_url = os.environ.get("BACKEND_URL", "").strip()
+if _backend_url:
+    _default_origins.append(_backend_url)
+
+_cors_env = os.environ.get("CORS_ORIGINS", "").strip()
+_allowed_origins: list[str] = (
+    [o.strip() for o in _cors_env.split(",") if o.strip()]
+    if _cors_env
+    else _default_origins
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_allowed_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -284,3 +321,13 @@ def recommend(body: RecommendRequest) -> RecommendResponse:
 @app.post("/predict-budget", response_model=PredictBudgetResponse)
 def predict_budget_route(body: PredictBudgetRequest) -> PredictBudgetResponse:
     return predict_budget(body)
+
+
+# ---------------------------------------------------------------------------
+# Entrypoint (used by Render: python main.py)
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.environ.get("PORT", 8001))
+    uvicorn.run("main:app", host="0.0.0.0", port=port)
