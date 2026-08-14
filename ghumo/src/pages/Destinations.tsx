@@ -3,9 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getCatalog, type CatalogPlace } from '@/lib/api';
-import AnimatedMap from '@/components/AnimatedMap';
-import PlaceDetailSheet from '@/components/PlaceDetailSheet';
-import { formatBudget, placeCost, placeImage, popularityRating } from '@/lib/place-utils';
+import { formatBudget, formatDuration, placeCost, placeImage, popularityRating } from '@/lib/place-utils';
 
 const categories = [
   { id: 'all', label: 'All', icon: 'fas fa-globe', tags: [] as string[] },
@@ -19,28 +17,6 @@ const categories = [
 type SortOption = 'popular' | 'budget-low' | 'budget-high' | 'name';
 type ViewMode = 'grid' | 'list';
 
-function placeImage(place: CatalogPlace): string {
-  if (place.image?.trim()) return place.image;
-  return FALLBACK_IMAGE;
-}
-
-function formatBudget(cost: number): string {
-  if (!cost) return 'Budget varies';
-  return `₹${cost.toLocaleString('en-IN')} / person`;
-}
-
-function formatDuration(days: number): string {
-  const d = Math.max(1, days || 1);
-  return d === 1 ? '1 day' : `${d} days`;
-}
-
-function popularityRating(popularity: number): string {
-  return (Math.min(100, Math.max(0, popularity)) / 20).toFixed(1);
-}
-
-function placeCost(place: CatalogPlace): number {
-  return place.avgCostPerPerson || place.budget || 0;
-}
 
 function matchesCategory(place: CatalogPlace, categoryId: string): boolean {
   if (categoryId === 'all') return true;

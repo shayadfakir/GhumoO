@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useTheme } from 'next-themes';
-import { Moon, Sun } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { isLoggedIn, clearToken } from '@/lib/api';
+import { isLoggedIn } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 
 const Header: React.FC = () => {
-  const { state } = useApp();
+  const { state, actions } = useApp();
   const location = useLocation();
-  const { theme, setTheme } = useTheme();
+  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,6 +28,14 @@ const Header: React.FC = () => {
   ];
 
   const isActive = (path: string) => location.pathname === path;
+
+  const handleLogout = () => {
+    actions.logout();
+    setIsMenuOpen(false);
+    navigate('/', { replace: true });
+  };
+
+  const loggedIn = isLoggedIn();
 
   return (
     <motion.header
@@ -83,18 +89,7 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-lg btn-glass h-9 w-9 shrink-0"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label="Toggle theme"
-            >
-              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-            </Button>
-
-            {!isLoggedIn() ? (
+            {!loggedIn ? (
               <div className="hidden sm:flex items-center gap-2">
                 <Link
                   to="/login"
@@ -111,16 +106,14 @@ const Header: React.FC = () => {
                 </Link>
               </div>
             ) : (
-              <button
-                onClick={() => {
-                  clearToken();
-                  window.location.reload();
-                }}
-                className="hidden sm:inline-flex px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 text-sm font-medium transition-colors"
+              <Button
+                variant="ghost"
+                onClick={handleLogout}
+                className="hidden sm:inline-flex px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 text-sm font-medium transition-colors h-auto"
               >
                 <i className="fas fa-sign-out-alt mr-2" />
                 Logout
-              </button>
+              </Button>
             )}
 
             <Link
@@ -187,7 +180,7 @@ const Header: React.FC = () => {
                   </motion.div>
                 ))}
 
-                {!isLoggedIn() ? (
+                {!loggedIn ? (
                   <>
                     <Link
                       to="/login"
@@ -208,11 +201,7 @@ const Header: React.FC = () => {
                   </>
                 ) : (
                   <button
-                    onClick={() => {
-                      clearToken();
-                      setIsMenuOpen(false);
-                      window.location.reload();
-                    }}
+                    onClick={handleLogout}
                     className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5"
                   >
                     <i className="fas fa-sign-out-alt text-sm" />

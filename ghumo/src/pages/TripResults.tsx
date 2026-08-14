@@ -7,28 +7,41 @@ import { toast } from '@/components/ui/sonner';
 const TripResults: React.FC = () => {
   const location = useLocation();
   const { actions } = useApp();
+
   const trip = location.state?.trip;
 
   if (!trip) {
     return (
       <div className="min-h-screen pt-20 pb-8 px-4 flex items-center justify-center">
-        <div className="text-center">
-          <i className="fas fa-exclamation-triangle text-6xl text-warning mb-4"></i>
-          <h2 className="text-2xl font-semibold text-foreground mb-4">Trip Not Found</h2>
-          <p className="text-muted-foreground mb-6">
-            We couldn't find the trip details you're looking for.
+        <div className="text-center max-w-md">
+          <i className="fas fa-map-marked-alt text-6xl text-primary mb-6 block" />
+          <h2 className="text-2xl font-semibold text-foreground mb-4">No Trip Selected</h2>
+          <p className="text-muted-foreground mb-8">
+            Navigate here from Trip Planner or My Trips to see your trip details.
           </p>
-          <Link to="/trip-planner" className="btn-travel px-6 py-3">
-            Plan a New Trip
-          </Link>
+          <div className="flex gap-3 justify-center">
+            <Link to="/my-trips" className="btn-travel px-6 py-3">
+              View My Trips
+            </Link>
+            <Link to="/trip-planner" className="btn-glass px-6 py-3">
+              Plan a Trip
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  const duration = Math.ceil((new Date(trip.endDate).getTime() - new Date(trip.startDate).getTime()) / (1000 * 60 * 60 * 24));
-  const perDayBudget = Math.round(trip.budget / duration);
-  const perPersonBudget = Math.round(trip.budget / trip.travelers);
+  // Safe date calculations — guard against invalid / missing dates
+  const startMs = trip.startDate ? new Date(trip.startDate).getTime() : Date.now();
+  const endMs = trip.endDate ? new Date(trip.endDate).getTime() : startMs + 3 * 24 * 60 * 60 * 1000;
+  const rawDuration = Math.ceil((endMs - startMs) / (1000 * 60 * 60 * 24));
+  const duration = Number.isFinite(rawDuration) && rawDuration > 0 ? rawDuration : 1;
+  const travelers = Math.max(1, trip.travelers || 1);
+  const budget = Math.max(0, trip.budget || 0);
+  const perDayBudget = Math.round(budget / duration);
+  const perPersonBudget = Math.round(budget / travelers);
+
 
   const suggestedItinerary = [
     {
@@ -69,10 +82,10 @@ const TripResults: React.FC = () => {
   ];
 
   const budgetBreakdown = [
-    { category: 'Accommodation', amount: Math.round(trip.budget * 0.4), icon: 'fas fa-bed' },
-    { category: 'Transportation', amount: Math.round(trip.budget * 0.3), icon: 'fas fa-plane' },
-    { category: 'Food & Dining', amount: Math.round(trip.budget * 0.2), icon: 'fas fa-utensils' },
-    { category: 'Activities', amount: Math.round(trip.budget * 0.1), icon: 'fas fa-ticket-alt' }
+    { category: 'Accommodation', amount: Math.round(budget * 0.4), icon: 'fas fa-bed' },
+    { category: 'Transportation', amount: Math.round(budget * 0.3), icon: 'fas fa-plane' },
+    { category: 'Food & Dining', amount: Math.round(budget * 0.2), icon: 'fas fa-utensils' },
+    { category: 'Activities', amount: Math.round(budget * 0.1), icon: 'fas fa-ticket-alt' }
   ];
 
   const handleBookTrip = async () => {

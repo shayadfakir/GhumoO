@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, type Request, type Response } from "express";
 import bcrypt from "bcryptjs";
 
 import { ENV } from "../config/env.js";
@@ -6,69 +6,93 @@ import { UserModel } from "../models/User.js";
 import { createAccessToken } from "../utils/jwt.js";
 
 export const authRouter = Router();
+
+// In-memory fallback when DB is unavailable
 const MEMORY_USERS = new Map<string, { passwordHash: string; role: "traveler" | "admin" }>();
 
 function expiresAtFromNow(minutes: number): Date {
   return new Date(Date.now() + minutes * 60 * 1000);
 }
 
-authRouter.post("/register", async (req, res) => {
-  const username = String(req.body?.username || "").trim();
-  const password = String(req.body?.password || "");
+function sendError(res: Response, status: number, message: string) {
+  return res.status(status).json({ error: message });
+}
 
-  if (username.length < 3) return res.status(400).send("Username must be at least 3 characters");
-  if (password.length < 6) return res.status(400).send("Password must be at least 6 characters");
-
-  const passwordHash = await bcrypt.hash(password, 10);
+// ── POST /register ─────────────────────────────────────────────────────────
+authRouter.post("/register", async (req: Request, res: Response) => {
   try {
-    const existing = await UserModel.findOne({ username }).lean();
-    if (existing) return res.status(409).send("Username already exists");
-    await UserModel.create({ username, passwordHash, role: "traveler" });
-  } catch {
-    // Fallback in case DB is unavailable; keeps auth working for demo.
-    if (MEMORY_USERS.has(username)) return res.status(409).send("Username already exists");
-    MEMORY_USERS.set(username, { passwordHash, role: "traveler" });
-  }
+    const username = String(req.body?.username || "").trim();
+    const password = String(req.body?.password || "");
 
-  const expiresAt = expiresAtFromNow(ENV.TOKEN_EXPIRE_MINUTES);
-  const accessToken = createAccessToken({ username, role: "traveler", expiresAt });
-  return res.json({
-    access_token: accessToken,
-    token_type: "bearer",
-    expires_at: expiresAt.toISOString(),
-    created: true
-  });
+    if (username.length < 3)
+      return sendError(res, 400, "Username must be at least 3 characters");
+    if (password.length < 6)
+      return sendError(res, 400, "Password must be at least 6 characters");
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    try {
+      const existing = await UserModel.findOne({ username }).lean();
+      if (existing) return sendError(res, 409, "Username already exists");
+      await UserModel.create({ username, passwordHash, role: "traveler" });
+    } catch {
+      // Fallback to in-memory store when DB is unavailable
+      if (MEMORY_USERS.has(username))
+        return sendError(res, 409, "Username already exists");
+      MEMORY_USERS.set(username, { passwordHash, role: "traveler" });
+    }
+
+    const expiresAt = expiresAtFromNow(ENV.TOKEN_EXPIRE_MINUTES);
+    const accessToken = createAccessToken({ username, role: "traveler", expiresAt });
+    return res.status(201).json({
+      access_token: accessToken,
+      token_type: "bearer",
+      expires_at: expiresAt.toISOString(),
+      created: true,
+    });
+  } catch (err) {
+    console.error("[register]", err);
+    return sendError(res, 500, "Registration failed. Please try again.");
+  }
 });
 
-authRouter.post("/login", async (req, res) => {
-  const username = String(req.body?.username || "").trim();
-  const password = String(req.body?.password || "");
-
-  if (!username || !password) return res.status(400).send("Username and password are required");
-
-  let role: "traveler" | "admin" = "traveler";
-  let hash = "";
+// ── POST /login ────────────────────────────────────────────────────────────
+authRouter.post("/login", async (req: Request, res: Response) => {
   try {
-    const user = await UserModel.findOne({ username }).lean();
-    if (!user) return res.status(401).send("Invalid username or password");
-    hash = user.passwordHash;
-    role = user.role as "traveler" | "admin";
-  } catch {
-    const user = MEMORY_USERS.get(username);
-    if (!user) return res.status(401).send("Invalid username or password");
-    hash = user.passwordHash;
-    role = user.role;
+    const username = String(req.body?.username || "").trim();
+    const password = String(req.body?.password || "");
+
+    if (!username || !password)
+      return sendError(res, 400, "Username and password are required");
+
+    let role: "traveler" | "admin" = "traveler";
+    let hash = "";
+
+    try {
+      const user = await UserModel.findOne({ username }).lean();
+      if (!user) return sendError(res, 401, "Invalid username or password");
+      hash = user.passwordHash;
+      role = user.role as "traveler" | "admin";
+    } catch {
+      // Fallback to in-memory store
+      const user = MEMORY_USERS.get(username);
+      if (!user) return sendError(res, 401, "Invalid username or password");
+      hash = user.passwordHash;
+      role = user.role;
+    }
+
+    const ok = await bcrypt.compare(password, hash);
+    if (!ok) return sendError(res, 401, "Invalid username or password");
+
+    const expiresAt = expiresAtFromNow(ENV.TOKEN_EXPIRE_MINUTES);
+    const accessToken = createAccessToken({ username, role, expiresAt });
+    return res.json({
+      access_token: accessToken,
+      token_type: "bearer",
+      expires_at: expiresAt.toISOString(),
+    });
+  } catch (err) {
+    console.error("[login]", err);
+    return sendError(res, 500, "Login failed. Please try again.");
   }
-
-  const ok = await bcrypt.compare(password, hash);
-  if (!ok) return res.status(401).send("Invalid username or password");
-
-  const expiresAt = expiresAtFromNow(ENV.TOKEN_EXPIRE_MINUTES);
-  const accessToken = createAccessToken({ username, role, expiresAt });
-  return res.json({
-    access_token: accessToken,
-    token_type: "bearer",
-    expires_at: expiresAt.toISOString()
-  });
 });
-

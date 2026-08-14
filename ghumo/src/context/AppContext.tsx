@@ -7,6 +7,7 @@ import {
   listTrips,
   savePreferences,
   updateTripApi,
+  clearToken,
   type TripRecord,
 } from '@/lib/api';
 
@@ -50,6 +51,14 @@ export interface AppState {
   isLoading: boolean;
 }
 
+const DEFAULT_USER: User = {
+  name: 'Travel Explorer',
+  email: 'explorer@travel.com',
+  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+  type: 'Premium Traveler',
+  banner: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=300&fit=crop',
+};
+
 function toTrip(record: TripRecord): Trip {
   return {
     id: record.id,
@@ -67,13 +76,7 @@ function toTrip(record: TripRecord): Trip {
 
 // Initial state
 const initialState: AppState = {
-  user: {
-    name: 'Travel Explorer',
-    email: 'explorer@travel.com',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
-    type: 'Premium Traveler',
-    banner: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=300&fit=crop'
-  },
+  user: DEFAULT_USER,
   trips: [],
   tripsLoading: false,
   historyTags: [],
@@ -84,15 +87,16 @@ const initialState: AppState = {
     accommodation: 20000,
     transportation: 15000,
     food: 10000,
-    activities: 5000
+    activities: 5000,
   },
   preferences: ['Adventure', 'Nature', 'Culture'],
-  isLoading: false
+  isLoading: false,
 };
 
 // Action types
 type Action =
   | { type: 'SET_USER'; payload: Partial<User> }
+  | { type: 'RESET_USER' }
   | { type: 'SET_TRIPS'; payload: Trip[] }
   | { type: 'SET_TRIPS_LOADING'; payload: boolean }
   | { type: 'SET_HISTORY_TAGS'; payload: string[] }
@@ -110,6 +114,11 @@ const appReducer = (state: AppState, action: Action): AppState => {
   switch (action.type) {
     case 'SET_USER':
       return { ...state, user: { ...state.user, ...action.payload } };
+    case 'RESET_USER':
+      return {
+        ...initialState,
+        // Keep preferences and budget so UI doesn't fully blank out
+      };
     case 'SET_TRIPS':
       return { ...state, trips: action.payload };
     case 'SET_TRIPS_LOADING':
@@ -150,6 +159,7 @@ const AppContext = createContext<{
   state: AppState;
   actions: {
     setUser: (user: Partial<User>) => void;
+    logout: () => void;
     fetchTrips: () => Promise<void>;
     fetchPreferences: () => Promise<void>;
     syncHistoryTags: (tags: string[]) => Promise<void>;
@@ -195,7 +205,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       dispatch({ type: 'SET_HISTORY_TAGS', payload: tags });
       dispatch({ type: 'SET_HOTEL_STYLE', payload: prefs.hotel_style });
       if (tags.length > 0) {
-        dispatch({ type: 'SET_PREFERENCES', payload: tags.map((t) => t.charAt(0).toUpperCase() + t.slice(1)) });
+        dispatch({
+          type: 'SET_PREFERENCES',
+          payload: tags.map((t) => t.charAt(0).toUpperCase() + t.slice(1)),
+        });
       }
     } catch {
       // Keep existing preferences on transient errors
@@ -212,6 +225,11 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     } catch {
       // Local state already updated; silent fail for background sync
     }
+  }, []);
+
+  const logout = useCallback(() => {
+    clearToken();
+    dispatch({ type: 'RESET_USER' });
   }, []);
 
   useEffect(() => {
@@ -273,6 +291,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   const actions = {
     setUser: (user: Partial<User>) => dispatch({ type: 'SET_USER', payload: user }),
+    logout,
     fetchTrips,
     fetchPreferences,
     syncHistoryTags,

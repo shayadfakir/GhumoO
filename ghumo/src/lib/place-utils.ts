@@ -31,3 +31,8 @@ export function formatBudget(cost: number): string {
 export function popularityRating(popularity: number): string {
   return (Math.min(100, Math.max(0, popularity)) / 20).toFixed(1);
 }
+
+export function formatDuration(days: number): string {
+  const d = Math.max(1, days || 1);
+  return d === 1 ? '1 day' : `${d} days`;
+}

@@ -13,19 +13,21 @@ export function createAccessToken(input: {
   role: string;
   expiresAt: Date;
 }): string {
-  // jsonwebtoken accepts seconds since epoch; when passing Date we compute ourselves
-  const exp = Math.floor(input.expiresAt.getTime() / 1000);
-  const iat = Math.floor(Date.now() / 1000);
+  // Use expiresIn option (seconds from now) — do NOT set exp manually in
+  // the payload. Setting both causes jsonwebtoken to ignore/double-set exp.
+  const secondsUntilExpiry = Math.max(
+    1,
+    Math.floor((input.expiresAt.getTime() - Date.now()) / 1000)
+  );
   return jwt.sign(
-    { sub: input.username, role: input.role, iat, exp },
+    { sub: input.username, role: input.role },
     ENV.JWT_SECRET,
-    { algorithm: "HS256" }
+    { algorithm: "HS256", expiresIn: secondsUntilExpiry }
   );
 }
 
 export function verifyAccessToken(token: string): JwtClaims {
   return jwt.verify(token, ENV.JWT_SECRET, {
-    algorithms: ["HS256"]
+    algorithms: ["HS256"],
   }) as JwtClaims;
 }
-
