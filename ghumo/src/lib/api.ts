@@ -11,6 +11,33 @@ function toHelpfulNetworkError(err: any) {
   return msg || "Network error. Please try again.";
 }
 
+/**
+ * Parse JSON error body OR fall back to raw text for backward compat.
+ * Returns the most user-friendly error string available.
+ */
+async function parseErrorBody(res: Response, fallback: string): Promise<string> {
+  try {
+    const ct = res.headers.get("content-type") || "";
+    if (ct.includes("application/json")) {
+      const body = await res.json();
+      return body?.error || body?.message || body?.detail || fallback;
+    }
+    const text = await res.text();
+    return text || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Global 401 event — AppContext listens for this to auto-logout.
+ * Fired whenever any API call gets a 401 from the server.
+ */
+function handle401() {
+  clearToken();
+  window.dispatchEvent(new CustomEvent("ghumoo:unauthorized"));
+}
+
 export async function login(username: string, password: string) {
   let res: Response;
   try {
@@ -25,8 +52,8 @@ export async function login(username: string, password: string) {
     throw new Error(toHelpfulNetworkError(err));
   }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Login failed with status ${res.status}`);
+    const msg = await parseErrorBody(res, `Login failed (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as { access_token: string; token_type: string; expires_at: string };
 }
@@ -45,8 +72,8 @@ export async function register(username: string, password: string) {
     throw new Error(toHelpfulNetworkError(err));
   }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Register failed with status ${res.status}`);
+    const msg = await parseErrorBody(res, `Register failed (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as { access_token: string; token_type: string; expires_at: string; created: boolean };
 }
@@ -149,10 +176,13 @@ async function tripsRequest(path: string, init?: RequestInit) {
   } catch (err: unknown) {
     throw new Error(toHelpfulNetworkError(err));
   }
-  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Session expired. Please log in again.");
+  }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Trips request failed (${res.status})`);
+    const msg = await parseErrorBody(res, `Trips request failed (${res.status})`);
+    throw new Error(msg);
   }
   return res;
 }
@@ -203,10 +233,13 @@ export async function getPreferences(): Promise<UserPreferences> {
   } catch (err: unknown) {
     throw new Error(toHelpfulNetworkError(err));
   }
-  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Session expired. Please log in again.");
+  }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Failed to load preferences (${res.status})`);
+    const msg = await parseErrorBody(res, `Failed to load preferences (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as UserPreferences;
 }
@@ -228,10 +261,13 @@ export async function savePreferences(input: {
   } catch (err: unknown) {
     throw new Error(toHelpfulNetworkError(err));
   }
-  if (res.status === 401) throw new Error("Unauthorized. Please login.");
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Session expired. Please log in again.");
+  }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Failed to save preferences (${res.status})`);
+    const msg = await parseErrorBody(res, `Failed to save preferences (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as UserPreferences;
 }
@@ -269,11 +305,12 @@ export async function getRecommendations(params: { budget: number; mood: string 
     clearTimeout(timeout);
   }
   if (res.status === 401) {
-    throw new Error("Unauthorized. Please login to get recommendations.");
+    handle401();
+    throw new Error("Session expired. Please log in again.");
   }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Failed to fetch recommendations (${res.status})`);
+    const msg = await parseErrorBody(res, `Failed to fetch recommendations (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as { query_budget: number; query_mood: string; count: number; items: RecommendItem[] };
 }
@@ -299,20 +336,114 @@ export async function getHotelRecommendations(params: { budget: number; style?: 
   const url = new URL(`${API_BASE}/recommend-hotels`);
   url.searchParams.set("budget", String(params.budget));
   if (params.style) url.searchParams.set("style", params.style);
-  const res = await fetch(url.toString(), {
-    headers: {
-      "Content-Type": "application/json",
-      ...getAuthHeader(),
-    },
-  });
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), {
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeader(),
+      },
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
   if (res.status === 401) {
-    throw new Error("Unauthorized. Please login to get hotel recommendations.");
+    handle401();
+    throw new Error("Session expired. Please log in again.");
   }
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(msg || `Failed to fetch hotel recommendations (${res.status})`);
+    const msg = await parseErrorBody(res, `Failed to fetch hotel recommendations (${res.status})`);
+    throw new Error(msg);
   }
   return (await res.json()) as { query_budget: number; query_style?: string | null; count: number; items: HotelRecommendItem[] };
+}
+
+// -----------------------------
+// ML-powered Recommendations (via backend proxy → FastAPI)
+// -----------------------------
+export type MlRecommendItem = {
+  id: number;
+  name: string;
+  description: string;
+  tags: string[];
+  region: string;
+  avg_cost: number;
+  popularity: number;
+  similarity_score: number;
+  budget_fit_score: number;
+  combined_score: number;
+  image?: string;
+};
+
+export async function getMlRecommendations(params: {
+  mood: string;
+  budget: number;
+  tags?: string[];
+}): Promise<{ query: string; budget: number; count: number; recommendations: MlRecommendItem[]; source?: string }> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 35000);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/recommend/ml`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify({ mood: params.mood, budget: params.budget, tags: params.tags || [] }),
+      signal: controller.signal,
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  } finally {
+    clearTimeout(timeout);
+  }
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Session expired. Please log in again.");
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `ML recommendations failed (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+// -----------------------------
+// Budget Prediction API (via backend proxy → FastAPI)
+// -----------------------------
+export type BudgetPrediction = {
+  predicted_cost: number;
+  confidence_low: number;
+  confidence_high: number;
+  currency: string;
+  source?: string; // "model" | "fallback"
+  inputs: Record<string, unknown>;
+};
+
+export async function predictBudget(params: {
+  region: string;
+  duration_days: number;
+  travelers: number;
+  month: number;
+  hotel_style: string;
+}): Promise<BudgetPrediction> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/predict-budget`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify(params),
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Session expired. Please log in again.");
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `Budget prediction failed (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
 }
 
 // -----------------------------

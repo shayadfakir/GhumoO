@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import BottomNav from "./components/BottomNav";
 import AnimatedBackground from "./components/AnimatedBackground";
 import PageTransition from "./components/PageTransition";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import HomePage from "./pages/HomePage";
 import TripPlanner from "./pages/TripPlanner";
@@ -66,7 +67,9 @@ const App = () => (
           <div className="min-h-screen flex flex-col bg-gradient-to-br from-background via-card/50 to-background">
             <Toaster position="top-right" richColors closeButton />
             <BrowserRouter>
-              <AppRoutes />
+              <ErrorBoundary>
+                <AppRoutes />
+              </ErrorBoundary>
             </BrowserRouter>
           </div>
         </AppProvider>

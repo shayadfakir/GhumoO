@@ -235,7 +235,15 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   useEffect(() => {
     fetchTrips();
     fetchPreferences();
+
+    // Auto-logout when any API call fires the global 401 event
+    const handleUnauthorized = () => {
+      dispatch({ type: 'RESET_USER' });
+    };
+    window.addEventListener('ghumoo:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('ghumoo:unauthorized', handleUnauthorized);
   }, [fetchTrips, fetchPreferences]);
+
 
   const addTrip = useCallback(
     async (trip: Omit<Trip, 'id' | 'createdAt'> & { id?: string; createdAt?: string }) => {
