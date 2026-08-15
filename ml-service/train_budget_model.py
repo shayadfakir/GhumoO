@@ -78,9 +78,9 @@ def train(csv_path: Path, models_dir: Path, test_size: float, random_state: int)
     r2 = r2_score(y_test, y_pred)
 
     print("Budget model evaluation (test set)")
-    print(f"  MAE : ₹{mae:,.2f}")
-    print(f"  R²  : {r2:.4f}")
-    print(f"  Samples — train: {len(X_train)}, test: {len(X_test)}")
+    print(f"  MAE : INR {mae:,.2f}")
+    print(f"  R^2 : {r2:.4f}")
+    print(f"  Samples - train: {len(X_train)}, test: {len(X_test)}")
 
     residuals = np.abs(y_test.values - y_pred)
     margin = float(np.percentile(residuals, 80))
@@ -90,7 +90,7 @@ def train(csv_path: Path, models_dir: Path, test_size: float, random_state: int)
     joblib.dump({"confidence_margin": margin, "mae": mae, "r2": r2}, models_dir / "budget_meta.joblib")
 
     print(f"Saved model to {models_dir / 'budget_model.joblib'}")
-    print(f"Confidence margin (80th pct residual): ₹{margin:,.2f}")
+    print(f"Confidence margin (80th pct residual): INR {margin:,.2f}")
 
 
 def main() -> None:
