@@ -4,6 +4,7 @@ import path from "node:path";
 import { Router, type Response } from "express";
 import multer from "multer";
 
+import { ENV } from "../config/env.js";
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
 import { HotelModel } from "../models/Hotel.js";
 import { PhotoModel } from "../models/Photo.js";
@@ -27,6 +28,28 @@ const upload = multer({ storage });
 
 function sendError(res: Response, status: number, message: string) {
   return res.status(status).json({ error: message });
+}
+
+// ── ML Service proxy helper ────────────────────────────────────────────────
+async function callMlService(endpoint: string, body: unknown): Promise<unknown> {
+  const url = `${ENV.ML_SERVICE_URL}${endpoint}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000); // 10s timeout
+  try {
+    const resp = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    if (!resp.ok) {
+      const text = await resp.text().catch(() => "");
+      throw new Error(`ML service returned ${resp.status}: ${text}`);
+    }
+    return await resp.json();
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // ── GET / ──────────────────────────────────────────────────────────────────
@@ -55,7 +78,7 @@ appRouter.get("/catalog", async (_req, res) => {
   }
 });
 
-// ── GET /recommend ─────────────────────────────────────────────────────────
+// ── GET /recommend (internal TF-IDF, no ML service call) ──────────────────
 appRouter.get("/recommend", requireAuth, async (req: AuthedRequest, res) => {
   try {
     const budget = Number(req.query.budget || 0);
@@ -76,11 +99,124 @@ appRouter.get("/recommend", requireAuth, async (req: AuthedRequest, res) => {
       query_budget: budget,
       query_mood: mood,
       count: items.length,
-      items,
+      items: items.map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        tags: p.tags,
+        region: p.region,
+        budget: p.budget,
+        score: p.score,
+        matched_tags: p.matched_tags,
+        image: p.image,
+      })),
     });
   } catch (err) {
     console.error("[recommend]", err);
     return sendError(res, 500, "Failed to fetch recommendations.");
+  }
+});
+
+// ── POST /recommend/ml — Proxy to ML FastAPI service ──────────────────────
+// This is the ML-powered recommendation endpoint (TF-IDF cosine similarity)
+appRouter.post("/recommend/ml", requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const { mood, budget, tags } = req.body || {};
+    if (!mood || typeof mood !== "string")
+      return sendError(res, 400, "mood is required");
+    if (!budget || typeof budget !== "number")
+      return sendError(res, 400, "budget must be a positive number");
+
+    const result = await callMlService("/recommend", {
+      mood: String(mood).trim(),
+      budget: Number(budget),
+      tags: Array.isArray(tags) ? tags : [],
+    });
+    res.json(result);
+  } catch (err) {
+    console.error("[recommend/ml]", err);
+    // Fall back to internal TF-IDF recommender if ML service is down
+    console.warn("[recommend/ml] ML service unavailable, falling back to internal recommender");
+    try {
+      const budget = Number(req.body?.budget || 0);
+      const mood = String(req.body?.mood || "").trim();
+      const username = req.user?.username || "unknown";
+      const pref = await PreferenceModel.findOne({ username }).lean();
+      const places = await PlaceModel.find({}).lean();
+      const items = recommendPlaces({ places, budget, mood, historyTags: pref?.historyTags || [] });
+      return res.json({
+        source: "fallback",
+        query: mood,
+        budget,
+        count: items.length,
+        recommendations: items.slice(0, 10).map((p) => ({
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          tags: p.tags,
+          region: p.region || "",
+          avg_cost: p.budget,
+          popularity: p.popularity,
+          similarity_score: p.score,
+          budget_fit_score: p.score,
+          combined_score: p.score,
+          image: p.image,
+        })),
+      });
+    } catch (fallbackErr) {
+      return sendError(res, 503, "Recommendation service unavailable. Please try again later.");
+    }
+  }
+});
+
+// ── POST /predict-budget — Proxy to ML FastAPI budget predictor ────────────
+appRouter.post("/predict-budget", requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const { region, duration_days, travelers, month, hotel_style } = req.body || {};
+    if (!region || typeof region !== "string")
+      return sendError(res, 400, "region is required");
+    if (!duration_days || typeof duration_days !== "number")
+      return sendError(res, 400, "duration_days must be a number (1-90)");
+    if (!travelers || typeof travelers !== "number")
+      return sendError(res, 400, "travelers must be a number (1-20)");
+    if (!month || typeof month !== "number")
+      return sendError(res, 400, "month must be 1-12");
+    if (!hotel_style || typeof hotel_style !== "string")
+      return sendError(res, 400, "hotel_style is required (budget/standard/premium/luxury)");
+
+    const result = await callMlService("/predict-budget", {
+      region: String(region).trim(),
+      duration_days: Number(duration_days),
+      travelers: Number(travelers),
+      month: Number(month),
+      hotel_style: String(hotel_style).toLowerCase().trim(),
+    });
+    res.json(result);
+  } catch (err) {
+    console.error("[predict-budget]", err);
+    // Graceful fallback: return a simple rule-based estimate when ML is down
+    const REGION_BASE: Record<string, number> = {
+      rajasthan: 3200, goa: 3800, kerala: 3500, uttarakhand: 3000,
+      "himachal pradesh": 3400, karnataka: 3100, maharashtra: 2800,
+      "uttar pradesh": 2600, ladakh: 4500, "tamil nadu": 2900,
+      "west bengal": 2700, punjab: 2500, andaman: 4200,
+    };
+    const HOTEL_MULT: Record<string, number> = { budget: 0.75, standard: 1.0, premium: 1.45, luxury: 2.1 };
+    const region = String(req.body?.region || "").toLowerCase();
+    const daily = REGION_BASE[region] || 3000;
+    const mult = HOTEL_MULT[String(req.body?.hotel_style || "standard").toLowerCase()] || 1.0;
+    const days = Number(req.body?.duration_days) || 1;
+    const persons = Number(req.body?.travelers) || 1;
+    const predicted = daily * mult * days * persons;
+    const margin = predicted * 0.2;
+    return res.json({
+      predicted_cost: Math.round(predicted),
+      confidence_low: Math.round(predicted - margin),
+      confidence_high: Math.round(predicted + margin),
+      currency: "INR",
+      source: "fallback",
+      inputs: req.body,
+    });
   }
 });
 
@@ -102,7 +238,18 @@ appRouter.get("/recommend-hotels", requireAuth, async (req: AuthedRequest, res) 
       query_budget: budget,
       query_style: style || pref?.hotelStyle || null,
       count: items.length,
-      items,
+      items: items.map((h) => ({
+        id: h.id,
+        name: h.name,
+        location: h.location,
+        roomType: h.roomType,
+        avgCostPerNight: h.avgCostPerNight,
+        rating: h.rating,
+        amenities: h.amenities,
+        score: h.score,
+        matched_style_amenities: h.matched_style_amenities,
+        image: h.image,
+      })),
     });
   } catch (err) {
     console.error("[recommend-hotels]", err);

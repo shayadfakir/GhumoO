@@ -9,7 +9,7 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
   const raw = req.header("Authorization") || "";
   const parts = raw.split(" ");
   if (parts.length !== 2 || parts[0].toLowerCase() !== "bearer") {
-    return res.status(401).send("Authorization header missing or invalid");
+    return res.status(401).json({ error: "Authorization header missing or invalid" });
   }
 
   try {
@@ -17,7 +17,6 @@ export function requireAuth(req: AuthedRequest, res: Response, next: NextFunctio
     req.user = { username: claims.sub, role: String(claims.role || "traveler") };
     return next();
   } catch {
-    return res.status(401).send("Invalid token");
+    return res.status(401).json({ error: "Invalid or expired token. Please log in again." });
   }
 }
-

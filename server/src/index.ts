@@ -32,7 +32,13 @@ app.use(
 
 // ── Health check ───────────────────────────────────────────────────────────
 app.get("/health", (_req, res) => {
-  res.json({ ok: true, name: "ghumoo-server", time: new Date().toISOString() });
+  const dbState = mongoose.connection.readyState;
+  res.json({
+    ok: true,
+    name: "ghumoo-server",
+    time: new Date().toISOString(),
+    db: ["disconnected", "connected", "connecting", "disconnecting"][dbState] ?? "unknown",
+  });
 });
 
 // ── Routes ─────────────────────────────────────────────────────────────────
@@ -55,14 +61,41 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ error: message });
 });
 
+// ── MongoDB reconnect handler ──────────────────────────────────────────────
+function setupMongoEvents() {
+  mongoose.connection.on("disconnected", () => {
+    console.warn("⚠️  MongoDB disconnected. Attempting reconnect in 5s...");
+    setTimeout(async () => {
+      try {
+        await mongoose.connect(ENV.MONGO_URI);
+        console.log("✅ MongoDB reconnected");
+      } catch (e) {
+        console.error("❌ MongoDB reconnect failed:", e);
+      }
+    }, 5000);
+  });
+
+  mongoose.connection.on("error", (err) => {
+    console.error("❌ MongoDB error:", err);
+  });
+
+  mongoose.connection.on("connected", () => {
+    console.log("✅ MongoDB connection established");
+  });
+}
+
 // ── Startup ────────────────────────────────────────────────────────────────
 async function start() {
   if (ENV.MONGO_URI) {
     try {
-      await mongoose.connect(ENV.MONGO_URI);
+      await mongoose.connect(ENV.MONGO_URI, {
+        serverSelectionTimeoutMS: 10000,
+        socketTimeoutMS: 45000,
+      });
       console.log("✅ MongoDB connected");
+      setupMongoEvents();
 
-      // Seed a demo admin user (idempotent)
+      // Seed an admin user (idempotent)
       const { UserModel } = await import("./models/User.js");
       const bcrypt = (await import("bcryptjs")).default;
       const admin = await UserModel.findOne({ username: "admin" }).lean();
@@ -81,6 +114,8 @@ async function start() {
 
   app.listen(ENV.PORT, "0.0.0.0", () => {
     console.log(`🚀 API listening on http://127.0.0.1:${ENV.PORT}`);
+    console.log(`   ML_SERVICE_URL: ${ENV.ML_SERVICE_URL}`);
+    console.log(`   CORS origins: ${corsOrigins.join(", ")}`);
   });
 }
 
