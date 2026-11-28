@@ -1,4 +1,4 @@
- GhumoO 
+ #GhumoO 
 
 GhumoO is now structured as a simple MERN:
 - `ghumo/` → React + Vite frontend
