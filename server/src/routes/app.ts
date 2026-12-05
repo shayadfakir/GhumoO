@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { Router, type Response } from "express";
+import mongoose from "mongoose";
 import multer from "multer";
 
 import { ENV } from "../config/env.js";
@@ -14,6 +15,7 @@ import { PreferenceModel } from "../models/Preference.js";
 import { TripModel } from "../models/Trip.js";
 import { getPlacesSeed } from "../data/seed.js";
 import { recommendHotels, recommendPlaces } from "../services/recommendation.js";
+import { getEndToEndTravelGuide, MAJOR_SOURCE_HUBS } from "../services/travelGuide.js";
 
 export const appRouter = Router();
 
@@ -83,10 +85,12 @@ appRouter.get("/catalog", async (_req, res) => {
     }
 
     let places: any[] = [];
-    try {
-      places = await PlaceModel.find({}).sort({ id: 1 }).lean();
-    } catch {
-      places = getPlacesSeed();
+    if (mongoose.connection.readyState === 1) {
+      try {
+        places = await PlaceModel.find({}).sort({ id: 1 }).lean();
+      } catch {
+        places = getPlacesSeed();
+      }
     }
     if (!places || places.length === 0) {
       places = getPlacesSeed();
@@ -411,14 +415,25 @@ appRouter.post("/optimize-itinerary", async (req, res) => {
 
     if ((!Array.isArray(places) || places.length === 0) && destName) {
       const term = String(destName).trim().toLowerCase();
-      const matched = await PlaceModel.find({
-        $or: [
-          { name: new RegExp(term, "i") },
-          { destination: new RegExp(term, "i") },
-          { region: new RegExp(term, "i") },
-          { tags: new RegExp(term, "i") }
-        ]
-      }).limit(10).lean();
+      let matched: any[] = [];
+      if (mongoose.connection.readyState === 1) {
+        matched = await PlaceModel.find({
+          $or: [
+            { name: new RegExp(term, "i") },
+            { destination: new RegExp(term, "i") },
+            { region: new RegExp(term, "i") },
+            { tags: new RegExp(term, "i") }
+          ]
+        }).limit(10).lean();
+      } else {
+        matched = getPlacesSeed().filter((p: any) =>
+          [p.name, p.destination, p.region, ...(p.tags || [])]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(term)
+        ).slice(0, 10);
+      }
 
       if (matched.length > 0) {
         places = matched.map((p: any) => ({
@@ -433,7 +448,10 @@ appRouter.post("/optimize-itinerary", async (req, res) => {
     }
 
     if (!Array.isArray(places) || places.length === 0) {
-      const anyPlaces = await PlaceModel.find({}).limit(8).lean();
+      const anyPlaces =
+        mongoose.connection.readyState === 1
+          ? await PlaceModel.find({}).limit(8).lean()
+          : getPlacesSeed().slice(0, 8);
       places = anyPlaces.map((p: any) => ({
         id: p.id,
         name: p.name,
@@ -735,6 +753,100 @@ appRouter.get("/circuits", async (_req, res) => {
   } catch (err) {
     console.error("[circuits]", err);
     return sendError(res, 500, "Failed to load curated circuits.");
+  }
+});
+
+// ── GET /guide/hubs — Major Indian Source Hubs ─────────────────────────────
+appRouter.get("/guide/hubs", (_req, res) => {
+  res.json(MAJOR_SOURCE_HUBS);
+});
+
+// ── GET /guide/destination — Complete Source-to-Destination Guide ──────────
+appRouter.get("/guide/destination", (req, res) => {
+  try {
+    const destination = String(req.query.destination || "Jaipur").trim();
+    const source = String(req.query.source || "Delhi").trim();
+    const guide = getEndToEndTravelGuide(destination, source);
+    return res.json(guide);
+  } catch (err) {
+    console.error("[guide/destination]", err);
+    return sendError(res, 500, "Failed to generate destination travel guide.");
+  }
+});
+
+// ── GET /places/:id — Detailed Place Profile & Reviews ─────────────────────
+appRouter.get("/places/:id", async (req, res) => {
+  try {
+    const placeId = Number(req.params.id);
+    if (!placeId || isNaN(placeId)) return sendError(res, 400, "Invalid place ID");
+    const seedPlaces = getPlacesSeed();
+    const place = seedPlaces.find((p) => Number(p.id) === placeId);
+    if (!place) return sendError(res, 404, "Place not found");
+    return res.json(place);
+  } catch (err) {
+    console.error("[places/:id]", err);
+    return sendError(res, 500, "Failed to load place details.");
+  }
+});
+
+// ── POST /places/:id/reviews — Submit Community Traveler Review ────────────
+appRouter.post("/places/:id/reviews", async (req: AuthedRequest, res) => {
+  try {
+    const placeId = Number(req.params.id);
+    if (!placeId || isNaN(placeId)) return sendError(res, 400, "Invalid place ID");
+
+    const author = String(req.body?.author || req.user?.username || "Verified Traveler").trim().slice(0, 60);
+    const location = String(req.body?.location || "India").trim().slice(0, 60);
+    const travelerStyle = String(req.body?.travelerStyle || "Explorer").trim().slice(0, 40);
+    const ratingRaw = Number(req.body?.rating || 5);
+    const rating = Math.min(5, Math.max(1, Math.round(ratingRaw * 10) / 10));
+    const comment = String(req.body?.comment || "").trim();
+
+    if (comment.length < 10) {
+      return sendError(res, 400, "Review comment must be at least 10 characters.");
+    }
+
+    const catalogCandidates = [
+      path.resolve(process.cwd(), "src", "data", "places_catalog.json"),
+      path.resolve(process.cwd(), "server", "src", "data", "places_catalog.json"),
+    ];
+    const catalogPath = catalogCandidates.find((p) => fs.existsSync(p));
+    if (!catalogPath) return sendError(res, 500, "Catalog file missing.");
+
+    const places = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+    const idx = places.findIndex((p: any) => Number(p.id) === placeId);
+    if (idx === -1) return sendError(res, 404, "Place not found.");
+
+    const nowDate = new Date().toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+    const newReview = {
+      author,
+      location,
+      travelerStyle,
+      avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+      rating,
+      date: nowDate,
+      badge: "Community Review",
+      comment,
+      verified: true,
+    };
+
+    const existingReviews = Array.isArray(places[idx].reviews) ? places[idx].reviews : [];
+    places[idx].reviews = [newReview, ...existingReviews].slice(0, 25);
+    places[idx].reviewCount = Number(places[idx].reviewCount || 100) + 1;
+    const prevAvg = Number(places[idx].rating || 4.7);
+    places[idx].rating = Math.round(((prevAvg * 9 + rating) / 10) * 100) / 100;
+
+    fs.writeFileSync(catalogPath, JSON.stringify(places, null, 2), "utf-8");
+    catalogCache = null; // Invalidate catalog cache so updated review loads immediately
+
+    return res.status(201).json({
+      success: true,
+      review: newReview,
+      place: places[idx],
+    });
+  } catch (err) {
+    console.error("[places/:id/reviews POST]", err);
+    return sendError(res, 500, "Failed to submit review.");
   }
 });
 

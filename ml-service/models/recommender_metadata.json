@@ -1,7 +1,9 @@
 {
-  "mode": "TFIDF_Sublinear",
-  "places_indexed": 103,
-  "states_covered": 24,
-  "vocabulary_size": 3015,
-  "training_date": "2026-11-22 00:48:22 UTC"
+  "version": "3.0.0",
+  "algorithm": "Hybrid TF-IDF (1-3 ngrams) + TruncatedSVD Semantic LSA",
+  "indexed_places": 103,
+  "vocabulary_size": 8000,
+  "semantic_dimensions": 72,
+  "explained_variance_ratio": 0.788,
+  "trained_at": "2026-12-05 15:26:10 UTC"
 }

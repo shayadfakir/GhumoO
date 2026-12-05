@@ -12,6 +12,7 @@ import {
 } from '@/lib/api';
 import { formatBudget, formatDuration, placeCost, placeImage, popularityRating } from '@/lib/place-utils';
 import { toast } from '@/components/ui/sonner';
+import PlaceDetailsModal from '@/components/PlaceDetailsModal';
 
 const categories = [
   { id: 'all', label: 'All Pan-India', icon: 'fas fa-globe-asia', tags: [] as string[] },
@@ -85,6 +86,7 @@ const Destinations: React.FC = () => {
   const [similarTarget, setSimilarTarget] = useState<string>('');
   const [similarPlaces, setSimilarPlaces] = useState<SimilarPlace[]>([]);
   const [similarLoading, setSimilarLoading] = useState(false);
+  const [selectedDetailPlace, setSelectedDetailPlace] = useState<CatalogPlace | null>(null);
 
   const [savedIds, setSavedIds] = useState<Set<number>>(() => {
     try {
@@ -377,7 +379,10 @@ const Destinations: React.FC = () => {
                   }`}
                 >
                   {/* Card Image */}
-                  <div className={`relative overflow-hidden ${viewMode === 'list' ? 'sm:w-64 h-48 sm:h-auto shrink-0' : 'h-48'}`}>
+                  <div
+                    onClick={() => setSelectedDetailPlace(destination)}
+                    className={`relative overflow-hidden cursor-pointer ${viewMode === 'list' ? 'sm:w-64 h-48 sm:h-auto shrink-0' : 'h-48'}`}
+                  >
                     <img
                       src={placeImage(destination)}
                       alt={destination.name}
@@ -437,6 +442,15 @@ const Destinations: React.FC = () => {
 
                     {/* Actions */}
                     <div className="mt-auto pt-3 border-t border-white/10 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDetailPlace(destination)}
+                        className="btn-glass px-3 py-2 text-xs font-semibold text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/15 rounded-lg flex items-center gap-1.5"
+                        title="Open Reviews, History, Source→Dest Guide & YouTube Videos"
+                      >
+                        <i className="fas fa-book-open" />
+                        <span>Reviews & Guide</span>
+                      </button>
                       <Link
                         to="/trip-planner"
                         state={{ destination: destination.name, budget: placeCost(destination) }}
@@ -522,6 +536,20 @@ const Destinations: React.FC = () => {
         )}
       </div>
 
+      {/* Detailed Place Explorer Modal (Reviews, History, Transit, YT) */}
+      <AnimatePresence>
+        {selectedDetailPlace && (
+          <PlaceDetailsModal
+            place={selectedDetailPlace}
+            onClose={() => setSelectedDetailPlace(null)}
+            onPlaceUpdated={(updated) => {
+              setSelectedDetailPlace(updated);
+              refetch();
+            }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* Similar Destinations Modal */}
       <AnimatePresence>
         {similarModalOpen && (
@@ -569,23 +597,25 @@ const Destinations: React.FC = () => {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-bold text-foreground text-sm truncate">{sp.name}</h4>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary font-semibold">
-                            {sp.category}
-                          </span>
-                          <span className="text-xs text-muted-foreground">{sp.state}</span>
+                          {(sp.category || sp.tags?.[0]) && (
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary font-semibold">
+                              {sp.category || sp.tags?.[0]}
+                            </span>
+                          )}
+                          <span className="text-xs text-muted-foreground">{sp.state || sp.region}</span>
                         </div>
                         <p className="text-xs text-muted-foreground line-clamp-1 mb-1">{sp.description}</p>
                         <div className="text-[11px] text-muted-foreground">
-                          Estimated Cost: <strong className="text-primary">₹{sp.cost.toLocaleString()}</strong>
+                          Estimated Cost: <strong className="text-primary">₹{Number(sp.cost ?? sp.avg_cost ?? 0).toLocaleString('en-IN')}</strong>
                         </div>
                       </div>
                       <div className="text-right shrink-0">
                         <span className="text-xs font-extrabold text-primary block mb-2">
-                          {Math.round(sp.similarity_score * 100)}% Match
+                          {Math.round((sp.similarity_score || 0) * 100)}% Match
                         </span>
                         <Link
                           to="/trip-planner"
-                          state={{ destination: sp.name, budget: sp.cost }}
+                          state={{ destination: sp.name, budget: sp.cost ?? sp.avg_cost ?? 10000 }}
                           onClick={() => setSimilarModalOpen(false)}
                           className="btn-travel px-3 py-1.5 text-xs rounded-lg block font-semibold"
                         >

@@ -91,7 +91,31 @@ const LoginPage: React.FC = () => {
               </Button>
             </form>
 
-            <p className="mt-4 text-xs text-muted-foreground">Demo credentials: admin / admin123</p>
+            <div className="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+              <p className="text-xs font-semibold text-foreground">Quick Demo Accounts:</p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUsername("admin");
+                    setPassword("admin123");
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-300 hover:bg-emerald-500/25 transition-colors"
+                >
+                  Admin: <strong>admin</strong> / <strong>admin123</strong>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUsername("traveler");
+                    setPassword("ghumo123");
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-[11px] text-sky-300 hover:bg-sky-500/25 transition-colors"
+                >
+                  Traveler: <strong>traveler</strong> / <strong>ghumo123</strong>
+                </button>
+              </div>
+            </div>
 
             <div className="mt-6 text-sm text-muted-foreground flex items-center justify-between">
               <span>New here?</span>

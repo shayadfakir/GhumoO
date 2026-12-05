@@ -290,7 +290,7 @@ const MyTrips: React.FC = () => {
                     
                     <div className="flex items-center text-sm text-muted-foreground">
                       <i className="fas fa-wallet mr-2 text-primary w-4"></i>
-                      ₹{trip.budget.toLocaleString()}
+                      ₹{Number(trip.budget ?? 0).toLocaleString('en-IN')}
                     </div>
                   </div>
 

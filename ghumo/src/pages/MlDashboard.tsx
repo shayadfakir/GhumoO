@@ -9,6 +9,7 @@ interface ModelStatusData {
     mode: string;
     places_indexed: number;
     vocabulary_size?: number;
+    semantic_dimensions?: number;
     states_covered?: number;
     training_date?: string;
   };
@@ -16,7 +17,10 @@ interface ModelStatusData {
     status: string;
     model_name: string;
     mae?: number;
+    rmse?: number;
     r2_score?: number;
+    cv_r2_mean?: number;
+    breakdown_r2?: number;
     confidence_margin_p80?: number;
     features_used?: string[];
     training_date?: string;
@@ -237,11 +241,11 @@ const MlDashboard: React.FC = () => {
                 <i className="fas fa-bullseye text-primary text-sm" />
               </div>
               <div className="text-3xl font-black text-white">
-                {modelStatus?.budget_model?.r2_score?.toFixed(4) || '0.9628'}
+                {modelStatus?.budget_model?.r2_score?.toFixed(4) || '0.9722'}
               </div>
               <div className="text-xs text-emerald-400 mt-1 flex items-center gap-1">
                 <i className="fas fa-check-circle text-[10px]" />
-                <span>Test Set Evaluation (GradientBoosting)</span>
+                <span>5-Fold CV R² {modelStatus?.budget_model?.cv_r2_mean || '0.9684'} ({modelStatus?.budget_model?.model_name || 'GradientBoosting'})</span>
               </div>
             </div>
 
@@ -251,10 +255,10 @@ const MlDashboard: React.FC = () => {
                 <i className="fas fa-balance-scale text-warning text-sm" />
               </div>
               <div className="text-3xl font-black text-white">
-                {modelStatus?.budget_model?.mae ? `₹${Math.round(modelStatus.budget_model.mae).toLocaleString('en-IN')}` : '₹8,813'}
+                {modelStatus?.budget_model?.mae ? `₹${Math.round(modelStatus.budget_model.mae).toLocaleString('en-IN')}` : '₹7,710'}
               </div>
               <div className="text-xs text-muted-foreground mt-1">
-                ±₹{modelStatus?.budget_model?.confidence_margin_p80 ? Math.round(modelStatus.budget_model.confidence_margin_p80).toLocaleString('en-IN') : '12,514'} at 80% confidence interval
+                ±₹{modelStatus?.budget_model?.confidence_margin_p80 ? Math.round(modelStatus.budget_model.confidence_margin_p80).toLocaleString('en-IN') : '11,505'} at 80% confidence interval
               </div>
             </div>
 
@@ -319,9 +323,9 @@ const MlDashboard: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-semibold text-white">Attraction Recommender</td>
                     <td className="py-3 px-4">
-                      <span className="font-mono text-secondary">TfidfVectorizer + Cosine Similarity</span>
+                      <span className="font-mono text-secondary">Hybrid TF-IDF (1–3 ngrams) + 72-Dim TruncatedSVD LSA</span>
                     </td>
-                    <td className="py-3 px-4">103 vectors × 512 dimensions</td>
+                    <td className="py-3 px-4">103 vectors × 8,000 lexical + 72 semantic dims</td>
                     <td className="py-3 px-4">
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">
                         ACTIVE
@@ -433,29 +437,43 @@ const MlDashboard: React.FC = () => {
                       <tr className="bg-emerald-500/10 text-white font-semibold">
                         <td className="py-2 px-3 flex items-center gap-1.5">
                           <i className="fas fa-crown text-amber-400 text-[10px]" />
-                          <span>GradientBoostingRegressor</span>
+                          <span>GradientBoosting (Tuned v3)</span>
                         </td>
-                        <td className="py-2 px-3 text-emerald-400">0.9628</td>
-                        <td className="py-2 px-3">₹8,812.61</td>
-                        <td className="py-2 px-3">₹13,385.42</td>
+                        <td className="py-2 px-3 text-emerald-400">0.9722</td>
+                        <td className="py-2 px-3">₹7,709.96</td>
+                        <td className="py-2 px-3">₹11,577.03</td>
                         <td className="py-2 px-3">
                           <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-bold">
                             PRODUCTION
                           </span>
                         </td>
                       </tr>
-                      <tr className="text-muted-foreground">
-                        <td className="py-2 px-3 font-medium">RandomForestRegressor</td>
-                        <td className="py-2 px-3">0.9266</td>
-                        <td className="py-2 px-3">₹12,730.87</td>
-                        <td className="py-2 px-3">₹18,810.87</td>
+                      <tr className="text-slate-200">
+                        <td className="py-2 px-3 font-medium">GhumoO Voting Ensemble (HGB+GB+RF)</td>
+                        <td className="py-2 px-3 text-emerald-300">0.9712</td>
+                        <td className="py-2 px-3">₹7,756.65</td>
+                        <td className="py-2 px-3">₹11,794.26</td>
+                        <td className="py-2 px-3 text-[10px]">Ensemble Candidate</td>
+                      </tr>
+                      <tr className="text-slate-200">
+                        <td className="py-2 px-3 font-medium">HistGradientBoostingRegressor</td>
+                        <td className="py-2 px-3">0.9710</td>
+                        <td className="py-2 px-3">₹7,789.94</td>
+                        <td className="py-2 px-3">₹11,816.57</td>
                         <td className="py-2 px-3 text-[10px]">Evaluated</td>
                       </tr>
                       <tr className="text-muted-foreground">
                         <td className="py-2 px-3 font-medium">ExtraTreesRegressor</td>
-                        <td className="py-2 px-3">0.9258</td>
-                        <td className="py-2 px-3">₹12,843.38</td>
-                        <td className="py-2 px-3">₹18,912.38</td>
+                        <td className="py-2 px-3">0.9430</td>
+                        <td className="py-2 px-3">₹11,125.90</td>
+                        <td className="py-2 px-3">₹16,575.50</td>
+                        <td className="py-2 px-3 text-[10px]">Evaluated</td>
+                      </tr>
+                      <tr className="text-muted-foreground">
+                        <td className="py-2 px-3 font-medium">RandomForestRegressor</td>
+                        <td className="py-2 px-3">0.9368</td>
+                        <td className="py-2 px-3">₹11,593.95</td>
+                        <td className="py-2 px-3">₹17,460.84</td>
                         <td className="py-2 px-3 text-[10px]">Evaluated</td>
                       </tr>
                     </tbody>

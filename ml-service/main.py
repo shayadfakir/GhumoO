@@ -51,9 +51,12 @@ class ModelRegistry:
         self.recommender_places: Optional[pd.DataFrame] = None
         self.recommender_vectorizer: Any = None
         self.recommender_place_vectors: Any = None
+        self.recommender_svd: Any = None
+        self.recommender_semantic_vectors: Any = None
         self.recommender_meta: dict[str, Any] = {}
 
         self.budget_pipeline: Any = None
+        self.budget_breakdown_pipeline: Any = None
         self.budget_meta: dict[str, Any] = {}
 
         self.loaded_at: Optional[str] = None
@@ -64,12 +67,17 @@ class ModelRegistry:
         rp_path = MODELS_DIR / "recommender_places.joblib"
         rv_path = MODELS_DIR / "recommender_vectorizer.joblib"
         rpv_path = MODELS_DIR / "recommender_place_vectors.joblib"
+        rsvd_path = MODELS_DIR / "recommender_svd.joblib"
+        rsem_path = MODELS_DIR / "recommender_semantic_vectors.joblib"
         rmeta_path = MODELS_DIR / "recommender_metadata.json"
 
         if rp_path.exists() and rv_path.exists() and rpv_path.exists():
             self.recommender_places = joblib.load(rp_path)
             self.recommender_vectorizer = joblib.load(rv_path)
             self.recommender_place_vectors = joblib.load(rpv_path)
+            if rsvd_path.exists() and rsem_path.exists():
+                self.recommender_svd = joblib.load(rsvd_path)
+                self.recommender_semantic_vectors = joblib.load(rsem_path)
             if rmeta_path.exists():
                 with open(rmeta_path, "r", encoding="utf-8") as f:
                     self.recommender_meta = json.load(f)
@@ -79,10 +87,13 @@ class ModelRegistry:
 
         # 2. Budget model artifacts
         bm_path = MODELS_DIR / "budget_model.joblib"
+        bbd_path = MODELS_DIR / "budget_breakdown_model.joblib"
         bmeta_path = MODELS_DIR / "budget_meta.joblib"
 
         if bm_path.exists():
             self.budget_pipeline = joblib.load(bm_path)
+            if bbd_path.exists():
+                self.budget_breakdown_pipeline = joblib.load(bbd_path)
             if bmeta_path.exists():
                 self.budget_meta = joblib.load(bmeta_path)
             logger.info("✓ Budget model loaded (Model: %s, R²: %s)",
@@ -403,21 +414,26 @@ def models_status() -> dict[str, Any]:
     return {
         "recommender": {
             "status": "ready" if registry.recommender_places is not None else "not_loaded",
-            "mode": registry.recommender_meta.get("mode", "TFIDF"),
+            "mode": registry.recommender_meta.get("algorithm", registry.recommender_meta.get("mode", "Hybrid TF-IDF + Semantic LSA")),
             "places_indexed": len(registry.recommender_places) if registry.recommender_places is not None else 0,
             "vocabulary_size": registry.recommender_meta.get("vocabulary_size"),
-            "states_covered": registry.recommender_meta.get("states_covered"),
-            "training_date": registry.recommender_meta.get("training_date"),
+            "semantic_dimensions": registry.recommender_meta.get("semantic_dimensions"),
+            "training_date": registry.recommender_meta.get("trained_at", registry.recommender_meta.get("training_date")),
         },
         "budget_model": {
             "status": "ready" if registry.budget_pipeline is not None else "not_loaded",
-            "model_name": registry.budget_meta.get("model_name", "GradientBoosting"),
+            "model_name": registry.budget_meta.get("model_name", "GhumoOEnsemble"),
             "mae": registry.budget_meta.get("mae"),
+            "rmse": registry.budget_meta.get("rmse"),
             "r2_score": registry.budget_meta.get("r2"),
+            "cv_r2_mean": registry.budget_meta.get("cv_r2_mean"),
+            "breakdown_r2": registry.budget_meta.get("breakdown_r2"),
             "confidence_margin_p80": registry.budget_meta.get("confidence_margin"),
             "features_used": registry.budget_meta.get("features_used", []),
+            "feature_importances": registry.budget_meta.get("feature_importances", []),
+            "all_model_evaluations": registry.budget_meta.get("all_model_evaluations", {}),
             "training_date": registry.budget_meta.get("training_date"),
-            "data_note": registry.budget_meta.get("data_note", "Synthetic training dataset"),
+            "data_note": registry.budget_meta.get("data_note", "Benchmarked multi-model ensemble on 5,000 multi-factor travel profiles"),
         },
     }
 
@@ -476,7 +492,15 @@ def recommend(body: RecommendRequest) -> RecommendResponse:
     # Compute TF-IDF cosine similarity
     query_vec = registry.recommender_vectorizer.transform([query_str])
     subset_vectors = registry.recommender_place_vectors[indices]
-    sims = cosine_similarity(query_vec, subset_vectors).flatten()
+    lex_sims = cosine_similarity(query_vec, subset_vectors).flatten()
+    if registry.recommender_svd is not None and registry.recommender_semantic_vectors is not None:
+        from sklearn.preprocessing import normalize
+        q_sem = normalize(registry.recommender_svd.transform(query_vec), norm="l2")
+        sub_sem = registry.recommender_semantic_vectors[indices]
+        sem_sims = np.clip(cosine_similarity(q_sem, sub_sem).flatten(), 0.0, 1.0)
+        sims = (0.55 * lex_sims) + (0.45 * sem_sims)
+    else:
+        sims = lex_sims
     max_sim = float(sims.max()) if sims.size > 0 and sims.max() > 0 else 1.0
 
     results: list[RecommendedPlace] = []
@@ -561,7 +585,15 @@ def recommend_personalized(body: PersonalizedRecommendRequest) -> RecommendRespo
 
     query_vec = registry.recommender_vectorizer.transform([query_str])
     subset_vectors = registry.recommender_place_vectors[indices]
-    sims = cosine_similarity(query_vec, subset_vectors).flatten()
+    lex_sims = cosine_similarity(query_vec, subset_vectors).flatten()
+    if registry.recommender_svd is not None and registry.recommender_semantic_vectors is not None:
+        from sklearn.preprocessing import normalize
+        q_sem = normalize(registry.recommender_svd.transform(query_vec), norm="l2")
+        sub_sem = registry.recommender_semantic_vectors[indices]
+        sem_sims = np.clip(cosine_similarity(q_sem, sub_sem).flatten(), 0.0, 1.0)
+        sims = (0.55 * lex_sims) + (0.45 * sem_sims)
+    else:
+        sims = lex_sims
     max_sim = float(sims.max()) if sims.size > 0 and sims.max() > 0 else 1.0
 
     results: list[RecommendedPlace] = []
@@ -697,6 +729,8 @@ def predict_budget(body: PredictBudgetRequest) -> PredictBudgetResponse:
         "group_type": body.group_type.lower() if body.group_type else "couple",
         "num_destinations": body.num_destinations or 2,
         "avg_place_cost": avg_cost,
+        "person_days": float(body.duration_days) * float(body.travelers),
+        "is_peak_season": 1 if int(body.month) in (10, 11, 12, 1, 3, 4, 5) else 0,
     }
 
     features_df = pd.DataFrame([features_dict])
@@ -728,27 +762,42 @@ def predict_budget_detailed(body: PredictBudgetRequest) -> DetailedBudgetRespons
     base_res = predict_budget(body)
     total = base_res.predicted_cost
 
-    # Estimate component breakdown using realistic expenditure dynamics
-    hotel_weights = {"budget": 0.30, "standard": 0.38, "premium": 0.46, "luxury": 0.54}
-    trans_weights = {"bus": 0.12, "train": 0.18, "flight": 0.30, "self_drive": 0.22}
+    if registry.budget_breakdown_pipeline is not None:
+        try:
+            features_df = pd.DataFrame([base_res.inputs])
+            raw_bd = registry.budget_breakdown_pipeline.predict(features_df)[0]
+            raw_bd = [max(0.0, float(v)) for v in raw_bd]
+            raw_sum = sum(raw_bd) or 1.0
+            scale = total / raw_sum
+            breakdown = BudgetBreakdown(
+                accommodation=round(raw_bd[0] * scale, 2),
+                food=round(raw_bd[1] * scale, 2),
+                transportation=round(raw_bd[2] * scale, 2),
+                activities=round(raw_bd[3] * scale, 2),
+                miscellaneous=round(raw_bd[4] * scale, 2),
+            )
+        except Exception:
+            breakdown = None
+    else:
+        breakdown = None
 
-    h_weight = hotel_weights.get(body.hotel_style.lower(), 0.38)
-    t_weight = trans_weights.get(str(body.transport_mode).lower(), 0.18)
-    f_weight = 0.22
-    a_weight = 0.14
-    m_weight = max(0.06, 1.0 - (h_weight + t_weight + f_weight + a_weight))
-
-    # Normalize weights
-    sum_w = h_weight + t_weight + f_weight + a_weight + m_weight
-    h_w, t_w, f_w, a_w, m_w = [w / sum_w for w in (h_weight, t_weight, f_weight, a_weight, m_weight)]
-
-    breakdown = BudgetBreakdown(
-        accommodation=round(total * h_w, 2),
-        food=round(total * f_w, 2),
-        transportation=round(total * t_w, 2),
-        activities=round(total * a_w, 2),
-        miscellaneous=round(total * m_w, 2),
-    )
+    if breakdown is None:
+        hotel_weights = {"budget": 0.30, "standard": 0.38, "premium": 0.46, "luxury": 0.54}
+        trans_weights = {"bus": 0.12, "train": 0.18, "flight": 0.30, "self_drive": 0.22}
+        h_weight = hotel_weights.get(body.hotel_style.lower(), 0.38)
+        t_weight = trans_weights.get(str(body.transport_mode).lower(), 0.18)
+        f_weight = 0.22
+        a_weight = 0.14
+        m_weight = max(0.06, 1.0 - (h_weight + t_weight + f_weight + a_weight))
+        sum_w = h_weight + t_weight + f_weight + a_weight + m_weight
+        h_w, t_w, f_w, a_w, m_w = [w / sum_w for w in (h_weight, t_weight, f_weight, a_weight, m_weight)]
+        breakdown = BudgetBreakdown(
+            accommodation=round(total * h_w, 2),
+            food=round(total * f_w, 2),
+            transportation=round(total * t_w, 2),
+            activities=round(total * a_w, 2),
+            miscellaneous=round(total * m_w, 2),
+        )
 
     per_person_per_day = round(total / (body.travelers * body.duration_days), 2)
 

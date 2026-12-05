@@ -399,7 +399,7 @@ const HomePage: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-sm md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 font-normal leading-relaxed"
           >
-            From snow-bound Himalayan passes to royal desert fortresses and sacred river ghats — discover 103+ verified destinations with machine learning budget intelligence and 96.3% predictive accuracy.
+            From snow-bound Himalayan passes to royal desert fortresses and sacred river ghats — discover 103+ verified destinations with v3.0 Multi-Target machine learning budget intelligence and 97.2% predictive accuracy.
           </motion.p>
 
           {/* Interactive Search / Trip Prompt Card */}
@@ -493,14 +493,23 @@ const HomePage: React.FC = () => {
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSavingsModalOpen(true)}
-                className="text-emerald-400 hover:underline font-semibold flex items-center gap-1.5"
-              >
-                <i className="fas fa-calculator" />
-                <span>Monthly Trip Savings Calculator</span>
-              </button>
+              <div className="flex items-center gap-4 flex-wrap">
+                <Link
+                  to={`/travel-guide?dest=${encodeURIComponent(destination || activeZone.sampleDestination)}&from=${encodeURIComponent(startingLocation || 'Delhi')}`}
+                  className="text-sky-400 hover:underline font-semibold flex items-center gap-1.5"
+                >
+                  <i className="fas fa-book-atlas" />
+                  <span>End-to-End Transit, History & YT Guide</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSavingsModalOpen(true)}
+                  className="text-emerald-400 hover:underline font-semibold flex items-center gap-1.5"
+                >
+                  <i className="fas fa-calculator" />
+                  <span>Monthly Trip Savings Calculator</span>
+                </button>
+              </div>
             </div>
           </motion.div>
         </div>

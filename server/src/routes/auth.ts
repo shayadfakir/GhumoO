@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
 
 import { ENV } from "../config/env.js";
 import { UserModel } from "../models/User.js";
@@ -7,8 +8,13 @@ import { createAccessToken } from "../utils/jwt.js";
 
 export const authRouter = Router();
 
-// In-memory fallback when DB is unavailable
-const MEMORY_USERS = new Map<string, { passwordHash: string; role: "traveler" | "admin" }>();
+// In-memory fallback (with built-in demo accounts) when DB is unavailable
+const MEMORY_USERS = new Map<string, { passwordHash: string; role: "traveler" | "admin" }>([
+  ["admin", { passwordHash: bcrypt.hashSync("admin123", 10), role: "admin" }],
+  ["traveler", { passwordHash: bcrypt.hashSync("ghumo123", 10), role: "traveler" }],
+]);
+
+const isDbConnected = () => mongoose.connection.readyState === 1;
 
 function expiresAtFromNow(minutes: number): Date {
   return new Date(Date.now() + minutes * 60 * 1000);
@@ -31,12 +37,17 @@ authRouter.post("/register", async (req: Request, res: Response) => {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    try {
-      const existing = await UserModel.findOne({ username }).lean();
-      if (existing) return sendError(res, 409, "Username already exists");
-      await UserModel.create({ username, passwordHash, role: "traveler" });
-    } catch {
-      // Fallback to in-memory store when DB is unavailable
+    if (isDbConnected()) {
+      try {
+        const existing = await UserModel.findOne({ username }).lean();
+        if (existing) return sendError(res, 409, "Username already exists");
+        await UserModel.create({ username, passwordHash, role: "traveler" });
+      } catch {
+        if (MEMORY_USERS.has(username))
+          return sendError(res, 409, "Username already exists");
+        MEMORY_USERS.set(username, { passwordHash, role: "traveler" });
+      }
+    } else {
       if (MEMORY_USERS.has(username))
         return sendError(res, 409, "Username already exists");
       MEMORY_USERS.set(username, { passwordHash, role: "traveler" });
@@ -68,17 +79,23 @@ authRouter.post("/login", async (req: Request, res: Response) => {
     let role: "traveler" | "admin" = "traveler";
     let hash = "";
 
-    try {
-      const user = await UserModel.findOne({ username }).lean();
-      if (!user) return sendError(res, 401, "Invalid username or password");
-      hash = user.passwordHash;
-      role = user.role as "traveler" | "admin";
-    } catch {
-      // Fallback to in-memory store
-      const user = MEMORY_USERS.get(username);
-      if (!user) return sendError(res, 401, "Invalid username or password");
-      hash = user.passwordHash;
-      role = user.role;
+    if (isDbConnected()) {
+      try {
+        const user = await UserModel.findOne({ username }).lean();
+        if (user) {
+          hash = user.passwordHash;
+          role = user.role as "traveler" | "admin";
+        }
+      } catch {
+        // fall through to memory check
+      }
+    }
+
+    if (!hash) {
+      const memUser = MEMORY_USERS.get(username);
+      if (!memUser) return sendError(res, 401, "Invalid username or password");
+      hash = memUser.passwordHash;
+      role = memUser.role;
     }
 
     const ok = await bcrypt.compare(password, hash);

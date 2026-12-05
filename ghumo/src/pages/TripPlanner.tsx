@@ -415,8 +415,9 @@ const TripPlanner: React.FC = () => {
         num_destinations: 3,
       });
       setPredictedBudget(res);
-      setTripData((prev) => ({ ...prev, budget: Math.round(res.predicted_total_budget) }));
-      toast.success(`ML estimated total budget: ₹${Math.round(res.predicted_total_budget).toLocaleString('en-IN')}`);
+      const predictedVal = Number(res.predicted_cost ?? 0);
+      setTripData((prev) => ({ ...prev, budget: Math.round(predictedVal || prev.budget) }));
+      toast.success(`ML estimated total budget: ₹${Math.round(predictedVal).toLocaleString('en-IN')}`);
     } catch (err: any) {
       toast.error(err?.message || 'Budget prediction failed');
     } finally {
@@ -428,14 +429,13 @@ const TripPlanner: React.FC = () => {
   const fetchOptimizedRoute = async () => {
     setOptimizingRoute(true);
     try {
-      const placesToOptimize = [1, 2, 3, 4, 5];
       const res = await optimizeItinerary({
-        place_ids: placesToOptimize,
+        destination: tripData.destination || 'Jaipur',
         duration_days: Math.min(calculatedDays, 7),
-        start_location: tripData.startingLocation || 'Delhi',
+        transport_mode: tripData.transportMode || 'road',
       });
       setOptimizedPlan(res);
-      toast.success(`Route solved with Google OR-Tools (~${res.estimated_total_travel_km} km)`);
+      toast.success(`Route solved with Google OR-Tools (~${Math.round(res.total_travel_km || 0)} km)`);
     } catch (err: any) {
       toast.error(err?.message || 'Route optimization failed');
     } finally {
@@ -1263,29 +1263,29 @@ const TripPlanner: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                         <i className="fas fa-check-circle" />
-                        ML Cost Breakdown ({predictedBudget.model_name})
+                        ML Cost Breakdown ({predictedBudget.model_name || 'Ensemble'})
                       </span>
                       <span className="text-base font-extrabold text-emerald-400">
-                        ₹{predictedBudget.predicted_total_budget.toLocaleString('en-IN')}
+                        ₹{Math.round(predictedBudget.predicted_cost ?? 0).toLocaleString('en-IN')}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                       <div className="p-2 rounded bg-black/30">
                         <span className="text-muted-foreground block text-[10px]">Stay</span>
-                        <strong>₹{predictedBudget.breakdown.accommodation.toLocaleString('en-IN')}</strong>
+                        <strong>₹{Math.round(predictedBudget.breakdown?.accommodation ?? 0).toLocaleString('en-IN')}</strong>
                       </div>
                       <div className="p-2 rounded bg-black/30">
                         <span className="text-muted-foreground block text-[10px]">Food</span>
-                        <strong>₹{predictedBudget.breakdown.food.toLocaleString('en-IN')}</strong>
+                        <strong>₹{Math.round(predictedBudget.breakdown?.food ?? 0).toLocaleString('en-IN')}</strong>
                       </div>
                       <div className="p-2 rounded bg-black/30">
                         <span className="text-muted-foreground block text-[10px]">Transit</span>
-                        <strong>₹{predictedBudget.breakdown.transportation.toLocaleString('en-IN')}</strong>
+                        <strong>₹{Math.round(predictedBudget.breakdown?.transportation ?? 0).toLocaleString('en-IN')}</strong>
                       </div>
                       <div className="p-2 rounded bg-black/30">
                         <span className="text-muted-foreground block text-[10px]">Activities</span>
-                        <strong>₹{predictedBudget.breakdown.activities.toLocaleString('en-IN')}</strong>
+                        <strong>₹{Math.round(predictedBudget.breakdown?.activities ?? 0).toLocaleString('en-IN')}</strong>
                       </div>
                     </div>
                   </div>
@@ -1300,21 +1300,21 @@ const TripPlanner: React.FC = () => {
                         Optimized {optimizedPlan.duration_days}-Day Itinerary
                       </span>
                       <span className="text-xs text-muted-foreground">
-                        {optimizedPlan.total_places_visited} Attractions • ~{optimizedPlan.estimated_total_travel_km} km
+                        {optimizedPlan.total_destinations} Attractions • ~{optimizedPlan.total_travel_km} km
                       </span>
                     </div>
 
                     <div className="space-y-2">
-                      {optimizedPlan.itinerary_days.map((day) => (
-                        <div key={day.day_number} className="text-xs p-2.5 rounded bg-black/30 flex items-center justify-between">
+                      {(optimizedPlan.itinerary || []).map((day) => (
+                        <div key={day.day} className="text-xs p-2.5 rounded bg-black/30 flex items-center justify-between">
                           <div>
-                            <span className="font-bold text-emerald-400 mr-2">Day {day.day_number}:</span>
+                            <span className="font-bold text-emerald-400 mr-2">Day {day.day}:</span>
                             <span className="text-foreground">
-                              {day.attractions.map((a) => a.name).join(' → ') || 'Leisure exploration'}
+                              {(day.places || []).map((a) => a.name).join(' → ') || 'Leisure exploration'}
                             </span>
                           </div>
                           <span className="text-muted-foreground text-[11px] shrink-0 ml-2">
-                            {day.total_duration_hours}h active
+                            {day.total_active_hours}h active
                           </span>
                         </div>
                       ))}

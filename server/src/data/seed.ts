@@ -1,15 +1,24 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { HotelModel } from "../models/Hotel.js";
 import { PlaceModel } from "../models/Place.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Load 103 places from generated catalog if available, otherwise fallback
 export function getPlacesSeed(): any[] {
   try {
-    const catalogPath = path.resolve(process.cwd(), "server", "src", "data", "places_catalog.json");
-    if (fs.existsSync(catalogPath)) {
-      const data = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
-      if (Array.isArray(data) && data.length > 0) return data;
+    const candidates = [
+      path.resolve(__dirname, "places_catalog.json"),
+      path.resolve(process.cwd(), "src", "data", "places_catalog.json"),
+      path.resolve(process.cwd(), "server", "src", "data", "places_catalog.json"),
+    ];
+    for (const catalogPath of candidates) {
+      if (fs.existsSync(catalogPath)) {
+        const data = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+        if (Array.isArray(data) && data.length > 0) return data;
+      }
     }
   } catch (err) {
     console.warn("Could not load places_catalog.json, using fallback seed");

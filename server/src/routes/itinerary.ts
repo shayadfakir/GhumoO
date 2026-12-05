@@ -1,10 +1,13 @@
 import { Router, type Response, type Request } from "express";
+import mongoose from "mongoose";
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
 import { ItineraryModel, type ItineraryDoc } from "../models/Itinerary.js";
 import { PlaceModel } from "../models/Place.js";
+import { getPlacesSeed } from "../data/seed.js";
 import { ENV } from "../config/env.js";
 
 export const itineraryRouter = Router();
+const MEMORY_ITINERARIES = new Map<string, any>();
 
 function sendError(res: Response, status: number, message: string) {
   return res.status(status).json({ error: message });
@@ -89,16 +92,27 @@ itineraryRouter.post("/generate", async (req: AuthedRequest, res) => {
       if (calcDays > 0) daysCount = Math.min(30, calcDays);
     }
 
-    // Query candidate places from MongoDB PlaceModel for destination
+    // Query candidate places from MongoDB PlaceModel (or seed catalog when DB offline)
     const destTerm = String(destination).trim().toLowerCase();
-    const matchedPlaces = await PlaceModel.find({
-      $or: [
-        { name: new RegExp(destTerm, "i") },
-        { destination: new RegExp(destTerm, "i") },
-        { region: new RegExp(destTerm, "i") },
-        { tags: new RegExp(destTerm, "i") },
-      ],
-    }).lean();
+    let matchedPlaces: any[] = [];
+    if (mongoose.connection.readyState === 1) {
+      matchedPlaces = await PlaceModel.find({
+        $or: [
+          { name: new RegExp(destTerm, "i") },
+          { destination: new RegExp(destTerm, "i") },
+          { region: new RegExp(destTerm, "i") },
+          { tags: new RegExp(destTerm, "i") },
+        ],
+      }).lean();
+    } else {
+      matchedPlaces = getPlacesSeed().filter((p: any) =>
+        [p.name, p.destination, p.region, ...(p.tags || [])]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase()
+          .includes(destTerm)
+      );
+    }
 
     const candidatePlaces = matchedPlaces.map((p) => ({
       id: p.id,
@@ -176,10 +190,10 @@ itineraryRouter.post("/generate", async (req: AuthedRequest, res) => {
       };
     }
 
-    // If user is authenticated, save to MongoDB
+    // If user is authenticated & DB connected, save to MongoDB (else store in memory map)
     const userId = (req as AuthedRequest).user?.username;
     let savedDoc: any = null;
-    if (userId) {
+    if (userId && mongoose.connection.readyState === 1) {
       savedDoc = await ItineraryModel.create({
         userId,
         title: `${daysCount}-Day ${destination} Itinerary`,

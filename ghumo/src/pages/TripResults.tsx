@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { toast } from '@/components/ui/sonner';
 import ItineraryMap from '@/components/ItineraryMap';
+import { EndToEndTravelGuide } from '@/components/EndToEndTravelGuide';
 import {
   generateItinerary,
   getItineraryById,
@@ -31,6 +32,7 @@ const TripResults: React.FC = () => {
   const [itinerary, setItinerary] = useState<FullItinerary | null>(initialItinerary || null);
   const [activeDay, setActiveDay] = useState(1);
   const [selectedStop, setSelectedStop] = useState<FullItineraryStop | null>(null);
+  const [workspaceTab, setWorkspaceTab] = useState<'route' | 'guide'>('route');
 
   // Loading & Action states
   const [loading, setLoading] = useState(false);
@@ -440,6 +442,41 @@ const TripResults: React.FC = () => {
           </div>
         </div>
 
+        {/* Workspace Switcher: Day-by-Day Route vs Complete End-to-End Playbook */}
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          <button
+            type="button"
+            onClick={() => setWorkspaceTab('route')}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 ${
+              workspaceTab === 'route'
+                ? 'bg-emerald-500 text-black border-emerald-400 shadow-lg shadow-emerald-500/20'
+                : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            <i className="fas fa-map-location-dot" />
+            <span>Day-by-Day OR-Tools Route & Map</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setWorkspaceTab('guide')}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 ${
+              workspaceTab === 'guide'
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-emerald-400 shadow-lg shadow-emerald-500/20'
+                : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+            }`}
+          >
+            <i className="fas fa-book-atlas" />
+            <span>Source → Destination Playbook, History, All-Year & YT Videos</span>
+          </button>
+        </div>
+
+        {workspaceTab === 'guide' ? (
+          <EndToEndTravelGuide
+            destination={destination}
+            sourceCity={itinerary?.starting_location || trip?.startingLocation || 'Delhi'}
+          />
+        ) : (
+        <>
         {/* Missing Itinerary Banner if not generated */}
         {!itinerary && (
           <div className="glass-card p-8 rounded-2xl border border-white/10 text-center mb-8">
@@ -793,6 +830,8 @@ const TripResults: React.FC = () => {
               </div>
             </div>
           </div>
+        )}
+        </>
         )}
 
         {/* Add Attraction Modal */}

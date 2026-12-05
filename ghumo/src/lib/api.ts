@@ -99,6 +99,18 @@ export function clearToken() {
 // -----------------------------
 // Catalog API
 // -----------------------------
+export type PlaceReview = {
+  author: string;
+  location: string;
+  travelerStyle?: string;
+  avatar?: string;
+  rating: number;
+  date: string;
+  badge?: string;
+  comment: string;
+  verified?: boolean;
+};
+
 export type CatalogPlace = {
   id: number;
   name: string;
@@ -111,7 +123,24 @@ export type CatalogPlace = {
   durationDays: number;
   avg_time_mins: number;
   region?: string;
+  state?: string;
+  category?: string;
+  best_season?: string;
   image?: string;
+  image_source?: string;
+  history_summary?: string;
+  wikipedia_url?: string;
+  instagram_spot?: string;
+  rating?: number;
+  reviewCount?: number;
+  aspect_ratings?: {
+    scenery: number;
+    cultureAndHistory: number;
+    safety: number;
+    valueForMoney: number;
+    localFood: number;
+  };
+  reviews?: PlaceReview[];
   coordinates?: { lat: number; lng: number } | null;
 };
 
@@ -366,8 +395,13 @@ export type MlRecommendItem = {
   name: string;
   description: string;
   tags: string[];
+  matched_tags?: string[];
   region: string;
+  state?: string;
+  category?: string;
+  best_season?: string;
   avg_cost: number;
+  budget?: number;
   popularity: number;
   similarity_score: number;
   budget_fit_score: number;
@@ -383,6 +417,7 @@ export type MlRecommendResponse = {
   budget: number;
   count: number;
   is_personalized: boolean;
+  user_history_count?: number;
   recommendations: MlRecommendItem[];
   source?: string;
 };
@@ -488,6 +523,7 @@ export type BudgetPrediction = {
   per_person_per_day?: number;
   money_saving_tips?: string[];
 };
+export type DetailedBudgetResponse = BudgetPrediction;
 
 export async function predictBudget(params: {
   region: string;
@@ -552,9 +588,12 @@ export type SimilarPlace = {
   id: number;
   name: string;
   region: string;
+  state?: string;
+  category?: string;
   description: string;
   tags: string[];
   avg_cost: number;
+  cost?: number;
   popularity: number;
   similarity_score: number;
   lat?: number | null;
@@ -996,6 +1035,161 @@ export interface CuratedCircuit {
 export async function getCircuits(): Promise<CuratedCircuit[]> {
   const res = await fetch(`${API_BASE}/circuits`);
   if (!res.ok) throw new Error("Failed to load curated circuits");
+  return res.json();
+}
+
+// -----------------------------
+// End-to-End Source-to-Destination Guide & Reviews API
+// -----------------------------
+export type SourceHub = {
+  city: string;
+  state: string;
+  airportCode: string;
+  airportName: string;
+  railStation: string;
+  railCode: string;
+  lat: number;
+  lng: number;
+};
+
+export type DestinationTravelGuide = {
+  query: {
+    sourceCity: string;
+    destination: string;
+    region: string;
+    coordinates: { lat: number; lng: number };
+  };
+  placeOverview: {
+    id: number;
+    name: string;
+    destination: string;
+    region: string;
+    description: string;
+    historySummary: string;
+    wikipediaUrl: string;
+    image: string;
+    tags: string[];
+    rating: number;
+    reviewCount: number;
+    avgCostPerPerson: number;
+    instagramSpot: string;
+    reviews: PlaceReview[];
+  };
+  sourceToDestination: {
+    sourceHub: SourceHub;
+    aerialDistanceKm: number;
+    estimatedRoadKm: number;
+    isIslandDestination: boolean;
+    modes: Array<{
+      mode: string;
+      icon: string;
+      recommended: boolean;
+      title: string;
+      duration: string;
+      estimatedFareInr: string;
+      arrivalStep: string;
+    }>;
+    doorToDoorChecklist: string[];
+  };
+  historyAndHeritage: {
+    era: string;
+    dynasties: string[];
+    unescoStatus: string;
+    architecturalStyle: string;
+    story: string;
+    wikiExtract: string;
+    timeline: Array<{ period: string; milestone: string }>;
+  };
+  allYearCalendar: {
+    bestWindow: string;
+    climateType: string;
+    annualRainfallMm: string;
+    tempMinMaxC: string;
+    monsoonRisk: string;
+    festivals: Array<{ month: string; name: string; significance: string }>;
+    packingChecklist: string[];
+    months: Array<{
+      monthNumber: number;
+      month: string;
+      short: string;
+      status: string;
+      tempRange: string;
+      crowd: string;
+      priceIndex: string;
+      highlight: string;
+      isBestWindow: boolean;
+      generalBestWindow: string;
+    }>;
+  };
+  localInsiderGuide: {
+    mustTryFoods: Array<{ dish: string; whereToTry: string; type: string }>;
+    localTransitRates: string;
+    permitsAndTickets: string;
+    scamPreventionAndEtiquette: string[];
+    hiddenGems: string[];
+    emergencyHelpline: string;
+  };
+  documentariesAndVideos: {
+    documentaries: Array<{ title: string; network: string; focus: string; watchSearchUrl: string }>;
+    cinemaAndBooks: Array<{ title: string; creator: string; note: string }>;
+    youtubeGuides: Array<{
+      category: string;
+      title: string;
+      channelHint: string;
+      durationTag: string;
+      url: string;
+    }>;
+  };
+  nearbyAttractions: Array<{
+    id: number;
+    name: string;
+    region: string;
+    image?: string;
+    avgCostPerPerson: number;
+    distanceKm: number;
+  }>;
+};
+
+export async function getSourceHubs(): Promise<SourceHub[]> {
+  const res = await fetch(`${API_BASE}/guide/hubs`);
+  if (!res.ok) throw new Error("Failed to load source hubs");
+  return res.json();
+}
+
+export async function getDestinationGuide(params: {
+  destination: string;
+  source?: string;
+}): Promise<DestinationTravelGuide> {
+  const url = new URL(`${API_BASE}/guide/destination`);
+  url.searchParams.set("destination", params.destination);
+  if (params.source) url.searchParams.set("source", params.source);
+  const res = await fetch(url.toString());
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to load travel guide");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function submitPlaceReview(
+  placeId: number,
+  input: {
+    author: string;
+    location?: string;
+    travelerStyle?: string;
+    rating: number;
+    comment: string;
+  }
+): Promise<{ success: boolean; review: PlaceReview; place: CatalogPlace }> {
+  const res = await fetch(`${API_BASE}/places/${placeId}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to submit review");
+    throw new Error(msg);
+  }
   return res.json();
 }
 

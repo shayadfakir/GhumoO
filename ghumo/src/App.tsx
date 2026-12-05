@@ -26,6 +26,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const TripResults = lazy(() => import("./pages/TripResults"));
 const AiAssistantPage = lazy(() => import("./pages/AiAssistantPage"));
 const MlDashboard = lazy(() => import("./pages/MlDashboard"));
+const TravelGuidePage = lazy(() => import("./pages/TravelGuidePage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
@@ -59,6 +60,8 @@ function AppRoutes() {
                 <Route path="/chat" element={<AiAssistantPage />} />
                 <Route path="/ml-dashboard" element={<MlDashboard />} />
                 <Route path="/dashboard" element={<MlDashboard />} />
+                <Route path="/travel-guide" element={<TravelGuidePage />} />
+                <Route path="/guide" element={<TravelGuidePage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

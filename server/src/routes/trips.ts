@@ -1,10 +1,12 @@
 import { Router, type Response } from "express";
+import mongoose from "mongoose";
 
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
 import { InteractionModel } from "../models/Interaction.js";
 import { TripModel, type TripStatus } from "../models/Trip.js";
 
 export const tripsRouter = Router();
+const MEMORY_TRIPS = new Map<string, any[]>();
 
 const VALID_STATUSES: TripStatus[] = ["planned", "booked", "completed", "cancelled"];
 
@@ -48,6 +50,10 @@ tripsRouter.get("/", requireAuth, async (req: AuthedRequest, res) => {
     const userId = req.user?.username;
     if (!userId) return sendError(res, 401, "Unauthorized");
 
+    if (mongoose.connection.readyState !== 1) {
+      return res.json(MEMORY_TRIPS.get(userId) || []);
+    }
+
     const trips = await TripModel.find({ userId }).sort({ createdAt: -1 }).lean();
     res.json(trips.map(serializeTrip));
   } catch (err) {
@@ -77,6 +83,25 @@ tripsRouter.post("/", requireAuth, async (req: AuthedRequest, res) => {
     const preferences = Array.isArray(req.body?.preferences)
       ? req.body.preferences.map((p: unknown) => String(p))
       : [];
+
+    if (mongoose.connection.readyState !== 1) {
+      const memTrip = {
+        id: `trip_${Date.now()}`,
+        userId,
+        destination,
+        startDate,
+        endDate,
+        travelers: Math.max(1, Number(req.body?.travelers) || 1),
+        budget: Math.max(0, Number(req.body?.budget) || 0),
+        preferences,
+        status,
+        image: req.body?.image ? String(req.body.image) : "",
+        createdAt: new Date().toISOString(),
+      };
+      const cur = MEMORY_TRIPS.get(userId) || [];
+      MEMORY_TRIPS.set(userId, [memTrip, ...cur]);
+      return res.status(201).json(memTrip);
+    }
 
     const saved = await TripModel.create({
       userId,

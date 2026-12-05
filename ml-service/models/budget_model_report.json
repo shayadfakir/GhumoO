@@ -1,9 +1,12 @@
 {
   "model_name": "GradientBoosting",
-  "r2": 0.9628,
-  "mae": 8812.61,
-  "rmse": 13385.42,
-  "confidence_margin": 12513.91,
+  "r2": 0.9722,
+  "mae": 7709.96,
+  "rmse": 11577.03,
+  "cv_r2_mean": 0.9684,
+  "cv_r2_std": 0.0021,
+  "confidence_margin": 11505.08,
+  "breakdown_r2": 0.9106,
   "training_samples": 4000,
   "test_samples": 1000,
   "features_used": [
@@ -16,24 +19,86 @@
     "food_preference",
     "group_type",
     "num_destinations",
-    "avg_place_cost"
+    "avg_place_cost",
+    "person_days",
+    "is_peak_season"
   ],
-  "training_date": "2026-11-22 00:48:22 UTC",
-  "all_model_evaluations": {
-    "GradientBoosting": {
-      "r2": 0.9628,
-      "mae": 8812.61,
-      "rmse": 13385.42
+  "feature_importances": [
+    {
+      "feature": "person_days",
+      "importance": 1.2887
     },
-    "RandomForest": {
-      "r2": 0.9266,
-      "mae": 12730.87,
-      "rmse": 18810.87
+    {
+      "feature": "hotel_style",
+      "importance": 0.207
+    },
+    {
+      "feature": "region",
+      "importance": 0.1105
+    },
+    {
+      "feature": "travelers",
+      "importance": 0.0367
+    },
+    {
+      "feature": "transport_mode",
+      "importance": 0.0208
+    },
+    {
+      "feature": "month",
+      "importance": 0.0203
+    },
+    {
+      "feature": "group_type",
+      "importance": 0.0108
+    },
+    {
+      "feature": "is_peak_season",
+      "importance": 0.0082
+    },
+    {
+      "feature": "num_destinations",
+      "importance": 0.0056
+    },
+    {
+      "feature": "avg_place_cost",
+      "importance": 0.004
+    },
+    {
+      "feature": "food_preference",
+      "importance": 0.0008
+    },
+    {
+      "feature": "duration_days",
+      "importance": 0.0007
+    }
+  ],
+  "training_date": "2026-12-05 10:58:49 UTC",
+  "all_model_evaluations": {
+    "HistGradientBoosting": {
+      "r2": 0.971,
+      "mae": 7789.94,
+      "rmse": 11816.57
+    },
+    "GradientBoosting": {
+      "r2": 0.9722,
+      "mae": 7709.96,
+      "rmse": 11577.03
     },
     "ExtraTrees": {
-      "r2": 0.9258,
-      "mae": 12843.38,
-      "rmse": 18912.38
+      "r2": 0.943,
+      "mae": 11125.9,
+      "rmse": 16575.5
+    },
+    "RandomForest": {
+      "r2": 0.9368,
+      "mae": 11593.95,
+      "rmse": 17460.84
+    },
+    "GhumoOEnsemble": {
+      "r2": 0.9712,
+      "mae": 7756.65,
+      "rmse": 11794.26
     }
   }
 }

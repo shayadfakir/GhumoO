@@ -358,7 +358,7 @@ const Recommendations: React.FC = () => {
                           {place.name}
                         </h3>
                         <span className="text-primary font-bold text-base shrink-0">
-                          ₹{place.budget.toLocaleString()}
+                          ₹{Number(place.budget ?? place.avg_cost ?? 0).toLocaleString('en-IN')}
                         </span>
                       </div>
 
@@ -407,7 +407,7 @@ const Recommendations: React.FC = () => {
                       <div className="mt-auto pt-3 border-t border-white/10 flex items-center gap-2 mb-2.5">
                         <Link
                           to="/trip-planner"
-                          state={{ destination: place.name, budget: place.budget }}
+                          state={{ destination: place.name, budget: place.budget ?? place.avg_cost ?? 10000 }}
                           className="btn-travel flex-1 py-2 text-xs font-semibold text-center"
                         >
                           <i className="fas fa-route mr-1.5" />
@@ -577,25 +577,27 @@ const Recommendations: React.FC = () => {
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <h4 className="font-semibold text-foreground text-sm">{sp.name}</h4>
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/20 text-primary">
-                            {sp.category}
-                          </span>
-                          <span className="text-xs text-muted-foreground">{sp.state}</span>
+                          {(sp.category || sp.tags?.[0]) && (
+                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+                              {sp.category || sp.tags?.[0]}
+                            </span>
+                          )}
+                          <span className="text-xs text-muted-foreground">{sp.state || sp.region}</span>
                         </div>
                         <p className="text-xs text-muted-foreground line-clamp-1 mb-1">
                           {sp.description}
                         </p>
                         <div className="text-[11px] text-muted-foreground">
-                          Estimated Cost: <span className="text-primary font-medium">₹{sp.cost.toLocaleString()}</span>
+                          Estimated Cost: <span className="text-primary font-medium">₹{Number(sp.cost ?? sp.avg_cost ?? 0).toLocaleString('en-IN')}</span>
                         </div>
                       </div>
                       <div className="text-right shrink-0">
                         <div className="text-xs font-bold text-primary mb-2">
-                          {Math.round(sp.similarity_score * 100)}% Match
+                          {Math.round((sp.similarity_score || 0) * 100)}% Match
                         </div>
                         <Link
                           to="/trip-planner"
-                          state={{ destination: sp.name, budget: sp.cost }}
+                          state={{ destination: sp.name, budget: sp.cost ?? sp.avg_cost ?? 10000 }}
                           onClick={() => setSimilarModalOpen(false)}
                           className="btn-travel px-3 py-1.5 text-xs rounded-md block text-center"
                         >

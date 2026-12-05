@@ -26,11 +26,12 @@ const Header: React.FC = () => {
   const navigation = [
     { name: 'Home', href: '/', icon: 'fas fa-home' },
     { name: 'Explore', href: '/destinations', icon: 'fas fa-compass' },
-    { name: 'AI Planner', href: '/trip-planner', icon: 'fas fa-route' },
-    { name: 'AI Assistant', href: '/assistant', icon: 'fas fa-wand-magic-sparkles' },
+    { name: 'Full Guide', href: '/travel-guide', icon: 'fas fa-book-atlas' },
+    { name: 'Planner', href: '/trip-planner', icon: 'fas fa-route' },
+    { name: 'Assistant', href: '/assistant', icon: 'fas fa-wand-magic-sparkles' },
     { name: 'Budget', href: '/budget-calculator', icon: 'fas fa-chart-pie' },
     { name: 'My Trips', href: '/my-trips', icon: 'fas fa-suitcase-rolling' },
-    { name: 'Recommendations', href: '/recommendations', icon: 'fas fa-star' },
+    { name: 'For You', href: '/recommendations', icon: 'fas fa-star' },
   ];
 
   const isActive = (path: string) => {
@@ -107,20 +108,20 @@ const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 relative bg-white/5 px-2 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 relative bg-white/5 px-1.5 py-1 rounded-full border border-white/10 backdrop-blur-md">
             {navigation.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`relative flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                  className={`relative flex items-center space-x-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-semibold whitespace-nowrap transition-all ${
                     active
                       ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <i className={`${item.icon} text-xs`} />
+                  <i className={`${item.icon} text-[11px]`} />
                   <span>{item.name}</span>
                 </Link>
               );
