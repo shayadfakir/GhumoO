@@ -1,3 +1,4 @@
+import React, { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -12,18 +13,23 @@ import BottomNav from "./components/BottomNav";
 import AnimatedBackground from "./components/AnimatedBackground";
 import PageTransition from "./components/PageTransition";
 import ErrorBoundary from "./components/ErrorBoundary";
+import PageSkeleton from "./components/PageSkeleton";
 
-import HomePage from "./pages/HomePage";
-import TripPlanner from "./pages/TripPlanner";
-import BudgetCalculator from "./pages/BudgetCalculator";
-import Destinations from "./pages/Destinations";
-import Recommendations from "./pages/Recommendations";
-import MyTrips from "./pages/MyTrips";
-import Profile from "./pages/Profile";
-import TripResults from "./pages/TripResults";
-import NotFound from "./pages/NotFound";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
+// ── Lazy-loaded Route Components for Code Splitting & Performance ───────────
+const HomePage = lazy(() => import("./pages/HomePage"));
+const TripPlanner = lazy(() => import("./pages/TripPlanner"));
+const BudgetCalculator = lazy(() => import("./pages/BudgetCalculator"));
+const Destinations = lazy(() => import("./pages/Destinations"));
+const Recommendations = lazy(() => import("./pages/Recommendations"));
+const MyTrips = lazy(() => import("./pages/MyTrips"));
+const Profile = lazy(() => import("./pages/Profile"));
+const TripResults = lazy(() => import("./pages/TripResults"));
+const AiAssistantPage = lazy(() => import("./pages/AiAssistantPage"));
+const MlDashboard = lazy(() => import("./pages/MlDashboard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
+import AiAssistantWidget from "./components/AiAssistantWidget";
 
 const queryClient = new QueryClient();
 
@@ -37,45 +43,54 @@ function AppRoutes() {
         <AnimatedBackground />
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
-            <Routes location={location}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/trip-planner" element={<TripPlanner />} />
-              <Route path="/budget-calculator" element={<BudgetCalculator />} />
-              <Route path="/destinations" element={<Destinations />} />
-              <Route path="/recommendations" element={<Recommendations />} />
-              <Route path="/my-trips" element={<MyTrips />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/trip-results" element={<TripResults />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<PageSkeleton />}>
+              <Routes location={location}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/trip-planner" element={<TripPlanner />} />
+                <Route path="/budget-calculator" element={<BudgetCalculator />} />
+                <Route path="/destinations" element={<Destinations />} />
+                <Route path="/recommendations" element={<Recommendations />} />
+                <Route path="/my-trips" element={<MyTrips />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/trip-results" element={<TripResults />} />
+                <Route path="/assistant" element={<AiAssistantPage />} />
+                <Route path="/chat" element={<AiAssistantPage />} />
+                <Route path="/ml-dashboard" element={<MlDashboard />} />
+                <Route path="/dashboard" element={<MlDashboard />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </PageTransition>
         </AnimatePresence>
       </main>
+      <AiAssistantWidget />
       <Footer />
       <BottomNav />
     </>
   );
 }
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <TooltipProvider>
-        <AppProvider>
-          <div className="min-h-screen flex flex-col bg-gradient-to-br from-background via-card/50 to-background">
-            <Toaster position="top-right" richColors closeButton />
-            <BrowserRouter>
-              <ErrorBoundary>
-                <AppRoutes />
-              </ErrorBoundary>
-            </BrowserRouter>
-          </div>
-        </AppProvider>
-      </TooltipProvider>
-    </ThemeProvider>
-  </QueryClientProvider>
-);
+const App: React.FC = () => {
+  return (
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider defaultTheme="dark" storageKey="ghumoo-theme">
+          <TooltipProvider>
+            <AppProvider>
+              <BrowserRouter>
+                <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-hidden">
+                  <AppRoutes />
+                  <Toaster position="top-right" richColors />
+                </div>
+              </BrowserRouter>
+            </AppProvider>
+          </TooltipProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
+  );
+};
 
 export default App;

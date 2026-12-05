@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { toast } from '@/components/ui/sonner';
-import { listMyPhotos, uploadPhoto, type UserPhoto } from '@/lib/api';
+import { listMyPhotos, uploadPhoto, getUserInteractions, type UserPhoto, isLoggedIn } from '@/lib/api';
 import { API_BASE } from '@/lib/api';
 
 const Profile: React.FC = () => {
@@ -29,13 +30,25 @@ const Profile: React.FC = () => {
   const [photoSubmitIG, setPhotoSubmitIG] = useState(false);
   const [photoConsent, setPhotoConsent] = useState(false);
 
+  const [interactionsData, setInteractionsData] = useState<any>(null);
+  const [loadingInteractions, setLoadingInteractions] = useState(false);
+
   useEffect(() => {
-    // Load user's photos if token present
+    // Load user's photos and interactions if token present
     (async () => {
       try {
         const items = await listMyPhotos();
         setPhotos(items);
       } catch {}
+      if (isLoggedIn()) {
+        try {
+          setLoadingInteractions(true);
+          const data = await getUserInteractions();
+          setInteractionsData(data);
+        } catch {} finally {
+          setLoadingInteractions(false);
+        }
+      }
     })();
   }, []);
 
@@ -51,6 +64,7 @@ const Profile: React.FC = () => {
 
   const tabs = [
     { id: 'personal', label: 'Personal Info', icon: 'fas fa-user' },
+    { id: 'personalization', label: 'AI Personalization & History', icon: 'fas fa-brain' },
     { id: 'preferences', label: 'Preferences', icon: 'fas fa-heart' },
     { id: 'security', label: 'Security', icon: 'fas fa-shield-alt' },
     { id: 'notifications', label: 'Notifications', icon: 'fas fa-bell' }
@@ -508,6 +522,120 @@ const Profile: React.FC = () => {
                   </label>
                 </div>
               ))}
+            </div>
+          </div>
+        );
+
+      case 'personalization':
+        return (
+          <div className="space-y-6">
+            {/* Telemetry Overview Cards */}
+            <div className="glass-card p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+                    <i className="fas fa-brain text-primary" />
+                    <span>Real AI Personalization Profile</span>
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Your recommendations are dynamically ranked using actual destination views and saves
+                  </p>
+                </div>
+                <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30">
+                  <i className="fas fa-check-circle mr-1" />
+                  Active Model
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span className="text-xs text-muted-foreground block mb-1">Total Events</span>
+                  <strong className="text-2xl font-black text-foreground">
+                    {interactionsData?.total_interactions || 0}
+                  </strong>
+                </div>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span className="text-xs text-muted-foreground block mb-1">Destinations Saved</span>
+                  <strong className="text-2xl font-black text-primary">
+                    {interactionsData?.save_count || 0}
+                  </strong>
+                </div>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span className="text-xs text-muted-foreground block mb-1">Places Viewed</span>
+                  <strong className="text-2xl font-black text-blue-400">
+                    {interactionsData?.view_count || 0}
+                  </strong>
+                </div>
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                  <span className="text-xs text-muted-foreground block mb-1">Trips Created</span>
+                  <strong className="text-2xl font-black text-emerald-400">
+                    {state.trips?.length || 0}
+                  </strong>
+                </div>
+              </div>
+            </div>
+
+            {/* Travel History Tags */}
+            <div className="glass-card p-6">
+              <h4 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                <i className="fas fa-tags text-primary" />
+                <span>Extracted Travel Interests</span>
+              </h4>
+              <p className="text-xs text-muted-foreground mb-4">
+                These tags are used in our TF-IDF embedding space to match destinations matching your mood.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {state.historyTags.length > 0 ? (
+                  state.historyTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-primary/15 text-primary border border-primary/25 capitalize"
+                    >
+                      #{tag}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-xs text-muted-foreground">
+                    No history tags yet. Explore destinations or plan trips to build your profile!
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Saved Destinations List */}
+            <div className="glass-card p-6">
+              <h4 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                <i className="fas fa-heart text-red-400" />
+                <span>Saved Destinations ({interactionsData?.saved_places?.length || 0})</span>
+              </h4>
+              {interactionsData?.saved_places && interactionsData.saved_places.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {interactionsData.saved_places.map((place: any, pIdx: number) => (
+                    <div
+                      key={pIdx}
+                      className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between"
+                    >
+                      <div>
+                        <div className="font-bold text-foreground text-sm">{place.placeName}</div>
+                        <div className="text-[11px] text-muted-foreground">
+                          Saved on {new Date(place.savedAt).toLocaleDateString()}
+                        </div>
+                      </div>
+                      <Link
+                        to="/trip-planner"
+                        state={{ destination: place.placeName }}
+                        className="btn-travel px-3 py-1 text-xs rounded-lg font-semibold"
+                      >
+                        Plan Trip
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  You haven't saved any destinations yet. Visit Explore Destinations to save your favorites!
+                </p>
+              )}
             </div>
           </div>
         );

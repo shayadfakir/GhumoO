@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 const navItems = [
   { name: 'Home', href: '/', icon: 'fas fa-home' },
   { name: 'Explore', href: '/destinations', icon: 'fas fa-map-marked-alt' },
+  { name: 'Assistant', href: '/assistant', icon: 'fas fa-wand-magic-sparkles' },
   { name: 'Trips', href: '/my-trips', icon: 'fas fa-suitcase' },
   { name: 'Profile', href: '/profile', icon: 'fas fa-user' },
 ];
@@ -13,8 +14,10 @@ const BottomNav: React.FC = () => {
   const location = useLocation();
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/';
-    return location.pathname.startsWith(path);
+    const current = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    const target = (path || '/').replace(/\/+$/, '') || '/';
+    if (target === '/') return current === '/';
+    return current === target || current.startsWith(target + '/');
   };
 
   return (
@@ -29,23 +32,18 @@ const BottomNav: React.FC = () => {
             <Link
               key={item.href}
               to={item.href}
-              className="relative flex flex-col items-center justify-center flex-1 py-2 min-w-0"
+              className={`relative flex flex-col items-center justify-center flex-1 py-1.5 min-w-0 rounded-xl transition-all ${
+                active ? 'bg-primary/20 text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
             >
-              {active && (
-                <motion.span
-                  layoutId="bottom-nav-active"
-                  className="absolute inset-x-2 inset-y-1 rounded-xl bg-primary/15 border border-primary/25"
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                />
-              )}
               <i
-                className={`${item.icon} text-lg relative z-10 transition-colors ${
-                  active ? 'text-primary' : 'text-muted-foreground'
+                className={`${item.icon} text-base transition-colors ${
+                  active ? 'text-emerald-400' : 'text-slate-400'
                 }`}
               />
               <span
-                className={`text-[10px] mt-0.5 relative z-10 font-medium truncate ${
-                  active ? 'text-primary' : 'text-muted-foreground'
+                className={`text-[10px] mt-0.5 font-medium truncate ${
+                  active ? 'text-emerald-400 font-bold' : 'text-slate-400'
                 }`}
               >
                 {item.name}

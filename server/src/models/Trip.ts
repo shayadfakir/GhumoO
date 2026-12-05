@@ -35,6 +35,8 @@ const tripSchema = new mongoose.Schema<TripDoc>(
   { timestamps: true }
 );
 
+tripSchema.index({ userId: 1, createdAt: -1 });
+
 export const TripModel =
   (mongoose.models.Trip as mongoose.Model<TripDoc>) ||
   mongoose.model<TripDoc>("Trip", tripSchema);

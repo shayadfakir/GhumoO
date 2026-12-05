@@ -1,0 +1,4880 @@
+[
+  {
+    "id": 1,
+    "name": "Jaipur Pink City",
+    "destination": "Jaipur",
+    "description": "The Pink City of India with magnificent forts, palaces and vibrant bazaars. Amber Fort, Hawa Mahal and City Palace are must-visits.",
+    "tags": [
+      "heritage",
+      "history",
+      "culture",
+      "fort",
+      "palace",
+      "architecture"
+    ],
+    "popularity": 92,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.9124,
+      "lng": 75.7873
+    },
+    "rating": 4.9,
+    "reviewCount": 14904,
+    "budget": 9000,
+    "instagram_spot": "Jaipur Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Jaipur left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Jaipur Pink City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Jaisalmer Desert City",
+    "destination": "Jaisalmer",
+    "description": "The Golden City rising from the Thar Desert. Sand dunes, camel safaris, and the magnificent Jaisalmer Fort built entirely of sandstone.",
+    "tags": [
+      "desert",
+      "heritage",
+      "fort",
+      "adventure",
+      "culture",
+      "scenic"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.9157,
+      "lng": 70.9083
+    },
+    "rating": 4.9,
+    "reviewCount": 19272,
+    "budget": 11000,
+    "instagram_spot": "Jaisalmer Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Jaisalmer left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Jaisalmer Desert City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Jodhpur Blue City",
+    "destination": "Jodhpur",
+    "description": "The Blue City dominated by the imposing Mehrangarh Fort. Blue-washed houses, vibrant markets and rich Marwari culture.",
+    "tags": [
+      "heritage",
+      "fort",
+      "culture",
+      "history",
+      "architecture",
+      "blue city"
+    ],
+    "popularity": 86,
+    "avgCostPerPerson": 8500,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.2389,
+      "lng": 73.0243
+    },
+    "rating": 4.9,
+    "reviewCount": 17802,
+    "budget": 8500,
+    "instagram_spot": "Jodhpur Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Jodhpur left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Jodhpur Blue City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Udaipur Lake City",
+    "destination": "Udaipur",
+    "description": "The City of Lakes with palace hotels, shimmering lakes and romantic Rajasthani architecture. Lake Pichola boat rides at sunset.",
+    "tags": [
+      "heritage",
+      "culture",
+      "relax",
+      "romantic",
+      "lake",
+      "palace",
+      "scenic"
+    ],
+    "popularity": 90,
+    "avgCostPerPerson": 13000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 24.5854,
+      "lng": 73.7125
+    },
+    "rating": 4.9,
+    "reviewCount": 15570,
+    "budget": 13000,
+    "instagram_spot": "Udaipur Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Udaipur left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Udaipur Lake City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Pushkar Sacred Town",
+    "destination": "Pushkar",
+    "description": "One of India's holiest towns built around Pushkar Lake. Famous Brahma temple, ghats, and the annual camel fair drawing thousands.",
+    "tags": [
+      "spiritual",
+      "culture",
+      "heritage",
+      "pilgrimage",
+      "lake",
+      "festival"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.4899,
+      "lng": 74.5511
+    },
+    "rating": 4.8,
+    "reviewCount": 19200,
+    "budget": 7000,
+    "instagram_spot": "Pushkar Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "The historical architecture of Pushkar left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Pushkar Sacred Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Ranthambore National Park",
+    "destination": "Ranthambore",
+    "description": "India's most famous tiger reserve. Ruined 10th-century fort amid the jungle, boat-shaped lakes and excellent wildlife viewing.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "adventure",
+      "tiger",
+      "safari",
+      "forest"
+    ],
+    "popularity": 85,
+    "avgCostPerPerson": 18000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.0173,
+      "lng": 76.5026
+    },
+    "rating": 4.9,
+    "reviewCount": 19210,
+    "budget": 18000,
+    "instagram_spot": "Ranthambore Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Ranthambore National Park. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Chittorgarh Fort",
+    "destination": "Chittorgarh",
+    "description": "India's largest fort spread over 700 acres with palaces, temples, towers and reservoirs. Symbol of Rajput valor and sacrifice.",
+    "tags": [
+      "heritage",
+      "fort",
+      "history",
+      "culture",
+      "architecture"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 24.8887,
+      "lng": 74.6269
+    },
+    "rating": 4.8,
+    "reviewCount": 15656,
+    "budget": 6000,
+    "instagram_spot": "Chittorgarh Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Chittorgarh left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Chittorgarh Fort. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Mount Abu Hill Station",
+    "destination": "Mount",
+    "description": "Rajasthan's only hill station with Dilwara Jain temples, Nakki Lake and pleasant weather. Gateway to wildlife sanctuary.",
+    "tags": [
+      "hill",
+      "nature",
+      "spiritual",
+      "scenic",
+      "temple",
+      "relax"
+    ],
+    "popularity": 74,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 24.5926,
+      "lng": 72.7156
+    },
+    "rating": 4.8,
+    "reviewCount": 10286,
+    "budget": 8000,
+    "instagram_spot": "Mount Evening Maha Aarti Riverfront",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The spiritual energy and divine resonance at Mount is profound. Attending the evening ceremony was one of the most moving moments of my life.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Mount Abu Hill Station. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Shimla Hill Station",
+    "destination": "Shimla",
+    "description": "Former summer capital of British India. Colonial architecture, Mall Road, scenic toy train ride through mountains.",
+    "tags": [
+      "hill",
+      "scenic",
+      "history",
+      "colonial",
+      "nature",
+      "relax"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 31.1048,
+      "lng": 77.1734
+    },
+    "rating": 4.9,
+    "reviewCount": 15048,
+    "budget": 10000,
+    "instagram_spot": "Shimla Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Exploring Shimla was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Shimla Hill Station. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Manali Adventure Hub",
+    "destination": "Manali",
+    "description": "Adventure capital of North India. Snow peaks, Rohtang Pass, Solang Valley skiing, paragliding and riverside camping.",
+    "tags": [
+      "adventure",
+      "mountain",
+      "scenic",
+      "trek",
+      "snow",
+      "nature"
+    ],
+    "popularity": 90,
+    "avgCostPerPerson": 14000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.2432,
+      "lng": 77.1892
+    },
+    "rating": 4.9,
+    "reviewCount": 16830,
+    "budget": 14000,
+    "instagram_spot": "Manali Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Manali made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Manali Adventure Hub. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Kasol Parvati Valley",
+    "destination": "Kasol",
+    "description": "Backpacker haven in Parvati Valley. Israeli cafes, riverside camping, gateway to Kheerganga trek and Pin Parvati Pass.",
+    "tags": [
+      "trek",
+      "nature",
+      "adventure",
+      "backpacker",
+      "river",
+      "scenic"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.0097,
+      "lng": 77.3144
+    },
+    "rating": 4.8,
+    "reviewCount": 15580,
+    "budget": 8000,
+    "instagram_spot": "Kasol Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Exploring Kasol was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Kasol Parvati Valley. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Spiti Valley Expedition",
+    "destination": "Spiti",
+    "description": "Cold mountain desert at 12,000 ft. Ancient Tibetan monasteries, lunar landscapes, and extreme high-altitude passes.",
+    "tags": [
+      "adventure",
+      "mountain",
+      "spiritual",
+      "scenic",
+      "remote",
+      "trek",
+      "monastery"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 20000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.2461,
+      "lng": 78.0351
+    },
+    "rating": 4.8,
+    "reviewCount": 17384,
+    "budget": 20000,
+    "instagram_spot": "Spiti Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Spiti made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Spiti Valley Expedition. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Dharamshala McLeodganj",
+    "destination": "Dharamshala",
+    "description": "Home of the Dalai Lama and Tibetan government-in-exile. Tibetan monasteries, meditation retreats and trekking base.",
+    "tags": [
+      "spiritual",
+      "trek",
+      "culture",
+      "meditation",
+      "mountain",
+      "scenic"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.219,
+      "lng": 76.3234
+    },
+    "rating": 4.8,
+    "reviewCount": 17556,
+    "budget": 9000,
+    "instagram_spot": "Dharamshala Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Dharamshala made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Dharamshala McLeodganj. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Dalhousie Chamba Region",
+    "destination": "Dalhousie",
+    "description": "Scottish-style hill station with Victorian churches, pine forests and views of Pir Panjal range. Gateway to Khajjiar.",
+    "tags": [
+      "hill",
+      "scenic",
+      "nature",
+      "colonial",
+      "relax",
+      "forest"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 9500,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.5386,
+      "lng": 75.9796
+    },
+    "rating": 4.8,
+    "reviewCount": 17928,
+    "budget": 9500,
+    "instagram_spot": "Dalhousie Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Exploring Dalhousie was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Dalhousie Chamba Region. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Khajjiar Mini Switzerland",
+    "destination": "Khajjiar",
+    "description": "Known as Mini Switzerland of India. A circular meadow surrounded by dense deodar forest with a small lake at the center.",
+    "tags": [
+      "nature",
+      "scenic",
+      "hill",
+      "meadow",
+      "forest",
+      "peaceful"
+    ],
+    "popularity": 70,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.5425,
+      "lng": 76.0523
+    },
+    "rating": 4.8,
+    "reviewCount": 14840,
+    "budget": 7000,
+    "instagram_spot": "Khajjiar Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Exploring Khajjiar was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Khajjiar Mini Switzerland. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Rishikesh Yoga Capital",
+    "destination": "Rishikesh",
+    "description": "World capital of yoga on the banks of Ganges. White water rafting, bungee jumping, meditation ashrams and Beatles Ashram.",
+    "tags": [
+      "adventure",
+      "spiritual",
+      "yoga",
+      "nature",
+      "trek",
+      "river",
+      "culture"
+    ],
+    "popularity": 90,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.0869,
+      "lng": 78.2676
+    },
+    "rating": 4.9,
+    "reviewCount": 18990,
+    "budget": 10000,
+    "instagram_spot": "Rishikesh Evening Maha Aarti Riverfront",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The spiritual energy and divine resonance at Rishikesh is profound. Attending the evening ceremony was one of the most moving moments of my life.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Rishikesh Yoga Capital. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Haridwar Sacred City",
+    "destination": "Haridwar",
+    "description": "One of India's seven holy cities where Ganga enters the plains. Har ki Pauri ghat, Ganga Aarti at dusk, ancient temples.",
+    "tags": [
+      "spiritual",
+      "culture",
+      "heritage",
+      "pilgrimage",
+      "ritual"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 29.9457,
+      "lng": 78.1642
+    },
+    "rating": 4.9,
+    "reviewCount": 20680,
+    "budget": 6000,
+    "instagram_spot": "Haridwar Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Haridwar left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Haridwar Sacred City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Mussoorie Queen of Hills",
+    "destination": "Mussoorie",
+    "description": "Queen of Hills with Kempty Falls, Gun Hill, Lal Tibba viewpoint and colonial-era Mall Road. Closest hill station to Delhi.",
+    "tags": [
+      "hill",
+      "scenic",
+      "nature",
+      "colonial",
+      "relax",
+      "waterfall"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.4598,
+      "lng": 78.0664
+    },
+    "rating": 4.8,
+    "reviewCount": 13608,
+    "budget": 10000,
+    "instagram_spot": "Mussoorie Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Exploring Mussoorie was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Mussoorie Queen of Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Nainital Lake Town",
+    "destination": "Nainital",
+    "description": "Pear-shaped Naini Lake surrounded by mountains. Boating, Mall Road, Snow View Point and Naina Devi temple.",
+    "tags": [
+      "hill",
+      "lake",
+      "scenic",
+      "nature",
+      "relax",
+      "boating"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 29.3803,
+      "lng": 79.4636
+    },
+    "rating": 4.8,
+    "reviewCount": 16974,
+    "budget": 10000,
+    "instagram_spot": "Nainital Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Exploring Nainital was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Nainital Lake Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Auli Ski Resort",
+    "destination": "Auli",
+    "description": "India's premier ski resort with Garhwal Himalayan backdrop. Winter skiing and summer meadows with rhododendron forests.",
+    "tags": [
+      "adventure",
+      "snow",
+      "mountain",
+      "ski",
+      "scenic",
+      "nature"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 15000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.5253,
+      "lng": 79.5681
+    },
+    "rating": 4.8,
+    "reviewCount": 12616,
+    "budget": 15000,
+    "instagram_spot": "Auli Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Auli made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Auli Ski Resort. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Valley of Flowers",
+    "destination": "Valley",
+    "description": "UNESCO World Heritage Site — alpine meadow bursting with hundreds of endemic wildflowers. Trek through stunning Himalayan scenery.",
+    "tags": [
+      "nature",
+      "trek",
+      "scenic",
+      "wildlife",
+      "unesco",
+      "flowers",
+      "mountain"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 14000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.7275,
+      "lng": 79.6069
+    },
+    "rating": 4.8,
+    "reviewCount": 19680,
+    "budget": 14000,
+    "instagram_spot": "Valley Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Valley made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Valley of Flowers. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Kedarnath Temple",
+    "destination": "Kedarnath",
+    "description": "One of the 12 jyotirlingas at 3,583m altitude. Pilgrimage trek through Garhwal Himalayas with stunning views.",
+    "tags": [
+      "spiritual",
+      "trek",
+      "mountain",
+      "pilgrimage",
+      "temple",
+      "heritage"
+    ],
+    "popularity": 86,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.7352,
+      "lng": 79.0669
+    },
+    "rating": 4.9,
+    "reviewCount": 21844,
+    "budget": 12000,
+    "instagram_spot": "Kedarnath Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Kedarnath left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Kedarnath Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Kerala Backwaters Alleppey",
+    "destination": "Kerala",
+    "description": "Cruise through 1,500 km of interconnected canals, rivers and lakes on a traditional houseboat. Lush green paddy fields on the banks.",
+    "tags": [
+      "nature",
+      "relax",
+      "scenic",
+      "houseboat",
+      "backwaters",
+      "peaceful"
+    ],
+    "popularity": 92,
+    "avgCostPerPerson": 18000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 9.4981,
+      "lng": 76.3388
+    },
+    "rating": 4.9,
+    "reviewCount": 11684,
+    "budget": 18000,
+    "instagram_spot": "Kerala Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Exploring Kerala was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Kerala Backwaters Alleppey. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Munnar Tea Hills",
+    "destination": "Munnar",
+    "description": "Rolling tea gardens stretching to the horizon at 1,600m altitude. Eravikulam National Park, Mattupetty Dam and Anamudi peak.",
+    "tags": [
+      "nature",
+      "hill",
+      "scenic",
+      "tea",
+      "wildlife",
+      "relax",
+      "mountain"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 10.0889,
+      "lng": 77.0595
+    },
+    "rating": 4.9,
+    "reviewCount": 18216,
+    "budget": 12000,
+    "instagram_spot": "Munnar Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Munnar made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Munnar Tea Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Wayanad Wildlife Sanctuary",
+    "destination": "Wayanad",
+    "description": "Dense forest reserve home to elephants, tigers, leopards. Edakkal Caves, Chembra Peak trek and coffee plantations.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "trek",
+      "forest",
+      "adventure",
+      "scenic"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.6854,
+      "lng": 76.132
+    },
+    "rating": 4.8,
+    "reviewCount": 20746,
+    "budget": 11000,
+    "instagram_spot": "Wayanad Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Wayanad Wildlife Sanctuary. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Kovalam Beach",
+    "destination": "Kovalam",
+    "description": "Crescent-shaped beach with lighthouse, Ayurvedic resorts and calm waves. Perfect mix of beach relaxation and wellness.",
+    "tags": [
+      "beach",
+      "relax",
+      "wellness",
+      "ayurveda",
+      "scenic",
+      "sunset"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 14000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e4f2?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 8.3988,
+      "lng": 76.9782
+    },
+    "rating": 4.8,
+    "reviewCount": 20640,
+    "budget": 14000,
+    "instagram_spot": "Kovalam Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Kovalam Beach. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Thekkady Periyar",
+    "destination": "Thekkady",
+    "description": "Periyar National Park with boat safaris on Periyar Lake. Elephants, bison, deer visible from the boat. Spice plantation tours.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "safari",
+      "boat",
+      "scenic",
+      "adventure"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 13000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 9.5793,
+      "lng": 77.167
+    },
+    "rating": 4.8,
+    "reviewCount": 15120,
+    "budget": 13000,
+    "instagram_spot": "Thekkady Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Thekkady Periyar. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Kochi Fort City",
+    "destination": "Kochi",
+    "description": "Historic port city with Chinese fishing nets, Jewish synagogue, Dutch palace and vibrant art scene. Kerala Kathakali performances.",
+    "tags": [
+      "heritage",
+      "culture",
+      "history",
+      "art",
+      "colonial",
+      "architecture"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 9.9312,
+      "lng": 76.2673
+    },
+    "rating": 4.8,
+    "reviewCount": 11172,
+    "budget": 10000,
+    "instagram_spot": "Kochi Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Kochi left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Kochi Fort City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Varkala Cliff Beach",
+    "destination": "Varkala",
+    "description": "Clifftop beach with mineral springs, dramatic sea views from red laterite cliffs. Yoga retreats and Janardhana Swami temple.",
+    "tags": [
+      "beach",
+      "relax",
+      "spiritual",
+      "scenic",
+      "cliff",
+      "yoga"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Kerala",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 8.7379,
+      "lng": 76.7163
+    },
+    "rating": 4.8,
+    "reviewCount": 9500,
+    "budget": 10000,
+    "instagram_spot": "Varkala Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Varkala Cliff Beach. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Coorg Coffee Hills",
+    "destination": "Coorg",
+    "description": "Scotland of India — coffee and spice estates in misty hills. Dubare elephant camp, Abbey Falls, Nagarhole National Park nearby.",
+    "tags": [
+      "nature",
+      "hill",
+      "scenic",
+      "relax",
+      "coffee",
+      "wildlife",
+      "adventure"
+    ],
+    "popularity": 86,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 12.3375,
+      "lng": 75.8069
+    },
+    "rating": 4.9,
+    "reviewCount": 20468,
+    "budget": 12000,
+    "instagram_spot": "Coorg Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Coorg Coffee Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Hampi Ruins",
+    "destination": "Hampi",
+    "description": "UNESCO-listed ruins of the Vijayanagara empire. Massive boulder-strewn landscape, ancient temples, royal enclosures and bazaars.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "ruins",
+      "architecture",
+      "adventure"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1600100397608-f010f44e12c4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 15.335,
+      "lng": 76.46
+    },
+    "rating": 4.8,
+    "reviewCount": 10668,
+    "budget": 7000,
+    "instagram_spot": "Hampi Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Hampi left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Hampi Ruins. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Mysore Palace City",
+    "destination": "Mysore",
+    "description": "Royal city dominated by the magnificent illuminated palace. Mysore Dasara festival, Chamundi Hills, silk and sandalwood markets.",
+    "tags": [
+      "heritage",
+      "culture",
+      "history",
+      "palace",
+      "festival",
+      "architecture"
+    ],
+    "popularity": 86,
+    "avgCostPerPerson": 7500,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 12.2958,
+      "lng": 76.6394
+    },
+    "rating": 4.9,
+    "reviewCount": 19780,
+    "budget": 7500,
+    "instagram_spot": "Mysore Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Mysore left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Mysore Palace City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Chikmagalur Coffee Land",
+    "destination": "Chikmagalur",
+    "description": "First coffee-growing region of India. Mullayanagiri peak, Baba Budangiri dargah, dense shola forests and mist-laden hills.",
+    "tags": [
+      "nature",
+      "hill",
+      "trek",
+      "coffee",
+      "scenic",
+      "peaceful",
+      "adventure"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 13.3153,
+      "lng": 75.7754
+    },
+    "rating": 4.8,
+    "reviewCount": 19608,
+    "budget": 10000,
+    "instagram_spot": "Chikmagalur Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Exploring Chikmagalur was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Chikmagalur Coffee Land. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Kabini Wildlife Reserve",
+    "destination": "Kabini",
+    "description": "Prime spot to sight tigers, leopards, elephants and rare dholes (wild dogs) around the Kabini reservoir in Nagarhole.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "safari",
+      "forest",
+      "adventure",
+      "scenic"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 20000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.987,
+      "lng": 76.355
+    },
+    "rating": 4.8,
+    "reviewCount": 13440,
+    "budget": 20000,
+    "instagram_spot": "Kabini Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Kabini Wildlife Reserve. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Gokarna Beach Town",
+    "destination": "Gokarna",
+    "description": "Pristine beaches and Hindu pilgrimage site. Om Beach shaped like the Om symbol. Relaxed vibe compared to Goa.",
+    "tags": [
+      "beach",
+      "spiritual",
+      "relax",
+      "scenic",
+      "nature",
+      "pilgrimage"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 14.5479,
+      "lng": 74.3188
+    },
+    "rating": 4.8,
+    "reviewCount": 11248,
+    "budget": 8000,
+    "instagram_spot": "Gokarna Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Gokarna Beach Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "North Goa Beaches",
+    "destination": "North",
+    "description": "Vibrant beaches from Calangute to Anjuna. Water sports, beach shacks, nightlife, Portuguese forts and flea markets.",
+    "tags": [
+      "beach",
+      "party",
+      "adventure",
+      "culture",
+      "water sports",
+      "nightlife"
+    ],
+    "popularity": 92,
+    "avgCostPerPerson": 15000,
+    "durationDays": 3,
+    "region": "Goa",
+    "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e4f2?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 15.5491,
+      "lng": 73.7584
+    },
+    "rating": 4.9,
+    "reviewCount": 20608,
+    "budget": 15000,
+    "instagram_spot": "North Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring North Goa Beaches. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Dudhsagar Waterfalls",
+    "destination": "Dudhsagar",
+    "description": "One of India's tallest waterfalls at 310m. Spectacular four-tiered waterfall deep in Bhagwan Mahavir Wildlife Sanctuary.",
+    "tags": [
+      "nature",
+      "waterfall",
+      "adventure",
+      "scenic",
+      "trek",
+      "wildlife"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 5000,
+    "durationDays": 3,
+    "region": "Goa",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 15.3144,
+      "lng": 74.3148
+    },
+    "rating": 4.8,
+    "reviewCount": 10000,
+    "budget": 5000,
+    "instagram_spot": "Dudhsagar Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Dudhsagar Waterfalls. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Mumbai City Experience",
+    "destination": "Mumbai",
+    "description": "India's financial capital and entertainment hub. Gateway of India, Marine Drive, Bollywood tours, street food and colonial architecture.",
+    "tags": [
+      "culture",
+      "heritage",
+      "food",
+      "urban",
+      "nightlife",
+      "colonial",
+      "architecture"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "rating": 4.9,
+    "reviewCount": 14256,
+    "budget": 12000,
+    "instagram_spot": "Mumbai Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Mumbai left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Mumbai City Experience. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Ajanta Ellora Caves",
+    "destination": "Ajanta",
+    "description": "UNESCO-listed rock-cut temples. Ajanta's Buddhist cave paintings (2nd century BC). Ellora's Hindu, Buddhist and Jain temples.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "architecture",
+      "caves",
+      "art"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 20.5518,
+      "lng": 75.7005
+    },
+    "rating": 4.8,
+    "reviewCount": 15876,
+    "budget": 8000,
+    "instagram_spot": "Ajanta Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Ajanta left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Ajanta Ellora Caves. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Lonavala Khandala Ghats",
+    "destination": "Lonavala",
+    "description": "Popular hill station in Western Ghats. Bhushi Dam, Tiger's Leap, Karla and Bhaja caves. Perfect weekend getaway from Mumbai/Pune.",
+    "tags": [
+      "hill",
+      "nature",
+      "scenic",
+      "waterfall",
+      "weekend",
+      "relax"
+    ],
+    "popularity": 78,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 18.7481,
+      "lng": 73.4072
+    },
+    "rating": 4.8,
+    "reviewCount": 18174,
+    "budget": 8000,
+    "instagram_spot": "Lonavala Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Exploring Lonavala was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Lonavala Khandala Ghats. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Mahabaleshwar Hill Station",
+    "destination": "Mahabaleshwar",
+    "description": "Strawberry capital of India. Wilson Point sunrise, Venna Lake boating, Mapro Garden and Pratapgarh fort nearby.",
+    "tags": [
+      "hill",
+      "nature",
+      "scenic",
+      "relax",
+      "strawberry",
+      "lake",
+      "fort"
+    ],
+    "popularity": 78,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 17.9243,
+      "lng": 73.6578
+    },
+    "rating": 4.8,
+    "reviewCount": 9672,
+    "budget": 10000,
+    "instagram_spot": "Mahabaleshwar Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Mahabaleshwar left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Mahabaleshwar Hill Station. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Aurangabad Historic City",
+    "destination": "Aurangabad",
+    "description": "City of Gates and gateway to Ajanta-Ellora. Bibi Ka Maqbara (mini Taj Mahal), Daulatabad Fort and Panchakki.",
+    "tags": [
+      "heritage",
+      "history",
+      "culture",
+      "architecture",
+      "fort",
+      "mughal"
+    ],
+    "popularity": 74,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.8762,
+      "lng": 75.3433
+    },
+    "rating": 4.8,
+    "reviewCount": 12062,
+    "budget": 7000,
+    "instagram_spot": "Aurangabad Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Aurangabad left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Aurangabad Historic City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Ooty Nilgiri Hills",
+    "destination": "Ooty",
+    "description": "Queen of Hill Stations in Nilgiri range. Toy train, botanical garden, Doddabetta peak and tea estates stretching to the horizon.",
+    "tags": [
+      "hill",
+      "scenic",
+      "nature",
+      "tea",
+      "colonial",
+      "relax",
+      "mountain"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.4102,
+      "lng": 76.695
+    },
+    "rating": 4.8,
+    "reviewCount": 14280,
+    "budget": 10000,
+    "instagram_spot": "Ooty Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Ooty made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Ooty Nilgiri Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Kodaikanal Princess of Hills",
+    "destination": "Kodaikanal",
+    "description": "Star-shaped Kodai Lake, Bryant Park, Pillar Rocks, Silver Cascade waterfall and dense shola forests.",
+    "tags": [
+      "hill",
+      "nature",
+      "scenic",
+      "lake",
+      "relax",
+      "waterfall",
+      "forest"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 10.2381,
+      "lng": 77.4892
+    },
+    "rating": 4.8,
+    "reviewCount": 19920,
+    "budget": 10000,
+    "instagram_spot": "Kodaikanal Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Exploring Kodaikanal was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Kodaikanal Princess of Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Madurai Meenakshi Temple",
+    "destination": "Madurai",
+    "description": "Spectacular Dravidian architecture with 14 soaring gopurams adorned with thousands of colorful sculptures. 2500-year-old living temple.",
+    "tags": [
+      "spiritual",
+      "temple",
+      "heritage",
+      "culture",
+      "history",
+      "architecture",
+      "pilgrimage"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1600100397608-f010f44e12c4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 9.9195,
+      "lng": 78.1193
+    },
+    "rating": 4.9,
+    "reviewCount": 18920,
+    "budget": 6000,
+    "instagram_spot": "Madurai Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "The historical architecture of Madurai left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Madurai Meenakshi Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Rameswaram Pilgrimage",
+    "destination": "Rameswaram",
+    "description": "One of the 12 jyotirlingas and Char Dham. Rameshwaram temple, Dhanushkodi ghost town and Pamban Bridge.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "heritage",
+      "culture",
+      "temple",
+      "coastal"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 9.2876,
+      "lng": 79.3129
+    },
+    "rating": 4.8,
+    "reviewCount": 15908,
+    "budget": 7000,
+    "instagram_spot": "Rameswaram Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Rameswaram left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Rameswaram Pilgrimage. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Mahabalipuram Shore Temple",
+    "destination": "Mahabalipuram",
+    "description": "UNESCO-listed ancient port city with rock-cut temples and cave shrines. Shore Temple overlooking the Bay of Bengal.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "beach",
+      "architecture",
+      "art"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 12.6269,
+      "lng": 80.1927
+    },
+    "rating": 4.8,
+    "reviewCount": 14972,
+    "budget": 6000,
+    "instagram_spot": "Mahabalipuram Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Mahabalipuram left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Mahabalipuram Shore Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Pondicherry French Quarter",
+    "destination": "Pondicherry",
+    "description": "French colonial architecture meets Tamil culture. Yellow-painted boulevards, ashrams of Sri Aurobindo, promenade beach and French cuisine.",
+    "tags": [
+      "culture",
+      "heritage",
+      "beach",
+      "colonial",
+      "relax",
+      "spiritual",
+      "food"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.9416,
+      "lng": 79.8083
+    },
+    "rating": 4.8,
+    "reviewCount": 17040,
+    "budget": 10000,
+    "instagram_spot": "Pondicherry Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Pondicherry left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Pondicherry French Quarter. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Agra Taj Mahal",
+    "destination": "Agra",
+    "description": "UNESCO-listed marble masterpiece built by Shah Jahan. Agra Fort, Fatehpur Sikri and the must-see Taj at sunrise.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "architecture",
+      "mughal",
+      "iconic"
+    ],
+    "popularity": 96,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Uttar Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.1751,
+      "lng": 78.0421
+    },
+    "rating": 4.9,
+    "reviewCount": 16512,
+    "budget": 8000,
+    "instagram_spot": "Agra Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Agra left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Agra Taj Mahal. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Varanasi Spiritual City",
+    "destination": "Varanasi",
+    "description": "World's oldest living city on the Ganges. 84 ghats, evening Ganga Aarti, narrow lanes, silk weaving and death and rebirth rituals.",
+    "tags": [
+      "spiritual",
+      "culture",
+      "heritage",
+      "pilgrimage",
+      "ritual",
+      "history"
+    ],
+    "popularity": 90,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Uttar Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 25.3176,
+      "lng": 82.9739
+    },
+    "rating": 4.9,
+    "reviewCount": 17280,
+    "budget": 7000,
+    "instagram_spot": "Varanasi Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "The historical architecture of Varanasi left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Varanasi Spiritual City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Lucknow Nawabi City",
+    "destination": "Lucknow",
+    "description": "City of Nawabs with Imambara, Rumi Darwaza, Hazratganj and world-famous Awadhi cuisine including biryani and kebabs.",
+    "tags": [
+      "culture",
+      "heritage",
+      "food",
+      "history",
+      "architecture",
+      "mughal"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Uttar Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.8467,
+      "lng": 80.9462
+    },
+    "rating": 4.8,
+    "reviewCount": 12616,
+    "budget": 7000,
+    "instagram_spot": "Lucknow Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Lucknow left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Lucknow Nawabi City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Vrindavan Mathura",
+    "destination": "Vrindavan",
+    "description": "Krishna's birthplace and playground. 5000+ temples, Holi festival colors, Prem Mandir and Banke Bihari temple.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "culture",
+      "temple",
+      "heritage",
+      "festival"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 5500,
+    "durationDays": 3,
+    "region": "Uttar Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.553,
+      "lng": 77.6946
+    },
+    "rating": 4.8,
+    "reviewCount": 12956,
+    "budget": 5500,
+    "instagram_spot": "Vrindavan Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Vrindavan left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Vrindavan Mathura. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Leh Ladakh Road Trip",
+    "destination": "Leh",
+    "description": "Epic high-altitude road trip through barren moonscapes. Pangong Lake, Nubra Valley, Hemis Monastery and magnetic hill.",
+    "tags": [
+      "adventure",
+      "mountain",
+      "trek",
+      "scenic",
+      "motorcycle",
+      "remote",
+      "monastery"
+    ],
+    "popularity": 93,
+    "avgCostPerPerson": 25000,
+    "durationDays": 3,
+    "region": "Ladakh",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 34.1526,
+      "lng": 77.5771
+    },
+    "rating": 4.9,
+    "reviewCount": 12369,
+    "budget": 25000,
+    "instagram_spot": "Leh Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Leh made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Leh Ladakh Road Trip. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Pangong Lake",
+    "destination": "Pangong",
+    "description": "Stunning high-altitude lake at 4,350m spanning India and China. Iconic blue water changing colors throughout the day.",
+    "tags": [
+      "scenic",
+      "adventure",
+      "mountain",
+      "nature",
+      "lake",
+      "photography"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 20000,
+    "durationDays": 3,
+    "region": "Ladakh",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 33.7667,
+      "lng": 78.6517
+    },
+    "rating": 4.9,
+    "reviewCount": 17336,
+    "budget": 20000,
+    "instagram_spot": "Pangong Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Pangong made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Pangong Lake. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Nubra Valley Oasis",
+    "destination": "Nubra",
+    "description": "High-altitude desert valley with Bactrian camels, sand dunes and Diskit Monastery. Reachable via Khardung La pass.",
+    "tags": [
+      "adventure",
+      "desert",
+      "scenic",
+      "monastery",
+      "remote",
+      "mountain",
+      "camel"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 22000,
+    "durationDays": 3,
+    "region": "Ladakh",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 34.65,
+      "lng": 77.55
+    },
+    "rating": 4.8,
+    "reviewCount": 17548,
+    "budget": 22000,
+    "instagram_spot": "Nubra Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Nubra made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Nubra Valley Oasis. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Darjeeling Tea Town",
+    "destination": "Darjeeling",
+    "description": "Queen of Hills in the Eastern Himalayas. Sunrise over Kanchenjunga from Tiger Hill, toy train, Himalayan zoo and tea gardens.",
+    "tags": [
+      "hill",
+      "scenic",
+      "nature",
+      "tea",
+      "mountain",
+      "unesco",
+      "train"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "West Bengal",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.036,
+      "lng": 88.2627
+    },
+    "rating": 4.8,
+    "reviewCount": 17136,
+    "budget": 11000,
+    "instagram_spot": "Darjeeling Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Darjeeling made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Darjeeling Tea Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Sundarbans Mangroves",
+    "destination": "Sundarbans",
+    "description": "UNESCO-listed mangrove delta — world's largest. Royal Bengal Tiger habitat with boat safaris through winding waterways.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "unesco",
+      "adventure",
+      "tiger",
+      "mangrove",
+      "boat"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "West Bengal",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 21.9497,
+      "lng": 88.9468
+    },
+    "rating": 4.8,
+    "reviewCount": 19000,
+    "budget": 12000,
+    "instagram_spot": "Sundarbans Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Sundarbans Mangroves. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Kalimpong Orchid Town",
+    "destination": "Kalimpong",
+    "description": "Quiet town known for orchid nurseries, stunning Kanchenjunga views and Tibetan Buddhist monasteries.",
+    "tags": [
+      "hill",
+      "nature",
+      "peaceful",
+      "scenic",
+      "monastery",
+      "flower"
+    ],
+    "popularity": 68,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "West Bengal",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.066,
+      "lng": 88.4659
+    },
+    "rating": 4.7,
+    "reviewCount": 9248,
+    "budget": 9000,
+    "instagram_spot": "Kalimpong Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Exploring Kalimpong was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Kalimpong Orchid Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Gangtok Sikkim Capital",
+    "destination": "Gangtok",
+    "description": "Cheerful mountain capital with views of Kanchenjunga. Rumtek Monastery, MG Marg, local organic food and ropeway.",
+    "tags": [
+      "hill",
+      "scenic",
+      "culture",
+      "monastery",
+      "mountain",
+      "adventure"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Sikkim",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.3314,
+      "lng": 88.6138
+    },
+    "rating": 4.8,
+    "reviewCount": 19440,
+    "budget": 12000,
+    "instagram_spot": "Gangtok Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Gangtok made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Gangtok Sikkim Capital. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Pelling Kanchenjunga View",
+    "destination": "Pelling",
+    "description": "Front-row seat to Kanchenjunga. Pemayangtse Monastery, Rabdentse ruins and Khangchendzonga National Park.",
+    "tags": [
+      "scenic",
+      "mountain",
+      "monastery",
+      "nature",
+      "trek",
+      "peaceful"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "Sikkim",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.3014,
+      "lng": 88.1176
+    },
+    "rating": 4.8,
+    "reviewCount": 12240,
+    "budget": 11000,
+    "instagram_spot": "Pelling Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Pelling made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Pelling Kanchenjunga View. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Shillong Scotland of East",
+    "destination": "Shillong",
+    "description": "Capital of Meghalaya called Scotland of the East. Living root bridges, cleanest village Mawlynnong, Elephant Falls and Umiam Lake.",
+    "tags": [
+      "nature",
+      "scenic",
+      "hill",
+      "culture",
+      "waterfall",
+      "adventure",
+      "peaceful"
+    ],
+    "popularity": 78,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "Meghalaya",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 25.5788,
+      "lng": 91.8933
+    },
+    "rating": 4.8,
+    "reviewCount": 16848,
+    "budget": 11000,
+    "instagram_spot": "Shillong Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Exploring Shillong was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Shillong Scotland of East. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Cherrapunji Wettest Place",
+    "destination": "Cherrapunji",
+    "description": "One of the wettest places on Earth. Nohkalikai Falls (India's tallest), living root bridges, Mawsmai cave and Mawkdok Dympep.",
+    "tags": [
+      "nature",
+      "waterfall",
+      "adventure",
+      "scenic",
+      "trek",
+      "cave",
+      "rain"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Meghalaya",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 25.2843,
+      "lng": 91.7331
+    },
+    "rating": 4.8,
+    "reviewCount": 19152,
+    "budget": 9000,
+    "instagram_spot": "Cherrapunji Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Exploring Cherrapunji was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Cherrapunji Wettest Place. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "Kaziranga National Park",
+    "destination": "Kaziranga",
+    "description": "UNESCO-listed park home to world's largest population of Indian one-horned rhinos. Elephant and jeep safaris.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "unesco",
+      "safari",
+      "rhino",
+      "adventure",
+      "elephant"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 14000,
+    "durationDays": 3,
+    "region": "Assam",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.5775,
+      "lng": 93.171
+    },
+    "rating": 4.8,
+    "reviewCount": 10742,
+    "budget": 14000,
+    "instagram_spot": "Kaziranga Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Kaziranga National Park. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "Majuli River Island",
+    "destination": "Majuli",
+    "description": "World's largest river island on Brahmaputra. Vaishnavite monasteries (satras), Mishing tribal culture and migratory birds.",
+    "tags": [
+      "culture",
+      "nature",
+      "heritage",
+      "tribal",
+      "spiritual",
+      "peaceful",
+      "island"
+    ],
+    "popularity": 65,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Assam",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 26.95,
+      "lng": 94.1667
+    },
+    "rating": 4.7,
+    "reviewCount": 11700,
+    "budget": 8000,
+    "instagram_spot": "Majuli Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Majuli left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Majuli River Island. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "name": "Ziro Valley Arunachal",
+    "destination": "Ziro",
+    "description": "Lush green valley of the Apatani tribe. UNESCO tentative list. Ziro Music Festival, pine forests and paddy fields.",
+    "tags": [
+      "culture",
+      "nature",
+      "tribal",
+      "scenic",
+      "peaceful",
+      "festival",
+      "trek"
+    ],
+    "popularity": 65,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Arunachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.543,
+      "lng": 93.829
+    },
+    "rating": 4.7,
+    "reviewCount": 12285,
+    "budget": 12000,
+    "instagram_spot": "Ziro Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Exploring Ziro was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Ziro Valley Arunachal. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "name": "Tawang Monastery",
+    "destination": "Tawang",
+    "description": "Largest monastery in India at 10,000 ft altitude. Tawang War Memorial, Sela Pass and pristine mountain lakes.",
+    "tags": [
+      "spiritual",
+      "monastery",
+      "mountain",
+      "scenic",
+      "adventure",
+      "heritage"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 15000,
+    "durationDays": 3,
+    "region": "Arunachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.5862,
+      "lng": 91.8594
+    },
+    "rating": 4.8,
+    "reviewCount": 13320,
+    "budget": 15000,
+    "instagram_spot": "Tawang Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Tawang left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Tawang Monastery. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "name": "Puri Jagannath Temple",
+    "destination": "Puri",
+    "description": "One of the four holy Dhams. 12th-century temple, Rath Yatra festival and Golden Beach. Puri's Sea Beach is a perfect combo.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "heritage",
+      "beach",
+      "culture",
+      "festival",
+      "temple"
+    ],
+    "popularity": 86,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Odisha",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.8135,
+      "lng": 85.8312
+    },
+    "rating": 4.9,
+    "reviewCount": 19264,
+    "budget": 7000,
+    "instagram_spot": "Puri Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Puri left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Puri Jagannath Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "name": "Konark Sun Temple",
+    "destination": "Konark",
+    "description": "UNESCO-listed 13th-century chariot-shaped temple dedicated to the Sun God. Erotic sculptures and architectural marvel.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "architecture",
+      "temple"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Odisha",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.8876,
+      "lng": 86.0945
+    },
+    "rating": 4.8,
+    "reviewCount": 11760,
+    "budget": 6000,
+    "instagram_spot": "Konark Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Konark left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Konark Sun Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "name": "Chilika Lake Flamingo",
+    "destination": "Chilika",
+    "description": "Asia's largest coastal lagoon. Migratory birds including flamingos, Irrawaddy dolphins and picturesque islands.",
+    "tags": [
+      "nature",
+      "wildlife",
+      "bird watching",
+      "scenic",
+      "lake",
+      "peaceful"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Odisha",
+    "image": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.7,
+      "lng": 85.3167
+    },
+    "rating": 4.8,
+    "reviewCount": 17712,
+    "budget": 7000,
+    "instagram_spot": "Chilika Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Chilika Lake Flamingo. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "name": "Khajuraho Temples",
+    "destination": "Khajuraho",
+    "description": "UNESCO-listed medieval temples famous for erotic sculptures and exquisite Chandela architecture. Sound and light show.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "architecture",
+      "temple",
+      "art"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Madhya Pradesh",
+    "image": "https://images.unsplash.com/photo-1600100397608-f010f44e12c4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 24.8318,
+      "lng": 79.9199
+    },
+    "rating": 4.8,
+    "reviewCount": 14760,
+    "budget": 7000,
+    "instagram_spot": "Khajuraho Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "The historical architecture of Khajuraho left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Khajuraho Temples. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "name": "Bandhavgarh Tiger Reserve",
+    "destination": "Bandhavgarh",
+    "description": "Highest tiger density in India. White tiger origin. Ancient fort on a hill with cave paintings and Hindu temples.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "safari",
+      "tiger",
+      "adventure",
+      "heritage"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 18000,
+    "durationDays": 3,
+    "region": "Madhya Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 23.7148,
+      "lng": 81.0338
+    },
+    "rating": 4.8,
+    "reviewCount": 20582,
+    "budget": 18000,
+    "instagram_spot": "Bandhavgarh Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Bandhavgarh left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Bandhavgarh Tiger Reserve. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "name": "Orchha Medieval Town",
+    "destination": "Orchha",
+    "description": "Frozen-in-time medieval town on Betwa River. Ram Raja Temple, Jehangir Mahal, cenotaphs and ghats for evening aarti.",
+    "tags": [
+      "heritage",
+      "history",
+      "culture",
+      "temple",
+      "architecture",
+      "scenic",
+      "spiritual"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Madhya Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 25.3519,
+      "lng": 78.642
+    },
+    "rating": 4.8,
+    "reviewCount": 11880,
+    "budget": 7000,
+    "instagram_spot": "Orchha Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Orchha left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Orchha Medieval Town. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "name": "Pachmarhi Hill Station",
+    "destination": "Pachmarhi",
+    "description": "Only hill station in Madhya Pradesh. Bee Falls, Pandava Caves, Dhupgarh (highest peak in MP) and Satpura Tiger Reserve.",
+    "tags": [
+      "hill",
+      "nature",
+      "trek",
+      "adventure",
+      "waterfall",
+      "wildlife",
+      "scenic"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Madhya Pradesh",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 22.4674,
+      "lng": 78.4337
+    },
+    "rating": 4.8,
+    "reviewCount": 8856,
+    "budget": 9000,
+    "instagram_spot": "Pachmarhi Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Pachmarhi Hill Station. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "name": "Rann of Kutch",
+    "destination": "Rann",
+    "description": "World's largest salt desert — 7,500 sq km of white salt. Rann Utsav festival, folk music, handicrafts and flamingos.",
+    "tags": [
+      "nature",
+      "scenic",
+      "culture",
+      "festival",
+      "desert",
+      "unique",
+      "photography"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Gujarat",
+    "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 23.7337,
+      "lng": 69.8597
+    },
+    "rating": 4.8,
+    "reviewCount": 10164,
+    "budget": 10000,
+    "instagram_spot": "Rann Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Exploring Rann was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Rann of Kutch. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "name": "Gir National Park",
+    "destination": "Gir",
+    "description": "Only home of Asiatic lions in the world. Guaranteed lion sightings in this protected national park.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "safari",
+      "lion",
+      "adventure",
+      "unique"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Gujarat",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 21.124,
+      "lng": 70.8216
+    },
+    "rating": 4.8,
+    "reviewCount": 16640,
+    "budget": 12000,
+    "instagram_spot": "Gir Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Gir National Park. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 76,
+    "name": "Dwarka Holy City",
+    "destination": "Dwarka",
+    "description": "One of the seven sacred Hindu cities and four Dhams. Dwarkadhish temple, Bet Dwarka island and Rukmini Devi temple.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "heritage",
+      "culture",
+      "temple",
+      "coastal"
+    ],
+    "popularity": 78,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Gujarat",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 22.2394,
+      "lng": 68.9678
+    },
+    "rating": 4.8,
+    "reviewCount": 15990,
+    "budget": 7000,
+    "instagram_spot": "Dwarka Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Dwarka left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Dwarka Holy City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 77,
+    "name": "Diu Portuguese Island",
+    "destination": "Diu",
+    "description": "Tiny former Portuguese territory with pristine beaches, colonial fort, baroque churches and laid-back atmosphere.",
+    "tags": [
+      "beach",
+      "heritage",
+      "colonial",
+      "relax",
+      "scenic",
+      "culture",
+      "island"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Daman and Diu",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 20.7144,
+      "lng": 70.9874
+    },
+    "rating": 4.8,
+    "reviewCount": 13968,
+    "budget": 8000,
+    "instagram_spot": "Diu Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Diu left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Diu Portuguese Island. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 78,
+    "name": "Amritsar Golden Temple",
+    "destination": "Amritsar",
+    "description": "Holiest shrine of Sikhism — Harmandir Sahib. Free langar (community kitchen) serving 100,000 daily. Wagah border ceremony.",
+    "tags": [
+      "spiritual",
+      "culture",
+      "heritage",
+      "pilgrimage",
+      "temple",
+      "community"
+    ],
+    "popularity": 94,
+    "avgCostPerPerson": 5000,
+    "durationDays": 3,
+    "region": "Punjab",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 31.62,
+      "lng": 74.8765
+    },
+    "rating": 4.9,
+    "reviewCount": 17108,
+    "budget": 5000,
+    "instagram_spot": "Amritsar Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Amritsar left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Amritsar Golden Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 79,
+    "name": "Tirupati Balaji Temple",
+    "destination": "Tirupati",
+    "description": "World's most visited pilgrimage site. Lord Venkateswara temple receives 60,000-100,000 devotees daily.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "temple",
+      "heritage",
+      "culture"
+    ],
+    "popularity": 92,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Andhra Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 13.6834,
+      "lng": 79.3462
+    },
+    "rating": 4.9,
+    "reviewCount": 11592,
+    "budget": 6000,
+    "instagram_spot": "Tirupati Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Tirupati left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Tirupati Balaji Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Araku Valley Coffee Hills",
+    "destination": "Araku",
+    "description": "Hidden gem in Eastern Ghats. Tribal culture, organic coffee, waterfalls and scenic train journey from Visakhapatnam.",
+    "tags": [
+      "nature",
+      "hill",
+      "scenic",
+      "tribal",
+      "culture",
+      "coffee",
+      "train",
+      "adventure"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Andhra Pradesh",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 18.3284,
+      "lng": 82.8804
+    },
+    "rating": 4.8,
+    "reviewCount": 11232,
+    "budget": 9000,
+    "instagram_spot": "Araku Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Exploring Araku was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Araku Valley Coffee Hills. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Visakhapatnam Beach City",
+    "destination": "Visakhapatnam",
+    "description": "City of Destiny with Rushikonda Beach, Submarine Museum, Dolphin's Nose viewpoint and Araku Valley nearby.",
+    "tags": [
+      "beach",
+      "nature",
+      "culture",
+      "scenic",
+      "urban",
+      "adventure"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Andhra Pradesh",
+    "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e4f2?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 17.6868,
+      "lng": 83.2185
+    },
+    "rating": 4.8,
+    "reviewCount": 15276,
+    "budget": 9000,
+    "instagram_spot": "Visakhapatnam Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Visakhapatnam Beach City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "Hyderabad Heritage City",
+    "destination": "Hyderabad",
+    "description": "City of Nizams — Charminar, Golconda Fort, Qutb Shahi tombs and world-famous Hyderabadi biryani.",
+    "tags": [
+      "heritage",
+      "culture",
+      "food",
+      "history",
+      "architecture",
+      "mughal",
+      "urban"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 10000,
+    "durationDays": 3,
+    "region": "Telangana",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 17.385,
+      "lng": 78.4867
+    },
+    "rating": 4.8,
+    "reviewCount": 17724,
+    "budget": 10000,
+    "instagram_spot": "Hyderabad Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Hyderabad left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Hyderabad Heritage City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Havelock Island Radhanagar",
+    "destination": "Havelock",
+    "description": "Asia's best beach (Radhanagar Beach). Pristine coral reefs, scuba diving, snorkeling and dense tropical forests.",
+    "tags": [
+      "beach",
+      "adventure",
+      "nature",
+      "diving",
+      "scenic",
+      "island",
+      "coral"
+    ],
+    "popularity": 88,
+    "avgCostPerPerson": 22000,
+    "durationDays": 3,
+    "region": "Andaman",
+    "image": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.981,
+      "lng": 92.9937
+    },
+    "rating": 4.9,
+    "reviewCount": 17424,
+    "budget": 22000,
+    "instagram_spot": "Havelock Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Havelock Island Radhanagar. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 84,
+    "name": "Cellular Jail Port Blair",
+    "destination": "Cellular",
+    "description": "Colonial prison where freedom fighters were imprisoned. Sound and light show narrating India's independence struggle.",
+    "tags": [
+      "heritage",
+      "history",
+      "culture",
+      "colonial",
+      "pilgrimage"
+    ],
+    "popularity": 78,
+    "avgCostPerPerson": 18000,
+    "durationDays": 3,
+    "region": "Andaman",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.6792,
+      "lng": 92.747
+    },
+    "rating": 4.8,
+    "reviewCount": 14040,
+    "budget": 18000,
+    "instagram_spot": "Cellular Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Cellular left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Cellular Jail Port Blair. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 85,
+    "name": "Neil Island Coral Reef",
+    "destination": "Neil",
+    "description": "Intimate island with Bharatpur Beach, natural rock formation Howrah Bridge, bicycling and pristine coral reefs.",
+    "tags": [
+      "beach",
+      "nature",
+      "diving",
+      "peaceful",
+      "coral",
+      "scenic",
+      "island"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 20000,
+    "durationDays": 3,
+    "region": "Andaman",
+    "image": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.8347,
+      "lng": 93.0459
+    },
+    "rating": 4.8,
+    "reviewCount": 13984,
+    "budget": 20000,
+    "instagram_spot": "Neil Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Neil Island Coral Reef. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "name": "Bikaner Camel Country",
+    "destination": "Bikaner",
+    "description": "Desert city with magnificent Junagarh Fort, camel breeding farm and famous Bikaneri bhujia snacks.",
+    "tags": [
+      "heritage",
+      "desert",
+      "culture",
+      "fort",
+      "camel",
+      "food"
+    ],
+    "popularity": 70,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 28.0229,
+      "lng": 73.3119
+    },
+    "rating": 4.8,
+    "reviewCount": 14840,
+    "budget": 7000,
+    "instagram_spot": "Bikaner Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Bikaner left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Bikaner Camel Country. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "name": "Alwar Sariska Tiger Reserve",
+    "destination": "Alwar",
+    "description": "Rajasthan's first tiger reserve with Siliserh Lake Palace, ancient Bhangarh Fort (India's most haunted) nearby.",
+    "tags": [
+      "wildlife",
+      "heritage",
+      "nature",
+      "safari",
+      "tiger",
+      "adventure",
+      "fort"
+    ],
+    "popularity": 68,
+    "avgCostPerPerson": 12000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.553,
+      "lng": 76.6346
+    },
+    "rating": 4.7,
+    "reviewCount": 14416,
+    "budget": 12000,
+    "instagram_spot": "Alwar Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Alwar left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Alwar Sariska Tiger Reserve. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "name": "Lansdowne Quiet Hill Station",
+    "destination": "Lansdowne",
+    "description": "Least commercialized hill station in Uttarakhand. Pine and oak forests, Bhullatal Lake and peaceful atmosphere.",
+    "tags": [
+      "hill",
+      "nature",
+      "peaceful",
+      "scenic",
+      "relax",
+      "forest"
+    ],
+    "popularity": 60,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 29.8378,
+      "lng": 78.6865
+    },
+    "rating": 4.7,
+    "reviewCount": 9540,
+    "budget": 7000,
+    "instagram_spot": "Lansdowne Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "Exploring Lansdowne was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Lansdowne Quiet Hill Station. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "name": "Chopta Tungnath Trek",
+    "destination": "Chopta",
+    "description": "Highest Shiva temple in the world at 3,680m. Called Mini Switzerland of Uttarakhand. Chandrashila summit views.",
+    "tags": [
+      "trek",
+      "spiritual",
+      "nature",
+      "mountain",
+      "scenic",
+      "peaceful",
+      "temple"
+    ],
+    "popularity": 70,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.4852,
+      "lng": 79.2214
+    },
+    "rating": 4.8,
+    "reviewCount": 10570,
+    "budget": 9000,
+    "instagram_spot": "Chopta Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Chopta made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Chopta Tungnath Trek. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "Agatti Island Lakshadweep",
+    "destination": "Agatti",
+    "description": "Pristine coral atoll with crystal blue lagoons, pristine white sand and world-class snorkeling and scuba diving.",
+    "tags": [
+      "beach",
+      "nature",
+      "diving",
+      "island",
+      "coral",
+      "scenic",
+      "peaceful",
+      "unique"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 30000,
+    "durationDays": 3,
+    "region": "Lakshadweep",
+    "image": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 10.8495,
+      "lng": 72.1951
+    },
+    "rating": 4.8,
+    "reviewCount": 15480,
+    "budget": 30000,
+    "instagram_spot": "Agatti Golden Hour Cliff & Shoreline",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Crystal clear waters, tranquil sea breeze and mouthwatering coastal food. Sunset here was completely serene and photogenic.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Agatti Island Lakshadweep. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "name": "Shirdi Sai Baba Temple",
+    "destination": "Shirdi",
+    "description": "Main temple of Shirdi with strong spiritual significance and peaceful atmosphere. Receives millions of devotees annually.",
+    "tags": [
+      "spiritual",
+      "temple",
+      "culture",
+      "pilgrimage",
+      "peaceful"
+    ],
+    "popularity": 95,
+    "avgCostPerPerson": 2000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 19.7657,
+      "lng": 74.4777
+    },
+    "rating": 4.9,
+    "reviewCount": 12065,
+    "budget": 2000,
+    "instagram_spot": "Shirdi Evening Maha Aarti Riverfront",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The spiritual energy and divine resonance at Shirdi is profound. Attending the evening ceremony was one of the most moving moments of my life.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Shirdi Sai Baba Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "name": "Nashik Grape City",
+    "destination": "Nashik",
+    "description": "Wine capital of India. Trimbakeshwar Shiva temple, Panchavati Ramkund, vineyards and Kumbh Mela every 12 years.",
+    "tags": [
+      "spiritual",
+      "culture",
+      "food",
+      "heritage",
+      "wine",
+      "pilgrimage",
+      "temple"
+    ],
+    "popularity": 74,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Maharashtra",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 20.0059,
+      "lng": 73.7898
+    },
+    "rating": 4.8,
+    "reviewCount": 19166,
+    "budget": 7000,
+    "instagram_spot": "Nashik Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Nashik left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Nashik Grape City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 93,
+    "name": "Badrinath Temple",
+    "destination": "Badrinath",
+    "description": "One of the four Dhams in Uttarakhand. Vishnuprayag and Mana Village — India's last village before Tibet border.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "mountain",
+      "trek",
+      "temple",
+      "heritage"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 11000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 30.7433,
+      "lng": 79.4938
+    },
+    "rating": 4.8,
+    "reviewCount": 18480,
+    "budget": 11000,
+    "instagram_spot": "Badrinath Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Badrinath left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Badrinath Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 94,
+    "name": "Chand Baori Stepwell Abhaneri",
+    "destination": "Chand",
+    "description": "One of the world's deepest and most beautiful stepwells — 3500 steps across 13 floors. 9th century masterpiece near Jaipur.",
+    "tags": [
+      "heritage",
+      "architecture",
+      "history",
+      "culture",
+      "art",
+      "unique"
+    ],
+    "popularity": 72,
+    "avgCostPerPerson": 5000,
+    "durationDays": 3,
+    "region": "Rajasthan",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 27.0043,
+      "lng": 76.6029
+    },
+    "rating": 4.8,
+    "reviewCount": 13464,
+    "budget": 5000,
+    "instagram_spot": "Chand Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "The historical architecture of Chand left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Chand Baori Stepwell Abhaneri. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 95,
+    "name": "Somnath Jyotirlinga",
+    "destination": "Somnath",
+    "description": "First of the 12 jyotirlingas — rebuilt 7 times after destruction. Set on the Arabian Sea coast with evening aarti.",
+    "tags": [
+      "spiritual",
+      "pilgrimage",
+      "heritage",
+      "temple",
+      "coastal",
+      "culture"
+    ],
+    "popularity": 80,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Gujarat",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 20.888,
+      "lng": 70.4013
+    },
+    "rating": 4.8,
+    "reviewCount": 11680,
+    "budget": 6000,
+    "instagram_spot": "Somnath Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "The historical architecture of Somnath left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Somnath Jyotirlinga. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 96,
+    "name": "Jim Corbett National Park",
+    "destination": "Jim",
+    "description": "India's oldest national park and home to Bengal tigers. Night stays in forest lodges, jeep and elephant safaris.",
+    "tags": [
+      "wildlife",
+      "nature",
+      "safari",
+      "tiger",
+      "adventure",
+      "forest"
+    ],
+    "popularity": 84,
+    "avgCostPerPerson": 16000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 29.53,
+      "lng": 78.7747
+    },
+    "rating": 4.8,
+    "reviewCount": 12684,
+    "budget": 16000,
+    "instagram_spot": "Jim Morning Deep Canopy Safari Trail",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "Incredible biodiversity! Our naturalist guide was top notch and we spotted majestic wildlife in their natural habitat. Truly thrilling.",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Jim Corbett National Park. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 97,
+    "name": "Jog Falls Karnataka",
+    "destination": "Jog",
+    "description": "India's second highest waterfall at 253m. The Sharavathi River takes a spectacular plunge creating four falls.",
+    "tags": [
+      "nature",
+      "waterfall",
+      "scenic",
+      "adventure",
+      "photography"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 6000,
+    "durationDays": 3,
+    "region": "Karnataka",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 14.2283,
+      "lng": 74.7883
+    },
+    "rating": 4.8,
+    "reviewCount": 19304,
+    "budget": 6000,
+    "instagram_spot": "Jog Iconic Cultural Promenade",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "Exploring Jog was the highlight of our journey. Rich traditions, friendly locals and vibrant street food everywhere.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Jog Falls Karnataka. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 98,
+    "name": "Lepakshi Hanging Pillar Temple",
+    "destination": "Lepakshi",
+    "description": "16th century Vijayanagara temple with a pillar that appears to hang without touching the ground. Nandi monolith nearby.",
+    "tags": [
+      "heritage",
+      "history",
+      "architecture",
+      "mystery",
+      "culture",
+      "temple"
+    ],
+    "popularity": 65,
+    "avgCostPerPerson": 5000,
+    "durationDays": 3,
+    "region": "Andhra Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 13.8064,
+      "lng": 77.6075
+    },
+    "rating": 4.7,
+    "reviewCount": 13390,
+    "budget": 5000,
+    "instagram_spot": "Lepakshi Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The historical architecture of Lepakshi left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Lepakshi Hanging Pillar Temple. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "name": "Mcleod Ganj Triund Trek",
+    "destination": "Mcleod",
+    "description": "Popular trek above McLeodganj with stunning Dhauladhar range views. Overnight camping with starry skies.",
+    "tags": [
+      "trek",
+      "adventure",
+      "mountain",
+      "scenic",
+      "camping",
+      "nature"
+    ],
+    "popularity": 76,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Himachal Pradesh",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 32.2496,
+      "lng": 76.3234
+    },
+    "rating": 4.8,
+    "reviewCount": 18164,
+    "budget": 7000,
+    "instagram_spot": "Mcleod Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "August 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Mcleod made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "July 2026",
+        "comment": "Wonderful experience exploring Mcleod Ganj Triund Trek. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "name": "Kausani Himalayan View",
+    "destination": "Kausani",
+    "description": "Called Switzerland of India by Mahatma Gandhi. Stunning panoramic view of Himalayan peaks including Nanda Devi.",
+    "tags": [
+      "hill",
+      "scenic",
+      "nature",
+      "peaceful",
+      "mountain",
+      "photography"
+    ],
+    "popularity": 68,
+    "avgCostPerPerson": 8000,
+    "durationDays": 3,
+    "region": "Uttarakhand",
+    "image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 29.8365,
+      "lng": 79.5942
+    },
+    "rating": 4.7,
+    "reviewCount": 13464,
+    "budget": 8000,
+    "instagram_spot": "Kausani Himalayan Valley Panorama at Sunrise",
+    "reviews": [
+      {
+        "author": "Arjun Reddy",
+        "location": "Hyderabad",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "July 2026",
+        "comment": "Magical misty hills and crisp mountain air. The local hospitality in Kausani made it an unforgettable vacation. Make sure to carry warm layers!",
+        "verified": true
+      },
+      {
+        "author": "Meera Swaminathan",
+        "location": "Chennai",
+        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "November 2026",
+        "comment": "Wonderful experience exploring Kausani Himalayan View. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 101,
+    "name": "Kolkata Heritage City",
+    "destination": "Kolkata",
+    "description": "City of Joy with Victoria Memorial, Howrah Bridge, Durga Puja celebrations, street food and intellectual culture.",
+    "tags": [
+      "heritage",
+      "culture",
+      "history",
+      "food",
+      "colonial",
+      "art",
+      "urban"
+    ],
+    "popularity": 82,
+    "avgCostPerPerson": 9000,
+    "durationDays": 3,
+    "region": "West Bengal",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 22.5726,
+      "lng": 88.3639
+    },
+    "rating": 4.8,
+    "reviewCount": 14268,
+    "budget": 9000,
+    "instagram_spot": "Kolkata Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Aditya Verma",
+        "location": "Delhi",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "November 2026",
+        "comment": "The historical architecture of Kolkata left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Priya Nambiar",
+        "location": "Bengaluru",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+        "rating": 4.8,
+        "date": "October 2026",
+        "comment": "Wonderful experience exploring Kolkata Heritage City. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "name": "Bhimbetka Rock Shelters",
+    "destination": "Bhimbetka",
+    "description": "UNESCO-listed prehistoric rock shelters with cave paintings dating back 30,000 years. Earliest evidence of human habitation.",
+    "tags": [
+      "heritage",
+      "history",
+      "unesco",
+      "culture",
+      "prehistoric",
+      "unique"
+    ],
+    "popularity": 65,
+    "avgCostPerPerson": 5000,
+    "durationDays": 3,
+    "region": "Madhya Pradesh",
+    "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 22.9394,
+      "lng": 77.6132
+    },
+    "rating": 4.7,
+    "reviewCount": 16575,
+    "budget": 5000,
+    "instagram_spot": "Bhimbetka Sunset Viewpoint from Upper Ramparts",
+    "reviews": [
+      {
+        "author": "Rohan Kulkarni",
+        "location": "Pune",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "October 2026",
+        "comment": "The historical architecture of Bhimbetka left us breathless! Go early around 7 AM for the soft morning light and fewer crowds. A true wonder of Indian heritage.",
+        "verified": true
+      },
+      {
+        "author": "Sneha Mukherjee",
+        "location": "Kolkata",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "September 2026",
+        "comment": "Wonderful experience exploring Bhimbetka Rock Shelters. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": 103,
+    "name": "Coimbatore Gateway to Nilgiris",
+    "destination": "Coimbatore",
+    "description": "Gateway to Ooty and Munnar. Marudamalai temple, Dhyanalinga, Isha Yoga Center and textile heritage.",
+    "tags": [
+      "culture",
+      "spiritual",
+      "nature",
+      "urban",
+      "temple",
+      "wellness"
+    ],
+    "popularity": 65,
+    "avgCostPerPerson": 7000,
+    "durationDays": 3,
+    "region": "Tamil Nadu",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&h=600&fit=crop",
+    "coordinates": {
+      "lat": 11.0168,
+      "lng": 76.9558
+    },
+    "rating": 4.7,
+    "reviewCount": 8645,
+    "budget": 7000,
+    "instagram_spot": "Coimbatore Evening Maha Aarti Riverfront",
+    "reviews": [
+      {
+        "author": "Vikramaditya Rathore",
+        "location": "Jaipur",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+        "rating": 5,
+        "date": "September 2026",
+        "comment": "The spiritual energy and divine resonance at Coimbatore is profound. Attending the evening ceremony was one of the most moving moments of my life.",
+        "verified": true
+      },
+      {
+        "author": "Deepika Nair",
+        "location": "Kochi",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
+        "rating": 4.5,
+        "date": "August 2026",
+        "comment": "Wonderful experience exploring Coimbatore Gateway to Nilgiris. Highly recommended for families and couples looking for authentic Indian travel.",
+        "verified": true
+      }
+    ]
+  }
+]

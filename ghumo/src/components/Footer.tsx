@@ -10,6 +10,8 @@ const Footer: React.FC = () => {
       { name: 'Trip Planner', href: '/trip-planner' },
       { name: 'Budget Calculator', href: '/budget-calculator' },
       { name: 'Destinations', href: '/destinations' },
+      { name: 'AI Assistant', href: '/assistant' },
+      { name: 'ML Insights Dashboard', href: '/ml-dashboard' },
       { name: 'My Trips', href: '/my-trips' },
     ],
     company: [
@@ -37,19 +39,16 @@ const Footer: React.FC = () => {
             viewport={{ once: true }}
             className="col-span-1 md:col-span-2"
           >
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 rounded-lg overflow-hidden bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-                <img
-                  src="/ghumoo-logo.png"
-                  alt="GhumoO"
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-                <i className="fas fa-compass text-primary-foreground" aria-hidden="true" />
+            <div className="flex items-center space-x-2.5 mb-4">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-md shadow-emerald-500/20 border border-emerald-400/30">
+                <i className="fas fa-compass text-white text-sm" aria-hidden="true" />
               </div>
-              <span className="text-xl font-bold gradient-text">GhumoO</span>
+              <span className="text-xl font-black text-white">
+                Ghumo<span className="text-emerald-400">O</span>
+                <span className="text-[9px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 ml-1.5">
+                  AI
+                </span>
+              </span>
             </div>
             <p className="text-muted-foreground mb-4 max-w-md">
               Your ultimate travel companion for planning unforgettable journeys.

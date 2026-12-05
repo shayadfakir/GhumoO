@@ -1,5 +1,21 @@
+import fs from "node:fs";
+import path from "node:path";
 import { HotelModel } from "../models/Hotel.js";
 import { PlaceModel } from "../models/Place.js";
+
+// Load 103 places from generated catalog if available, otherwise fallback
+export function getPlacesSeed(): any[] {
+  try {
+    const catalogPath = path.resolve(process.cwd(), "server", "src", "data", "places_catalog.json");
+    if (fs.existsSync(catalogPath)) {
+      const data = JSON.parse(fs.readFileSync(catalogPath, "utf-8"));
+      if (Array.isArray(data) && data.length > 0) return data;
+    }
+  } catch (err) {
+    console.warn("Could not load places_catalog.json, using fallback seed");
+  }
+  return placeSeed;
+}
 
 const placeSeed = [
   // Spiritual
@@ -65,7 +81,7 @@ const placeSeed = [
     avgCostPerPerson: 15000,
     durationDays: 5,
     region: "Goa",
-    image: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?w=600&h=400&fit=crop"
+    image: "https://images.unsplash.com/photo-1512343879784-a960bf40e4f2?w=600&h=400&fit=crop"
   },
   // Mountains
   {
@@ -246,16 +262,17 @@ const hotelSeed = [
 
 export async function ensureSeedData() {
   try {
+    const placesToSeed = getPlacesSeed();
     const placesCount = await PlaceModel.countDocuments({});
     if (placesCount === 0) {
-      await PlaceModel.insertMany(placeSeed);
-      console.log(`✅ Seeded ${placeSeed.length} places`);
-    } else if (placesCount < placeSeed.length) {
+      await PlaceModel.insertMany(placesToSeed);
+      console.log(`✅ Seeded ${placesToSeed.length} places`);
+    } else if (placesCount < placesToSeed.length) {
       // Upsert any missing places (handles re-runs with expanded seed)
-      for (const place of placeSeed) {
+      for (const place of placesToSeed) {
         await PlaceModel.findOneAndUpdate({ id: place.id }, { $setOnInsert: place }, { upsert: true, new: false });
       }
-      console.log(`✅ Place seed verified (${placesCount} existing, ${placeSeed.length} total in seed)`);
+      console.log(`✅ Place seed verified (${placesCount} existing, ${placesToSeed.length} total in seed)`);
     }
 
     const hotelsCount = await HotelModel.countDocuments({});

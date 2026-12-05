@@ -1,0 +1,39 @@
+{
+  "model_name": "GradientBoosting",
+  "r2": 0.9628,
+  "mae": 8812.61,
+  "rmse": 13385.42,
+  "confidence_margin": 12513.91,
+  "training_samples": 4000,
+  "test_samples": 1000,
+  "features_used": [
+    "region",
+    "duration_days",
+    "travelers",
+    "month",
+    "hotel_style",
+    "transport_mode",
+    "food_preference",
+    "group_type",
+    "num_destinations",
+    "avg_place_cost"
+  ],
+  "training_date": "2026-11-22 00:48:22 UTC",
+  "all_model_evaluations": {
+    "GradientBoosting": {
+      "r2": 0.9628,
+      "mae": 8812.61,
+      "rmse": 13385.42
+    },
+    "RandomForest": {
+      "r2": 0.9266,
+      "mae": 12730.87,
+      "rmse": 18810.87
+    },
+    "ExtraTrees": {
+      "r2": 0.9258,
+      "mae": 12843.38,
+      "rmse": 18912.38
+    }
+  }
+}

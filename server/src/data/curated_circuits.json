@@ -1,0 +1,332 @@
+[
+  {
+    "id": "golden-triangle",
+    "title": "The Classic Golden Triangle",
+    "subtitle": "Delhi • Agra • Jaipur",
+    "duration_days": 5,
+    "best_season": "Oct – Mar",
+    "estimated_budget_inr": 18500,
+    "rating": 4.9,
+    "difficulty": "Easy",
+    "hero_image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1000&h=600&fit=crop",
+    "tags": ["Heritage", "Monuments", "UNESCO", "Photography"],
+    "destinations": ["Delhi", "Agra", "Jaipur"],
+    "highlights": [
+      "Sunrise at the Taj Mahal, Agra",
+      "Amber Fort elephant ascent & Sheesh Mahal, Jaipur",
+      "Red Fort & Chandni Chowk street food walk, Old Delhi",
+      "Qutub Minar & Humayun's Tomb architectural tours"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Old & New Delhi Heritage",
+        "stay": "Delhi",
+        "activities": ["Qutub Minar complex", "Humayun's Tomb", "India Gate evening stroll", "Chandni Chowk Paranthe Wali Gali"]
+      },
+      {
+        "day": 2,
+        "title": "Express Transit to Agra & Mehtab Bagh",
+        "stay": "Agra",
+        "activities": ["Morning Gatimaan Express to Agra", "Agra Fort Mughal pavilions", "Sunset view of Taj Mahal from Mehtab Bagh"]
+      },
+      {
+        "day": 3,
+        "title": "Taj Mahal Sunrise & Fatehpuri Sikri to Jaipur",
+        "stay": "Jaipur",
+        "activities": ["Taj Mahal dawn tour", "Fatehpur Sikri ghost city & Buland Darwaza", "Scenic drive to Jaipur (Pink City)"]
+      },
+      {
+        "day": 4,
+        "title": "Royal Forts & Palaces of Jaipur",
+        "stay": "Jaipur",
+        "activities": ["Amber Fort & mirror hall", "Hawa Mahal facade photography", "City Palace & Jantar Mantar sundial observatory"]
+      },
+      {
+        "day": 5,
+        "title": "Bazaars & Return Journey",
+        "stay": "Departure",
+        "activities": ["Johari Bazaar gems & textiles", "Nahargarh Fort panoramic lunch", "Transit back to Delhi"]
+      }
+    ]
+  },
+  {
+    "id": "kerala-backwaters-mist",
+    "title": "Emerald Kerala & Backwaters",
+    "subtitle": "Kochi • Munnar • Thekkady • Alleppey",
+    "duration_days": 6,
+    "best_season": "Sep – Mar",
+    "estimated_budget_inr": 22000,
+    "rating": 4.9,
+    "difficulty": "Relaxed",
+    "hero_image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1000&h=600&fit=crop",
+    "tags": ["Backwaters", "Tea Gardens", "Houseboat", "Ayurveda"],
+    "destinations": ["Kochi", "Munnar", "Thekkady", "Alleppey"],
+    "highlights": [
+      "Overnight traditional houseboat cruise in Alleppey",
+      "Endless rolling tea plantations of Munnar",
+      "Periyar Wildlife Sanctuary spice plantations",
+      "Fort Kochi Chinese fishing nets & Kathakali dance"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Colonial Charm of Fort Kochi",
+        "stay": "Fort Kochi",
+        "activities": ["Chinese Fishing Nets", "Mattancherry Dutch Palace", "Jew Town spice market", "Evening Kathakali live show"]
+      },
+      {
+        "day": 2,
+        "title": "Ascent to the Tea Hills of Munnar",
+        "stay": "Munnar",
+        "activities": ["Cheeyappara Waterfalls scenic stop", "Valara viewpoints", "Evening walk through aromatic tea gardens"]
+      },
+      {
+        "day": 3,
+        "title": "Peaks, Dams & Tea Museums",
+        "stay": "Munnar",
+        "activities": ["Eravikulam National Park (Nilgiri Tahr)", "Mattupetty Dam boat ride", "Tata Tea Museum processing tour"]
+      },
+      {
+        "day": 4,
+        "title": "Spices & Wildlife of Thekkady",
+        "stay": "Thekkady",
+        "activities": ["Spice garden guided sensory tour", "Periyar Lake bamboo rafting & safari", "Kalaripayattu martial arts show"]
+      },
+      {
+        "day": 5,
+        "title": "Alleppey Houseboat Serenade",
+        "stay": "Alleppey Houseboat",
+        "activities": ["Board luxury Kettuvallam houseboat", "Traditional Kerala Karimeen lunch", "Cruising through narrow palm-fringed canals", "Sunset over Vembanad Lake"]
+      },
+      {
+        "day": 6,
+        "title": "Village Canoe & Farewell Kochi",
+        "stay": "Departure",
+        "activities": ["Morning sunrise village canoe tour", "Authentic toddy shop experience", "Transfer to Cochin International Airport"]
+      }
+    ]
+  },
+  {
+    "id": "ladakh-high-passes",
+    "title": "Trans-Himalayan Odyssey",
+    "subtitle": "Leh • Nubra Valley • Pangong Tso • Khardung La",
+    "duration_days": 7,
+    "best_season": "May – Sep",
+    "estimated_budget_inr": 34000,
+    "rating": 4.95,
+    "difficulty": "Moderate to High",
+    "hero_image": "https://images.unsplash.com/photo-1605538883669-825200433431?w=1000&h=600&fit=crop",
+    "tags": ["High Altitude", "Passes", "Lakes", "Monasteries"],
+    "destinations": ["Leh", "Nubra Valley", "Pangong Lake"],
+    "highlights": [
+      "Crossing Khardung La (17,982 ft) world's highest motorable pass",
+      "Color-shifting Pangong Tso lake at sunrise and starlight",
+      "Double-humped Bactrian camel safari in Hunder Sand Dunes",
+      "Ancient Thiksey and Hemis Tibetan monasteries"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Acclimatization & Leh Bazaar",
+        "stay": "Leh",
+        "activities": ["Mandatory altitude acclimatization & hydration", "Leh Main Market stroll", "Shanti Stupa sunset panorama"]
+      },
+      {
+        "day": 2,
+        "title": "Indus Valley Monasteries & Hall of Fame",
+        "stay": "Leh",
+        "activities": ["Thiksey Monastery morning chanting", "Shey Palace complex", "Hall of Fame military memorial", "Magnetic Hill phenomenon"]
+      },
+      {
+        "day": 3,
+        "title": "Over Khardung La into Nubra Valley",
+        "stay": "Hunder / Diskit",
+        "activities": ["Khardung La Pass crossing (17,982 ft)", "Giant 106-ft Maitreya Buddha at Diskit", "Hunder white sand dunes camel safari"]
+      },
+      {
+        "day": 4,
+        "title": "Turtuk Border Village Excursion",
+        "stay": "Hunder",
+        "activities": ["Scenic drive along Shyok River to Turtuk", "Balti culture exploration & apricot orchards", "Indo-Pak border viewpoint"]
+      },
+      {
+        "day": 5,
+        "title": "Nubra to Pangong via Shyok River",
+        "stay": "Spangmik (Pangong Tso)",
+        "activities": ["Scenic off-road drive along Shyok", "First sight of azure Pangong Lake (14,270 ft)", "Lakeside sunset and Milky Way astrophotography"]
+      },
+      {
+        "day": 6,
+        "title": "Pangong Sunrise & Return over Chang La",
+        "stay": "Leh",
+        "activities": ["Lakeside sunrise reflection", "Cross Chang La Pass (17,590 ft)", "Hemis Monastery visit", "Return to Leh"]
+      },
+      {
+        "day": 7,
+        "title": "Farewell Land of High Passes",
+        "stay": "Departure",
+        "activities": ["Souvenir shopping for pashmina & apricots", "Departure flight over snow-capped Zanskar range"]
+      }
+    ]
+  },
+  {
+    "id": "goa-coastal-heritage",
+    "title": "Sun, Spice & Portuguese Heritage",
+    "subtitle": "North Goa • Panaji • Old Goa • South Goa",
+    "duration_days": 4,
+    "best_season": "Oct – Apr",
+    "estimated_budget_inr": 15000,
+    "rating": 4.8,
+    "difficulty": "Easy",
+    "hero_image": "https://images.unsplash.com/photo-1512343879784-a960bf40e4f2?w=1000&h=600&fit=crop",
+    "tags": ["Beaches", "Nightlife", "Portuguese Latin Quarter", "Seafood"],
+    "destinations": ["North Goa", "Panaji", "South Goa"],
+    "highlights": [
+      "Fontainhas Latin Quarter colorful heritage walk",
+      "UNESCO Basilica of Bom Jesus and Se Cathedral",
+      "Sunset drinks at Vagator Cliff overlooking the Arabian Sea",
+      "Pristine quiet sands of Palolem & Butterfly Beach"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "North Goa Cliffs & Ocean Vibes",
+        "stay": "Anjuna / Vagator",
+        "activities": ["Check-in & scooter pickup", "Chapora Fort cliff panoramic views", "Vagator beach swim", "Curlies or Thalassa sunset dinner"]
+      },
+      {
+        "day": 2,
+        "title": "Latin Heritage & Old Goa Grandeur",
+        "stay": "Panaji",
+        "activities": ["Fontainhas Latin Quarter walking tour", "Basilica of Bom Jesus in Old Goa", "Mandovi River sunset cruise", "Casino or riverside dinner"]
+      },
+      {
+        "day": 3,
+        "title": "South Goa Serenity & Dolphin Sighting",
+        "stay": "Palolem",
+        "activities": ["Scenic coastal drive to South Goa", "Palolem Beach crescent relaxation", "Boat trip to Butterfly Beach & dolphin watching", "Lakeside seafood barbecue"]
+      },
+      {
+        "day": 4,
+        "title": "Spice Plantation & Departure",
+        "stay": "Departure",
+        "activities": ["Sahakari Spice Farm guided tour with buffet lunch", "Cabo de Rama fort cliffside view", "Departure from Dabolim or MOPA Airport"]
+      }
+    ]
+  },
+  {
+    "id": "royal-rajasthan-grandeur",
+    "title": "Royal Rajasthan Desert & Lakes",
+    "subtitle": "Jaipur • Jodhpur • Udaipur",
+    "duration_days": 7,
+    "best_season": "Oct – Mar",
+    "estimated_budget_inr": 27500,
+    "rating": 4.92,
+    "difficulty": "Moderate",
+    "hero_image": "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=1000&h=600&fit=crop",
+    "tags": ["Palaces", "Forts", "Lakes", "Royal Culture"],
+    "destinations": ["Jaipur", "Jodhpur", "Udaipur"],
+    "highlights": [
+      "Sunset boat cruise on Lake Pichola, Udaipur",
+      "Mehrangarh Fort zip-line and blue city vistas, Jodhpur",
+      "Jaigarh & Nahargarh Fort cannon points, Jaipur",
+      "Fine dining at royal heritage havelis"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Welcome to Pink City Jaipur",
+        "stay": "Jaipur",
+        "activities": ["Check-in at heritage haveli", "City Palace museum & courtyard", "Jantar Mantar observatory", "Evening lassi at Lassiwala"]
+      },
+      {
+        "day": 2,
+        "title": "Mighty Amber & Nahargarh Sunset",
+        "stay": "Jaipur",
+        "activities": ["Amber Fort elephant/jeep tour", "Panna Meena ka Kund stepwell", "Nahargarh Fort rooftop dinner overlooking illuminated city"]
+      },
+      {
+        "day": 3,
+        "title": "Transit to Blue City Jodhpur",
+        "stay": "Jodhpur",
+        "activities": ["Scenic train or drive to Jodhpur", "Jaswant Thada white marble memorial", "Toorji Ka Jhalra stepwell cafe visit"]
+      },
+      {
+        "day": 4,
+        "title": "Mehrangarh Fort & Blue City Walk",
+        "stay": "Jodhpur",
+        "activities": ["Mehrangarh Fort audio tour & palace rooms", "Flying Fox zip-line over battlements", "Guided walk through Brahmin blue houses"]
+      },
+      {
+        "day": 5,
+        "title": "Ranakpur Jain Temples to Udaipur",
+        "stay": "Udaipur",
+        "activities": ["Drive to Udaipur via Ranakpur", "Ranakpur 1,444 intricately carved marble pillars", "Arrive in romantic Udaipur (City of Lakes)"]
+      },
+      {
+        "day": 6,
+        "title": "Palaces & Pichola Lake Cruise",
+        "stay": "Udaipur",
+        "activities": ["Udaipur City Palace complex", "Saheliyon-ki-Bari royal gardens", "Sunset boat cruise around Jag Mandir & Taj Lake Palace", "Rooftop dining with lake reflections"]
+      },
+      {
+        "day": 7,
+        "title": "Monsoon Palace & Departure",
+        "stay": "Departure",
+        "activities": ["Sajjangarh Monsoon Palace hilltop vista", "Handmade miniature paintings & leather shopping", "Transfer to Maharana Pratap Airport"]
+      }
+    ]
+  },
+  {
+    "id": "spiritual-varanasi-ayodhya",
+    "title": "Sacred Ganga & Spiritual Heritage",
+    "subtitle": "Varanasi • Sarnath • Prayagraj • Ayodhya",
+    "duration_days": 5,
+    "best_season": "Oct – Mar",
+    "estimated_budget_inr": 14000,
+    "rating": 4.88,
+    "difficulty": "Easy to Moderate",
+    "hero_image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&h=600&fit=crop",
+    "tags": ["Spiritual", "Ghats", "Aarti", "Buddhism", "Ancient History"],
+    "destinations": ["Varanasi", "Sarnath", "Ayodhya"],
+    "highlights": [
+      "Mesmerizing Dashashwamedh Ghat evening Maha Aarti",
+      "Subah-e-Banaras sunrise rowing boat ride along the Ghats",
+      "Sarnath Deer Park where Lord Buddha delivered his first sermon",
+      "Shri Ram Janmabhoomi Temple and Sarayu River in Ayodhya"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Eternal Varanasi & Maha Aarti",
+        "stay": "Varanasi",
+        "activities": ["Check-in near the Ghats", "Kashi Vishwanath Corridor darshan", "VIP viewing of Dashashwamedh Ghat Ganga Aarti", "Varanasi street food (Tamatar Chaat, Malaiyo)"]
+      },
+      {
+        "day": 2,
+        "title": "Sunrise Rowboat & Buddhist Heritage at Sarnath",
+        "stay": "Varanasi",
+        "activities": ["Dawn boat ride passing Assi, Manikarnika and Harishchandra Ghats", "Banarasi silk weaving loom demonstration", "Afternoon excursion to Sarnath Dhamek Stupa & Archaeological Museum"]
+      },
+      {
+        "day": 3,
+        "title": "Triveni Sangam Prayagraj",
+        "stay": "Varanasi or Prayagraj",
+        "activities": ["Express transit to Prayagraj", "Holy dip at Triveni Sangam (confluence of Ganga, Yamuna, Saraswati)", "Anand Bhavan Nehru ancestral home", "Return to Varanasi"]
+      },
+      {
+        "day": 4,
+        "title": "Pilgrimage to Holy Ayodhya",
+        "stay": "Ayodhya",
+        "activities": ["Express Vande Bharat train to Ayodhya", "Shri Ram Janmabhoomi Temple visit", "Hanuman Garhi fort temple", "Evening Sarayu River Maha Aarti"]
+      },
+      {
+        "day": 5,
+        "title": "Kanak Bhawan & Sacred Farewell",
+        "stay": "Departure",
+        "activities": ["Kanak Bhawan temple morning prayer", "Ram Ki Paidi reflection walk", "Transit to Ayodhya / Varanasi Airport"]
+      }
+    ]
+  }
+]

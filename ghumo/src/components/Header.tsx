@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
@@ -12,22 +12,33 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
   const navigation = [
     { name: 'Home', href: '/', icon: 'fas fa-home' },
-    { name: 'Trip Planner', href: '/trip-planner', icon: 'fas fa-route' },
-    { name: 'Budget Calculator', href: '/budget-calculator', icon: 'fas fa-calculator' },
-    { name: 'Destinations', href: '/destinations', icon: 'fas fa-map-marked-alt' },
-    { name: 'My Trips', href: '/my-trips', icon: 'fas fa-suitcase' },
+    { name: 'Explore', href: '/destinations', icon: 'fas fa-compass' },
+    { name: 'AI Planner', href: '/trip-planner', icon: 'fas fa-route' },
+    { name: 'AI Assistant', href: '/assistant', icon: 'fas fa-wand-magic-sparkles' },
+    { name: 'Budget', href: '/budget-calculator', icon: 'fas fa-chart-pie' },
+    { name: 'My Trips', href: '/my-trips', icon: 'fas fa-suitcase-rolling' },
     { name: 'Recommendations', href: '/recommendations', icon: 'fas fa-star' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => {
+    const current = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    const target = (path || '/').replace(/\/+$/, '') || '/';
+    if (target === '/') return current === '/';
+    return current === target || current.startsWith(target + '/');
+  };
 
   const handleLogout = () => {
     actions.logout();
@@ -41,178 +52,209 @@ const Header: React.FC = () => {
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'glass-card border-b border-white/10 shadow-lg'
-          : 'bg-transparent border-b border-transparent'
+          ? 'bg-background/85 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20'
+          : 'bg-background/40 backdrop-blur-sm border-b border-white/5'
       }`}
-      initial={{ y: -100 }}
+      initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" aria-label="GhumoO Home" className="flex items-center group">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div className="flex items-center justify-between h-16 md:h-20">
+          {/* Brand Logo */}
+          <Link to="/" aria-label="GhumoO Home" className="flex items-center gap-2.5 group">
             <motion.div
-              className="h-10 md:h-12 flex items-center"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/25 border border-emerald-400/30"
+              whileHover={{ scale: 1.08, rotate: 6 }}
+              whileTap={{ scale: 0.94 }}
             >
-              <img
-                src="/ghumoo-logo.png"
-                alt="GhumoO Logo"
-                className="h-10 md:h-12 w-auto object-contain"
-              />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-6 h-6 text-white drop-shadow"
+              >
+                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" opacity="0.4" />
+                <path
+                  d="M12 3V6M12 18V21M3 12H6M18 12H21"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  opacity="0.6"
+                />
+                <polygon
+                  points="12,7 15,12 12,11 9,12"
+                  fill="#FDE047"
+                />
+                <polygon
+                  points="12,17 15,12 12,13 9,12"
+                  fill="white"
+                />
+                <circle cx="12" cy="12" r="1.5" fill="#0B0F15" />
+              </svg>
             </motion.div>
+            <div className="flex flex-col">
+              <span className="text-xl md:text-2xl font-black tracking-tight text-white flex items-center leading-none">
+                Ghumo<span className="text-emerald-400 font-extrabold">O</span>
+                <span className="text-[9px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 ml-1.5">
+                  AI
+                </span>
+              </span>
+              <span className="text-[10px] text-muted-foreground tracking-wider font-medium mt-0.5 hidden sm:block">
+                India Travel Intelligence
+              </span>
+            </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center space-x-1 relative">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`relative flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
-                  isActive(item.href)
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {isActive(item.href) && (
-                  <motion.span
-                    layoutId="nav-active"
-                    className="absolute inset-0 bg-primary/15 border border-primary/25 rounded-lg"
-                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <i className={`${item.icon} text-sm relative z-10`} />
-                <span className="text-sm font-medium relative z-10">{item.name}</span>
-              </Link>
-            ))}
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center space-x-1 relative bg-white/5 px-2 py-1.5 rounded-full border border-white/10 backdrop-blur-md">
+            {navigation.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className={`relative flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    active
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <i className={`${item.icon} text-xs`} />
+                  <span>{item.name}</span>
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* User & Auth Actions */}
+          <div className="flex items-center space-x-3">
             {!loggedIn ? (
               <div className="hidden sm:flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3 py-2 rounded-lg btn-glass text-sm font-medium"
+                  className="px-3.5 py-2 rounded-lg text-xs font-semibold text-muted-foreground hover:text-white hover:bg-white/5 transition-colors"
                 >
-                  <i className="fas fa-sign-in-alt mr-2" />
-                  Login
+                  Sign In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-3 py-2 rounded-lg btn-travel text-sm"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary hover:bg-primary/90 text-primary-foreground transition-all shadow-md shadow-primary/20"
                 >
-                  Create account
+                  Get Started
                 </Link>
               </div>
             ) : (
-              <Button
-                variant="ghost"
-                onClick={handleLogout}
-                className="hidden sm:inline-flex px-3 py-2 rounded-lg border border-white/10 hover:bg-white/5 text-sm font-medium transition-colors h-auto"
-              >
-                <i className="fas fa-sign-out-alt mr-2" />
-                Logout
-              </Button>
+              <div className="flex items-center gap-2">
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-white/5 border border-white/10 hover:border-primary/40 transition-all group"
+                >
+                  <img
+                    src={state.user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop'}
+                    alt={state.user.name}
+                    className="w-7 h-7 rounded-full object-cover border border-primary/50"
+                  />
+                  <span className="text-xs font-medium text-foreground max-w-[100px] truncate hidden md:block">
+                    {state.user.name.split(' ')[0]}
+                  </span>
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleLogout}
+                  className="hidden sm:inline-flex h-8 px-2.5 text-xs text-muted-foreground hover:text-red-400 hover:bg-red-500/10"
+                  title="Logout"
+                >
+                  <i className="fas fa-sign-out-alt" />
+                </Button>
+              </div>
             )}
 
-            <Link
-              to="/profile"
-              className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
-            >
-              <motion.img
-                whileHover={{ scale: 1.1 }}
-                src={state.user.avatar}
-                alt="Profile"
-                className="w-8 h-8 rounded-full border-2 border-primary/50"
-              />
-              <span className="hidden sm:block text-sm font-medium text-foreground">
-                {state.user.name}
-              </span>
-            </Link>
-
-            <motion.button
-              whileTap={{ scale: 0.9 }}
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 rounded-lg hover:bg-white/5 transition-colors"
-              aria-label="Toggle menu"
+              className="lg:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-foreground hover:text-primary transition-colors"
+              aria-label="Toggle navigation menu"
             >
-              <motion.i
-                key={isMenuOpen ? 'close' : 'open'}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'} text-foreground`}
-              />
-            </motion.button>
+              <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'} text-lg`} />
+            </button>
           </div>
         </div>
+      </div>
 
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.nav
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="lg:hidden overflow-hidden border-t border-white/10"
-            >
-              <div className="py-3 space-y-1">
-                {navigation.map((item, i) => (
-                  <motion.div
+      {/* Mobile Drawer Menu */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="lg:hidden border-b border-white/10 bg-background/95 backdrop-blur-xl px-4 py-5 shadow-2xl"
+          >
+            <nav className="flex flex-col space-y-1">
+              {navigation.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
                     key={item.name}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
+                    to={item.href}
+                    className={`flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                      active
+                        ? 'bg-primary/15 text-primary border border-primary/25 font-semibold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                    }`}
                   >
-                    <Link
-                      to={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${
-                        isActive(item.href)
-                          ? 'bg-primary/20 text-primary'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
-                      }`}
-                    >
-                      <i className={`${item.icon} text-sm`} />
-                      <span className="text-sm font-medium">{item.name}</span>
-                    </Link>
-                  </motion.div>
-                ))}
+                    <i className={`${item.icon} w-5 text-center text-sm`} />
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
 
-                {!loggedIn ? (
+              <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-2">
+                {loggedIn ? (
                   <>
                     <Link
-                      to="/login"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5"
+                      to="/profile"
+                      className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 text-sm font-medium text-foreground"
                     >
-                      <i className="fas fa-sign-in-alt text-sm" />
-                      <span className="text-sm font-medium">Login</span>
+                      <span className="flex items-center gap-2">
+                        <i className="fas fa-user-circle text-primary" />
+                        My Profile ({state.user.name})
+                      </span>
+                      <i className="fas fa-chevron-right text-xs text-muted-foreground" />
+                    </Link>
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-red-500/10 text-red-300 text-sm font-medium hover:bg-red-500/20"
+                    >
+                      <i className="fas fa-sign-out-alt" />
+                      <span>Log Out</span>
+                    </button>
+                  </>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      to="/login"
+                      className="btn-glass py-2.5 text-center text-sm font-semibold rounded-xl"
+                    >
+                      Sign In
                     </Link>
                     <Link
                       to="/register"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center space-x-3 px-4 py-3 rounded-lg text-primary hover:bg-primary/10"
+                      className="btn-travel py-2.5 text-center text-sm font-semibold rounded-xl"
                     >
-                      <i className="fas fa-user-plus text-sm" />
-                      <span className="text-sm font-medium">Create account</span>
+                      Sign Up
                     </Link>
-                  </>
-                ) : (
-                  <button
-                    onClick={handleLogout}
-                    className="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5"
-                  >
-                    <i className="fas fa-sign-out-alt text-sm" />
-                    <span className="text-sm font-medium">Logout</span>
-                  </button>
+                  </div>
                 )}
               </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 };

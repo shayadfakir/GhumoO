@@ -1,6 +1,7 @@
 import { Router, type Response } from "express";
 
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
+import { InteractionModel } from "../models/Interaction.js";
 import { TripModel, type TripStatus } from "../models/Trip.js";
 
 export const tripsRouter = Router();
@@ -89,6 +90,15 @@ tripsRouter.post("/", requireAuth, async (req: AuthedRequest, res) => {
       image: req.body?.image ? String(req.body.image) : "",
     });
 
+    // Record interaction in background
+    InteractionModel.create({
+      userId,
+      action: "trip_create",
+      destination,
+      tags: preferences,
+      metadata: { tripId: String(saved._id), budget: saved.budget, travelers: saved.travelers },
+    }).catch((e) => console.warn("[interactions trip_create]", e));
+
     res.status(201).json(serializeTrip(saved.toObject()));
   } catch (err) {
     console.error("[trips POST /]", err);
@@ -128,6 +138,17 @@ tripsRouter.put("/:id", requireAuth, async (req: AuthedRequest, res) => {
     ).lean();
 
     if (!updated) return sendError(res, 404, "Trip not found");
+
+    if (req.body?.status === "completed") {
+      InteractionModel.create({
+        userId,
+        action: "trip_complete",
+        destination: updated.destination,
+        tags: updated.preferences,
+        metadata: { tripId: String(updated._id) },
+      }).catch((e) => console.warn("[interactions trip_complete]", e));
+    }
+
     res.json(serializeTrip(updated));
   } catch (err) {
     console.error("[trips PUT /:id]", err);

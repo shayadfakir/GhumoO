@@ -372,14 +372,28 @@ export type MlRecommendItem = {
   similarity_score: number;
   budget_fit_score: number;
   combined_score: number;
+  lat?: number | null;
+  lng?: number | null;
   image?: string;
+  why_recommended?: string[];
+};
+
+export type MlRecommendResponse = {
+  query: string;
+  budget: number;
+  count: number;
+  is_personalized: boolean;
+  recommendations: MlRecommendItem[];
+  source?: string;
 };
 
 export async function getMlRecommendations(params: {
   mood: string;
   budget: number;
   tags?: string[];
-}): Promise<{ query: string; budget: number; count: number; recommendations: MlRecommendItem[]; source?: string }> {
+  top_k?: number;
+  region_filter?: string;
+}): Promise<MlRecommendResponse> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 35000);
   let res: Response;
@@ -387,7 +401,48 @@ export async function getMlRecommendations(params: {
     res = await fetch(`${API_BASE}/recommend/ml`, {
       method: "POST",
       headers: { "Content-Type": "application/json", ...getAuthHeader() },
-      body: JSON.stringify({ mood: params.mood, budget: params.budget, tags: params.tags || [] }),
+      body: JSON.stringify({
+        mood: params.mood,
+        budget: params.budget,
+        tags: params.tags || [],
+        top_k: params.top_k || 10,
+        region_filter: params.region_filter,
+      }),
+      signal: controller.signal,
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  } finally {
+    clearTimeout(timeout);
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `ML recommendations failed (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function getPersonalizedRecommendations(params: {
+  mood: string;
+  budget: number;
+  tags?: string[];
+  top_k?: number;
+  region_filter?: string;
+}): Promise<MlRecommendResponse> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 35000);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/recommend/personalized`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify({
+        mood: params.mood,
+        budget: params.budget,
+        tags: params.tags || [],
+        top_k: params.top_k || 10,
+        region_filter: params.region_filter,
+      }),
       signal: controller.signal,
     });
   } catch (err: unknown) {
@@ -400,7 +455,7 @@ export async function getMlRecommendations(params: {
     throw new Error("Session expired. Please log in again.");
   }
   if (!res.ok) {
-    const msg = await parseErrorBody(res, `ML recommendations failed (${res.status})`);
+    const msg = await parseErrorBody(res, `Personalized recommendations failed (${res.status})`);
     throw new Error(msg);
   }
   return res.json();
@@ -409,13 +464,29 @@ export async function getMlRecommendations(params: {
 // -----------------------------
 // Budget Prediction API (via backend proxy → FastAPI)
 // -----------------------------
+export type BudgetBreakdown = {
+  accommodation: number;
+  food: number;
+  transportation: number;
+  activities: number;
+  miscellaneous: number;
+};
+
 export type BudgetPrediction = {
   predicted_cost: number;
   confidence_low: number;
   confidence_high: number;
+  confidence_margin?: number;
   currency: string;
+  model_name?: string;
+  r2_score?: number | null;
+  mae?: number | null;
+  is_synthetic_warning?: boolean;
   source?: string; // "model" | "fallback"
   inputs: Record<string, unknown>;
+  breakdown?: BudgetBreakdown;
+  per_person_per_day?: number;
+  money_saving_tips?: string[];
 };
 
 export async function predictBudget(params: {
@@ -424,6 +495,10 @@ export async function predictBudget(params: {
   travelers: number;
   month: number;
   hotel_style: string;
+  transport_mode?: string;
+  food_preference?: string;
+  group_type?: string;
+  num_destinations?: number;
 }): Promise<BudgetPrediction> {
   let res: Response;
   try {
@@ -435,14 +510,336 @@ export async function predictBudget(params: {
   } catch (err: unknown) {
     throw new Error(toHelpfulNetworkError(err));
   }
-  if (res.status === 401) {
-    handle401();
-    throw new Error("Session expired. Please log in again.");
-  }
   if (!res.ok) {
     const msg = await parseErrorBody(res, `Budget prediction failed (${res.status})`);
     throw new Error(msg);
   }
+  return res.json();
+}
+
+export async function predictBudgetDetailed(params: {
+  region: string;
+  duration_days: number;
+  travelers: number;
+  month: number;
+  hotel_style: string;
+  transport_mode?: string;
+  food_preference?: string;
+  group_type?: string;
+  num_destinations?: number;
+}): Promise<BudgetPrediction> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/predict-budget-detailed`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify(params),
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `Detailed budget prediction failed (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+// -----------------------------
+// Similar Places API
+// -----------------------------
+export type SimilarPlace = {
+  id: number;
+  name: string;
+  region: string;
+  description: string;
+  tags: string[];
+  avg_cost: number;
+  popularity: number;
+  similarity_score: number;
+  lat?: number | null;
+  lng?: number | null;
+};
+
+export async function getSimilarPlaces(placeId: number): Promise<{ target_place: string; similar_places: SimilarPlace[] }> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/similar-places/${placeId}`, {
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `Failed to load similar places (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+// -----------------------------
+// Itinerary Optimization API
+// -----------------------------
+export type ItineraryStop = {
+  id?: number | null;
+  name: string;
+  region?: string | null;
+  lat: number;
+  lng: number;
+  estimated_visit_hours: number;
+  distance_from_prev_km: number;
+  travel_time_hours: number;
+};
+
+export type DayItinerary = {
+  day: number;
+  places: ItineraryStop[];
+  total_travel_km: number;
+  total_active_hours: number;
+};
+
+export type OptimizedItinerary = {
+  total_destinations: number;
+  duration_days: number;
+  total_travel_km: number;
+  itinerary: DayItinerary[];
+};
+
+export type ItineraryPlan = OptimizedItinerary;
+
+export async function optimizeItinerary(params: {
+  places?: Array<{ id?: number; name: string; region?: string; lat?: number | null; lng?: number | null; tags?: string[] | string }>;
+  destination?: string;
+  destination_name?: string;
+  duration_days: number;
+  transport_mode?: string;
+}): Promise<OptimizedItinerary> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/optimize-itinerary`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify(params),
+    });
+  } catch (err: unknown) {
+    throw new Error(toHelpfulNetworkError(err));
+  }
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, `Itinerary optimization failed (${res.status})`);
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+// -----------------------------
+// Intelligent Multi-Day Itinerary Engine
+// -----------------------------
+export type FullItineraryStop = {
+  slot: string;
+  time_slot: string;
+  place_id?: number;
+  name: string;
+  category?: string;
+  description?: string;
+  lat: number;
+  lng: number;
+  image?: string;
+  visit_duration_hours: number;
+  distance_from_prev_km: number;
+  travel_time_minutes: number;
+  estimated_cost: number;
+  why_selected?: string[];
+  is_locked?: boolean;
+};
+
+export type FullDayItinerary = {
+  day_number: number;
+  title: string;
+  attractions: FullItineraryStop[];
+  total_travel_km: number;
+  total_active_hours: number;
+  estimated_transport_cost: number;
+  estimated_food_cost: number;
+  estimated_stay_cost: number;
+  estimated_activities_cost: number;
+  total_day_budget: number;
+  notes?: string;
+};
+
+export type FullItinerary = {
+  id?: string;
+  itinerary_id?: string;
+  userId?: string;
+  title?: string;
+  starting_location: string;
+  destination: string;
+  startDate?: string;
+  endDate?: string;
+  duration_days: number;
+  travelers: number;
+  total_budget: number;
+  pace: string;
+  transport_mode: string;
+  optimization_algorithm: string;
+  mapping_provider: string;
+  total_places_visited: number;
+  total_travel_distance_km: number;
+  days: FullDayItinerary[];
+};
+
+export async function generateItinerary(params: {
+  starting_location?: string;
+  destination: string;
+  startDate?: string;
+  endDate?: string;
+  duration_days?: number;
+  travelers?: number;
+  total_budget?: number;
+  travel_interests?: string[];
+  preferred_activities?: string[];
+  pace?: string;
+  transport_mode?: string;
+  excluded_places?: string[];
+}): Promise<FullItinerary> {
+  const res = await fetch(`${API_BASE}/itinerary/generate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    body: JSON.stringify(params),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to generate itinerary");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function getItineraryById(id: string): Promise<FullItinerary> {
+  const res = await fetch(`${API_BASE}/itinerary/${id}`, {
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to load itinerary");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function updateItinerary(id: string, data: Partial<FullItinerary>): Promise<FullItinerary> {
+  const res = await fetch(`${API_BASE}/itinerary/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to update itinerary");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function recalculateItineraryRoute(id: string, days?: FullDayItinerary[]): Promise<FullItinerary> {
+  const res = await fetch(`${API_BASE}/itinerary/${id}/recalculate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    body: JSON.stringify({ days }),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to recalculate itinerary");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function regenerateDayItinerary(id: string, day_number: number): Promise<FullItinerary> {
+  const res = await fetch(`${API_BASE}/itinerary/${id}/regenerate-day`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...getAuthHeader() },
+    body: JSON.stringify({ day_number }),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to regenerate day");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+// -----------------------------
+// Model Status & Dataset Stats
+// -----------------------------
+export async function getMlStatus(): Promise<any> {
+  const res = await fetch(`${API_BASE}/ml/status`);
+  if (!res.ok) throw new Error("ML service unavailable");
+  return res.json();
+}
+
+export async function getMlDatasetStats(): Promise<any> {
+  const res = await fetch(`${API_BASE}/ml/datasets/statistics`);
+  if (!res.ok) throw new Error("Dataset stats unavailable");
+  return res.json();
+}
+
+// -----------------------------
+// User Interaction Tracking (Real Personalization)
+// -----------------------------
+export async function recordInteraction(input: {
+  action: "destination_view" | "destination_save" | "recommendation_click" | "recommendation_feedback" | "trip_create" | "trip_complete";
+  placeId?: number;
+  placeName?: string;
+  destination?: string;
+  category?: string;
+  tags?: string[];
+  metadata?: Record<string, unknown>;
+}): Promise<{ success: boolean; id?: string }> {
+  if (!isLoggedIn()) return { success: false };
+  try {
+    const res = await fetch(`${API_BASE}/interactions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...getAuthHeader() },
+      body: JSON.stringify(input),
+    });
+    if (!res.ok) return { success: false };
+    return res.json();
+  } catch {
+    return { success: false };
+  }
+}
+
+export async function submitRecommendationFeedback(input: {
+  placeId: number;
+  placeName: string;
+  feedback: "helpful" | "not_helpful";
+  rating?: number;
+  comment?: string;
+}): Promise<{ success: boolean }> {
+  return recordInteraction({
+    action: "recommendation_feedback",
+    placeId: input.placeId,
+    placeName: input.placeName,
+    metadata: {
+      feedback: input.feedback,
+      rating: input.rating || (input.feedback === "helpful" ? 5 : 2),
+      comment: input.comment || "",
+    },
+  });
+}
+
+export async function getUserInteractions(): Promise<{
+  userId: string;
+  total_interactions: number;
+  view_count: number;
+  save_count: number;
+  completed_trips_count: number;
+  saved_places: Array<{ placeId?: number; placeName?: string; savedAt: string }>;
+  recent_activity: Array<{ action: string; placeName?: string; destination?: string; timestamp: string }>;
+}> {
+  const res = await fetch(`${API_BASE}/interactions/me`, {
+    headers: { ...getAuthHeader() },
+  });
+  if (res.status === 401) {
+    handle401();
+    throw new Error("Unauthorized");
+  }
+  if (!res.ok) throw new Error("Failed to load interactions");
   return res.json();
 }
 
@@ -512,3 +909,93 @@ export async function uploadPhoto(input: {
   if (!res.ok) throw new Error((await res.text()) || "Upload failed");
   return (await res.json()) as UserPhoto;
 }
+
+// -----------------------------
+// Conversational AI Assistant API
+// -----------------------------
+export type ChatMessageItem = {
+  id: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  structuredType?: "none" | "destinations" | "budget" | "itinerary" | "confirmation";
+  structuredData?: any;
+  timestamp: string;
+};
+
+export type ChatResponse = {
+  sessionId: string;
+  reply: string;
+  structuredType: "none" | "destinations" | "budget" | "itinerary" | "confirmation";
+  structuredData?: any;
+  suggestedQuestions: string[];
+  slots: Record<string, any>;
+  messages: ChatMessageItem[];
+};
+
+export async function sendChatMessage(input: {
+  message: string;
+  sessionId?: string;
+}): Promise<ChatResponse> {
+  const res = await fetch(`${API_BASE}/chat/message`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...getAuthHeader(),
+    },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) {
+    const msg = await parseErrorBody(res, "Failed to send chat message");
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function getChatHistory(sessionId: string): Promise<{
+  sessionId: string;
+  messages: ChatMessageItem[];
+  slots: Record<string, any>;
+}> {
+  const res = await fetch(`${API_BASE}/chat/history/${encodeURIComponent(sessionId)}`, {
+    headers: { ...getAuthHeader() },
+  });
+  if (!res.ok) throw new Error("Failed to load chat history");
+  return res.json();
+}
+
+export async function clearChatHistory(sessionId: string): Promise<{ ok: boolean }> {
+  const res = await fetch(`${API_BASE}/chat/history/${encodeURIComponent(sessionId)}`, {
+    method: "DELETE",
+    headers: { ...getAuthHeader() },
+  });
+  if (!res.ok) throw new Error("Failed to clear chat history");
+  return res.json();
+}
+
+export interface CuratedCircuit {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration_days: number;
+  best_season: string;
+  estimated_budget_inr: number;
+  rating: number;
+  difficulty: string;
+  hero_image: string;
+  tags: string[];
+  destinations: string[];
+  highlights: string[];
+  itinerary: Array<{
+    day: number;
+    title: string;
+    stay: string;
+    activities: string[];
+  }>;
+}
+
+export async function getCircuits(): Promise<CuratedCircuit[]> {
+  const res = await fetch(`${API_BASE}/circuits`);
+  if (!res.ok) throw new Error("Failed to load curated circuits");
+  return res.json();
+}
+

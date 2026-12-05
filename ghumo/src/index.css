@@ -2,69 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Travel App Design System - Modern Dark Theme with Gradients */
+/* Travel App Design System - Premium Editorial Dark Theme */
 
 @layer base {
   :root {
-    /* Dark Theme Colors */
-    --background: 222 47% 7%;          /* #121212 */
-    --foreground: 0 0% 88%;           /* #e0e0e0 */
+    /* Premium Travel-Tech Dark Theme */
+    --background: 215 28% 7%;          /* #0B0F15 - Deep Charcoal Night */
+    --foreground: 210 20% 96%;         /* Crisp clean white text */
     
-    --card: 222 47% 10%;              /* #1a1a1a */
-    --card-foreground: 0 0% 88%;      /* #e0e0e0 */
+    --card: 215 25% 10%;              /* #121821 - Dark Slate Surface */
+    --card-foreground: 210 20% 96%;
     
-    --popover: 222 47% 10%;
-    --popover-foreground: 0 0% 88%;
+    --popover: 215 25% 10%;
+    --popover-foreground: 210 20% 96%;
     
-    /* Travel App Primary Colors */
-    --primary: 134 61% 66%;           /* #68d391 - Travel Green */
-    --primary-foreground: 222 47% 7%;
+    /* Travel-Tech Primary & Accents */
+    --primary: 160 84% 39%;           /* #10B981 - Forest Emerald / Travel Teal */
+    --primary-foreground: 215 28% 7%;
     
-    --secondary: 215 89% 78%;         /* #93c5fd - Sky Blue */
-    --secondary-foreground: 222 47% 7%;
+    --secondary: 199 89% 48%;         /* #0EA5E9 - Clear Sky Blue */
+    --secondary-foreground: 215 28% 7%;
     
-    --accent: 272 77% 75%;            /* #c084fc - Purple */
-    --accent-foreground: 222 47% 7%;
+    --accent: 24 95% 53%;             /* #F97316 - Sunset Terracotta Accent */
+    --accent-foreground: 0 0% 100%;
     
-    --muted: 215 16% 47%;             /* #666 */
-    --muted-foreground: 0 0% 63%;     /* #a0a0a0 */
+    --muted: 215 16% 40%;
+    --muted-foreground: 215 14% 65%;   /* Readable subtle gray */
     
-    --destructive: 0 82% 67%;         /* #ff656a */
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --warning: 38 75% 77%;            /* #fbd38d */
-    --warning-foreground: 222 47% 7%;
+    --warning: 38 92% 50%;            /* Golden Amber */
+    --warning-foreground: 215 28% 7%;
     
-    --success: 134 61% 66%;           /* #68d391 */
-    --success-foreground: 222 47% 7%;
+    --success: 160 84% 39%;
+    --success-foreground: 215 28% 7%;
     
-    --info: 215 89% 78%;              /* #93c5fd */
-    --info-foreground: 222 47% 7%;
+    --info: 199 89% 48%;
+    --info-foreground: 215 28% 7%;
     
-    /* Glass morphism backgrounds */
-    --glass-primary: rgba(30, 30, 30, 0.8);
-    --glass-secondary: rgba(45, 45, 45, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.1);
+    /* Modern Glass Surface Tokens */
+    --glass-primary: rgba(18, 24, 33, 0.78);
+    --glass-secondary: rgba(26, 34, 46, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.08);
     
     /* Interactive states */
-    --border: 0 0% 27%;               /* #444 */
-    --input: 0 0% 27%;
-    --ring: 134 61% 66%;
+    --border: 215 20% 18%;
+    --input: 215 20% 18%;
+    --ring: 160 84% 39%;
     
-    --radius: 0.75rem;
+    --radius: 0.875rem;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    --gradient-primary: linear-gradient(135deg, hsl(160, 84%, 39%), hsl(199, 89%, 48%));
     --gradient-glass: linear-gradient(135deg, var(--glass-primary), var(--glass-secondary));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(222 47% 10%) 100%);
+    --gradient-hero: linear-gradient(180deg, rgba(11, 15, 21, 0.4) 0%, rgba(11, 15, 21, 0.95) 100%);
     
-    /* Shadows */
-    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.3);
-    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.2);
-    --shadow-glow: 0 0 40px rgba(104, 211, 145, 0.2);
+    /* Soft Elevation Shadows */
+    --shadow-glass: 0 12px 36px -4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 35px rgba(16, 185, 129, 0.2);
     
     /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-fast: all 0.15s ease-out;
 
     /* Design tokens */
@@ -150,8 +150,17 @@
     @apply transition-all duration-300 outline-none;
   }
 
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8) sepia(60%) saturate(300%) hue-rotate(95deg);
+    cursor: pointer;
+    opacity: 0.85;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
   .input-glass:focus {
-    box-shadow: 0 0 24px rgba(104, 211, 145, 0.12);
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
   }
   
   /* Gradient text */

@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: ghumoo-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: ghumoo-ml
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - PORT=8001
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: ghumoo-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+      - MONGO_URI=mongodb://mongodb:27017/ghumoo
+      - JWT_SECRET=local-development-secret-key-32chars
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:8080
+      - FRONTEND_URL=http://localhost:5173
+      - ML_SERVICE_URL=http://ml-service:8001
+    depends_on:
+      - mongodb
+      - ml-service
+
+volumes:
+  mongo-data:

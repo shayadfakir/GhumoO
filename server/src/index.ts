@@ -1,22 +1,53 @@
 import express, { type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
+import helmet from "helmet";
 import mongoose from "mongoose";
 import morgan from "morgan";
 import path from "node:path";
 
 import { ENV } from "./config/env.js";
+import {
+  apiLimiter,
+  authLimiter,
+  sanitizeMongoInput,
+  requestTimeout,
+  validateProductionSecrets,
+} from "./middleware/security.js";
 import { authRouter } from "./routes/auth.js";
 import { appRouter } from "./routes/app.js";
 import { tripsRouter } from "./routes/trips.js";
+import { itineraryRouter } from "./routes/itinerary.js";
+import { chatRouter } from "./routes/chat.js";
 import { ensureSeedData } from "./data/seed.js";
+
+// Validate production secrets upfront
+validateProductionSecrets();
 
 const app = express();
 
+// ── Security Headers (Helmet) ──────────────────────────────────────────────
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+    contentSecurityPolicy: false, // Let frontend Vite SPA manage its own resources
+  })
+);
+
+// ── Request Timeout & Sanitization ─────────────────────────────────────────
+app.use(requestTimeout(25000));
+app.use(sanitizeMongoInput);
+
 // ── Request logging ────────────────────────────────────────────────────────
-app.use(morgan("dev"));
+app.use(morgan(ENV.NODE_ENV === "production" ? "combined" : "dev"));
 
 // ── Body parsing ───────────────────────────────────────────────────────────
 app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "2mb" }));
+
+// ── Rate Limiting ──────────────────────────────────────────────────────────
+app.use(apiLimiter);
+app.use("/login", authLimiter);
+app.use("/register", authLimiter);
 
 // ── CORS ───────────────────────────────────────────────────────────────────
 const corsOrigins = ENV.CORS_ORIGINS.split(",")
@@ -36,6 +67,7 @@ app.get("/health", (_req, res) => {
   res.json({
     ok: true,
     name: "ghumoo-server",
+    status: "healthy",
     time: new Date().toISOString(),
     db: ["disconnected", "connected", "connecting", "disconnecting"][dbState] ?? "unknown",
   });
@@ -45,19 +77,27 @@ app.get("/health", (_req, res) => {
 app.use(authRouter);
 app.use("/uploads", express.static(path.resolve(process.cwd(), "server", "uploads")));
 app.use("/trips", tripsRouter);
+app.use("/itinerary", itineraryRouter);
+app.use("/itineraries", itineraryRouter);
+app.use("/chat", chatRouter);
 app.use(appRouter);
 
 // ── 404 handler ────────────────────────────────────────────────────────────
 app.use((_req, res) => {
-  res.status(404).json({ error: "Not found" });
+  res.status(404).json({ error: "Endpoint not found" });
 });
 
 // ── Centralized error handler ──────────────────────────────────────────────
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-  console.error("[ERROR]", err);
+  console.error("[CENTRAL_ERROR]", err);
+  const isProd = ENV.NODE_ENV === "production";
   const message =
-    err instanceof Error ? err.message : "Internal server error";
+    isProd
+      ? "An unexpected internal server error occurred."
+      : err instanceof Error
+      ? err.message
+      : "Internal server error";
   res.status(500).json({ error: message });
 });
 

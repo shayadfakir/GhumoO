@@ -7,9 +7,12 @@ import multer from "multer";
 import { ENV } from "../config/env.js";
 import { requireAuth, type AuthedRequest } from "../middleware/auth.js";
 import { HotelModel } from "../models/Hotel.js";
+import { InteractionModel, type InteractionAction } from "../models/Interaction.js";
 import { PhotoModel } from "../models/Photo.js";
 import { PlaceModel } from "../models/Place.js";
 import { PreferenceModel } from "../models/Preference.js";
+import { TripModel } from "../models/Trip.js";
+import { getPlacesSeed } from "../data/seed.js";
 import { recommendHotels, recommendPlaces } from "../services/recommendation.js";
 
 export const appRouter = Router();
@@ -31,20 +34,23 @@ function sendError(res: Response, status: number, message: string) {
 }
 
 // ── ML Service proxy helper ────────────────────────────────────────────────
-async function callMlService(endpoint: string, body: unknown): Promise<unknown> {
+async function callMlService(endpoint: string, method = "POST", body?: unknown): Promise<any> {
   const url = `${ENV.ML_SERVICE_URL}${endpoint}`;
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000); // 10s timeout
+  const timeout = setTimeout(() => controller.abort(), 12000); // 12s timeout
   try {
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+    const options: RequestInit = {
+      method,
       signal: controller.signal,
-    });
+    };
+    if (body !== undefined && method !== "GET") {
+      options.headers = { "Content-Type": "application/json" };
+      options.body = JSON.stringify(body);
+    }
+    const resp = await fetch(url, options);
     if (!resp.ok) {
       const text = await resp.text().catch(() => "");
-      throw new Error(`ML service returned ${resp.status}: ${text}`);
+      throw new Error(`ML service ${endpoint} returned ${resp.status}: ${text}`);
     }
     return await resp.json();
   } finally {
@@ -62,15 +68,39 @@ appRouter.get("/", (_req, res) => {
   });
 });
 
+// ── In-Memory Cache for Static Catalog ─────────────────────────────────────
+let catalogCache: any[] | null = null;
+let catalogCacheTimestamp = 0;
+const CATALOG_CACHE_TTL_MS = 60 * 1000; // 60 seconds
+
 // ── GET /catalog ───────────────────────────────────────────────────────────
 appRouter.get("/catalog", async (_req, res) => {
   try {
-    const places = await PlaceModel.find({}).sort({ id: 1 }).lean();
+    const now = Date.now();
+    if (catalogCache && now - catalogCacheTimestamp < CATALOG_CACHE_TTL_MS) {
+      res.setHeader("X-Cache", "HIT");
+      return res.json(catalogCache);
+    }
+
+    let places: any[] = [];
+    try {
+      places = await PlaceModel.find({}).sort({ id: 1 }).lean();
+    } catch {
+      places = getPlacesSeed();
+    }
+    if (!places || places.length === 0) {
+      places = getPlacesSeed();
+    }
+
     const normalized = places.map((p) => ({
       ...p,
       budget: p.avgCostPerPerson || 0,
       avg_time_mins: Math.max(60, (p.durationDays || 1) * 480),
     }));
+
+    catalogCache = normalized;
+    catalogCacheTimestamp = now;
+    res.setHeader("X-Cache", "MISS");
     res.json(normalized);
   } catch (err) {
     console.error("[catalog]", err);
@@ -118,19 +148,21 @@ appRouter.get("/recommend", requireAuth, async (req: AuthedRequest, res) => {
 });
 
 // ── POST /recommend/ml — Proxy to ML FastAPI service ──────────────────────
-// This is the ML-powered recommendation endpoint (TF-IDF cosine similarity)
-appRouter.post("/recommend/ml", requireAuth, async (req: AuthedRequest, res) => {
+// This is the ML-powered recommendation endpoint (TF-IDF + Budget + Popularity + Explanations)
+appRouter.post("/recommend/ml", async (req: AuthedRequest, res) => {
   try {
-    const { mood, budget, tags } = req.body || {};
+    const { mood, budget, tags, top_k, region_filter } = req.body || {};
     if (!mood || typeof mood !== "string")
       return sendError(res, 400, "mood is required");
     if (!budget || typeof budget !== "number")
       return sendError(res, 400, "budget must be a positive number");
 
-    const result = await callMlService("/recommend", {
+    const result = await callMlService("/recommend", "POST", {
       mood: String(mood).trim(),
       budget: Number(budget),
       tags: Array.isArray(tags) ? tags : [],
+      top_k: Number(top_k) || 10,
+      region_filter: region_filter ? String(region_filter) : undefined,
     });
     res.json(result);
   } catch (err) {
@@ -149,6 +181,7 @@ appRouter.post("/recommend/ml", requireAuth, async (req: AuthedRequest, res) => 
         query: mood,
         budget,
         count: items.length,
+        is_personalized: false,
         recommendations: items.slice(0, 10).map((p) => ({
           id: p.id,
           name: p.name,
@@ -161,6 +194,7 @@ appRouter.post("/recommend/ml", requireAuth, async (req: AuthedRequest, res) => 
           budget_fit_score: p.score,
           combined_score: p.score,
           image: p.image,
+          why_recommended: ["Recommended based on your query and budget."],
         })),
       });
     } catch (fallbackErr) {
@@ -169,10 +203,77 @@ appRouter.post("/recommend/ml", requireAuth, async (req: AuthedRequest, res) => 
   }
 });
 
-// ── POST /predict-budget — Proxy to ML FastAPI budget predictor ────────────
-appRouter.post("/predict-budget", requireAuth, async (req: AuthedRequest, res) => {
+// ── POST /recommend/personalized — Genuine Personalized Recommendations ──
+appRouter.post("/recommend/personalized", requireAuth, async (req: AuthedRequest, res) => {
   try {
-    const { region, duration_days, travelers, month, hotel_style } = req.body || {};
+    const userId = req.user?.username;
+    if (!userId) return sendError(res, 401, "Unauthorized");
+
+    const { mood, budget, tags, top_k, region_filter } = req.body || {};
+    if (!mood || typeof mood !== "string")
+      return sendError(res, 400, "mood is required");
+    if (!budget || typeof budget !== "number")
+      return sendError(res, 400, "budget must be a positive number");
+
+    // Gather real user history from MongoDB
+    const [interactions, completedTrips, pref] = await Promise.all([
+      InteractionModel.find({ userId }).sort({ createdAt: -1 }).limit(100).lean(),
+      TripModel.find({ userId, status: "completed" }).lean(),
+      PreferenceModel.findOne({ username: userId }).lean(),
+    ]);
+
+    const likedPlaceIds: number[] = [];
+    const historyTagsSet = new Set<string>();
+
+    for (const tag of pref?.historyTags || []) {
+      historyTagsSet.add(tag.toLowerCase());
+    }
+
+    for (const item of interactions) {
+      if (item.action === "destination_save" && item.placeId) {
+        likedPlaceIds.push(item.placeId);
+      }
+      for (const t of item.tags || []) {
+        historyTagsSet.add(t.toLowerCase());
+      }
+    }
+
+    const visitedDestinations = completedTrips.map((t) => t.destination);
+
+    const mlPayload = {
+      mood: String(mood).trim(),
+      budget: Number(budget),
+      tags: Array.isArray(tags) ? tags : [],
+      user_history_tags: Array.from(historyTagsSet),
+      liked_place_ids: Array.from(new Set(likedPlaceIds)),
+      visited_destinations: visitedDestinations,
+      top_k: Number(top_k) || 10,
+      region_filter: region_filter ? String(region_filter) : undefined,
+    };
+
+    const result = await callMlService("/recommend-personalized", "POST", mlPayload);
+    res.json(result);
+  } catch (err) {
+    console.error("[recommend/personalized]", err);
+    return sendError(res, 503, "Personalized recommendation service unavailable.");
+  }
+});
+
+// ── POST /predict-budget — Proxy to ML FastAPI budget predictor ────────────
+appRouter.post("/predict-budget", async (req: AuthedRequest, res) => {
+  try {
+    const {
+      region,
+      duration_days,
+      travelers,
+      month,
+      hotel_style,
+      transport_mode,
+      food_preference,
+      group_type,
+      num_destinations,
+    } = req.body || {};
+
     if (!region || typeof region !== "string")
       return sendError(res, 400, "region is required");
     if (!duration_days || typeof duration_days !== "number")
@@ -181,20 +282,22 @@ appRouter.post("/predict-budget", requireAuth, async (req: AuthedRequest, res) =
       return sendError(res, 400, "travelers must be a number (1-20)");
     if (!month || typeof month !== "number")
       return sendError(res, 400, "month must be 1-12");
-    if (!hotel_style || typeof hotel_style !== "string")
-      return sendError(res, 400, "hotel_style is required (budget/standard/premium/luxury)");
 
-    const result = await callMlService("/predict-budget", {
+    const result = await callMlService("/predict-budget", "POST", {
       region: String(region).trim(),
       duration_days: Number(duration_days),
       travelers: Number(travelers),
       month: Number(month),
-      hotel_style: String(hotel_style).toLowerCase().trim(),
+      hotel_style: String(hotel_style || "standard").toLowerCase().trim(),
+      transport_mode: transport_mode ? String(transport_mode).toLowerCase().trim() : "train",
+      food_preference: food_preference ? String(food_preference).toLowerCase().trim() : "mixed",
+      group_type: group_type ? String(group_type).toLowerCase().trim() : "couple",
+      num_destinations: Number(num_destinations) || 2,
     });
     res.json(result);
   } catch (err) {
     console.error("[predict-budget]", err);
-    // Graceful fallback: return a simple rule-based estimate when ML is down
+    // Graceful fallback: return rule-based estimate when ML service is down
     const REGION_BASE: Record<string, number> = {
       rajasthan: 3200, goa: 3800, kerala: 3500, uttarakhand: 3000,
       "himachal pradesh": 3400, karnataka: 3100, maharashtra: 2800,
@@ -213,10 +316,250 @@ appRouter.post("/predict-budget", requireAuth, async (req: AuthedRequest, res) =
       predicted_cost: Math.round(predicted),
       confidence_low: Math.round(predicted - margin),
       confidence_high: Math.round(predicted + margin),
+      confidence_margin: Math.round(margin),
       currency: "INR",
       source: "fallback",
+      model_name: "BaselineRuleEstimator",
       inputs: req.body,
     });
+  }
+});
+
+// ── POST /predict-budget-detailed — Detailed Budget Breakdown from ML ─────
+appRouter.post("/predict-budget-detailed", async (req: AuthedRequest, res) => {
+  try {
+    const {
+      region,
+      duration_days,
+      travelers,
+      month,
+      hotel_style,
+      transport_mode,
+      food_preference,
+      group_type,
+      num_destinations,
+    } = req.body || {};
+
+    if (!region || typeof region !== "string")
+      return sendError(res, 400, "region is required");
+    if (!duration_days || typeof duration_days !== "number")
+      return sendError(res, 400, "duration_days must be a number (1-90)");
+    if (!travelers || typeof travelers !== "number")
+      return sendError(res, 400, "travelers must be a number (1-20)");
+    if (!month || typeof month !== "number")
+      return sendError(res, 400, "month must be 1-12");
+
+    const result = await callMlService("/predict-budget-detailed", "POST", {
+      region: String(region).trim(),
+      duration_days: Number(duration_days),
+      travelers: Number(travelers),
+      month: Number(month),
+      hotel_style: String(hotel_style || "standard").toLowerCase().trim(),
+      transport_mode: transport_mode ? String(transport_mode).toLowerCase().trim() : "train",
+      food_preference: food_preference ? String(food_preference).toLowerCase().trim() : "mixed",
+      group_type: group_type ? String(group_type).toLowerCase().trim() : "couple",
+      num_destinations: Number(num_destinations) || 2,
+    });
+    res.json(result);
+  } catch (err) {
+    console.error("[predict-budget-detailed]", err);
+    // Fallback detailed computation
+    const days = Number(req.body?.duration_days) || 1;
+    const persons = Number(req.body?.travelers) || 1;
+    const baseDaily = 3200;
+    const total = baseDaily * days * persons;
+    return res.json({
+      predicted_cost: total,
+      confidence_low: total * 0.8,
+      confidence_high: total * 1.2,
+      confidence_margin: total * 0.2,
+      currency: "INR",
+      source: "fallback",
+      breakdown: {
+        accommodation: Math.round(total * 0.38),
+        food: Math.round(total * 0.22),
+        transportation: Math.round(total * 0.20),
+        activities: Math.round(total * 0.12),
+        miscellaneous: Math.round(total * 0.08),
+      },
+      per_person_per_day: Math.round(total / (days * persons)),
+      money_saving_tips: ["Book accommodation at least 3 weeks ahead for best rates."],
+      inputs: req.body,
+    });
+  }
+});
+
+// ── GET /similar-places/:id — Find Similar Destinations via ML ────────────
+appRouter.get("/similar-places/:id", async (req, res) => {
+  try {
+    const placeId = Number(req.params.id);
+    if (!placeId || isNaN(placeId)) return sendError(res, 400, "Invalid place id");
+
+    const result = await callMlService(`/similar-places/${placeId}`, "GET");
+    res.json(result);
+  } catch (err) {
+    console.error("[similar-places]", err);
+    return sendError(res, 503, "Similar destinations service unavailable.");
+  }
+});
+
+// ── POST /optimize-itinerary — Day-wise route optimization via ML ──────────
+appRouter.post("/optimize-itinerary", async (req, res) => {
+  try {
+    let { places, destination, destination_name, duration_days, transport_mode } = req.body || {};
+    const destName = destination || destination_name;
+
+    if ((!Array.isArray(places) || places.length === 0) && destName) {
+      const term = String(destName).trim().toLowerCase();
+      const matched = await PlaceModel.find({
+        $or: [
+          { name: new RegExp(term, "i") },
+          { destination: new RegExp(term, "i") },
+          { region: new RegExp(term, "i") },
+          { tags: new RegExp(term, "i") }
+        ]
+      }).limit(10).lean();
+
+      if (matched.length > 0) {
+        places = matched.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          region: p.region || p.destination,
+          lat: p.coordinates?.lat || 20.5937,
+          lng: p.coordinates?.lng || 78.9629,
+          tags: p.tags,
+        }));
+      }
+    }
+
+    if (!Array.isArray(places) || places.length === 0) {
+      const anyPlaces = await PlaceModel.find({}).limit(8).lean();
+      places = anyPlaces.map((p: any) => ({
+        id: p.id,
+        name: p.name,
+        region: p.region || p.destination,
+        lat: p.coordinates?.lat || 20.5937,
+        lng: p.coordinates?.lng || 78.9629,
+        tags: p.tags,
+      }));
+    }
+
+    const result = await callMlService("/optimize-itinerary", "POST", {
+      places,
+      duration_days: Number(duration_days) || 3,
+      transport_mode: transport_mode ? String(transport_mode) : "road",
+    });
+    res.json(result);
+  } catch (err) {
+    console.error("[optimize-itinerary]", err);
+    return sendError(res, 503, "Itinerary optimization service unavailable.");
+  }
+});
+
+// ── GET /ml/status — ML Models Status ──────────────────────────────────────
+appRouter.get("/ml/status", async (_req, res) => {
+  try {
+    const result = await callMlService("/models/status", "GET");
+    res.json(result);
+  } catch (err) {
+    res.status(503).json({ error: "ML service unavailable", details: String(err) });
+  }
+});
+
+// ── GET /ml/datasets/statistics — Dataset statistics ───────────────────────
+appRouter.get("/ml/datasets/statistics", async (_req, res) => {
+  try {
+    const result = await callMlService("/datasets/statistics", "GET");
+    res.json(result);
+  } catch (err) {
+    res.status(503).json({ error: "ML service unavailable", details: String(err) });
+  }
+});
+
+// ── POST /interactions — Record Authentic User Interaction ─────────────────
+appRouter.post("/interactions", requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const userId = req.user?.username;
+    if (!userId) return sendError(res, 401, "Unauthorized");
+
+    const { action, placeId, placeName, destination, category, tags, metadata } = req.body || {};
+    const validActions: InteractionAction[] = [
+      "destination_view",
+      "destination_save",
+      "recommendation_click",
+      "recommendation_feedback",
+      "trip_create",
+      "trip_complete",
+    ];
+
+    if (!action || !validActions.includes(action as InteractionAction)) {
+      return sendError(res, 400, `action must be one of: ${validActions.join(", ")}`);
+    }
+
+    const created = await InteractionModel.create({
+      userId,
+      action: action as InteractionAction,
+      placeId: placeId ? Number(placeId) : undefined,
+      placeName: placeName ? String(placeName) : "",
+      destination: destination ? String(destination) : "",
+      category: category ? String(category) : "",
+      tags: Array.isArray(tags) ? tags.map(String) : [],
+      metadata: metadata && typeof metadata === "object" ? metadata : {},
+      createdAt: new Date(),
+    });
+
+    // Automatically sync tags to user's PreferenceModel
+    if (Array.isArray(tags) && tags.length > 0) {
+      await PreferenceModel.findOneAndUpdate(
+        { username: userId },
+        { $addToSet: { historyTags: { $each: tags.map((t) => String(t).toLowerCase()) } } },
+        { upsert: true }
+      );
+    }
+
+    res.status(201).json({ success: true, id: created._id });
+  } catch (err) {
+    console.error("[interactions POST]", err);
+    return sendError(res, 500, "Failed to record interaction.");
+  }
+});
+
+// ── GET /interactions/me — Retrieve User's Genuine History ────────────────
+appRouter.get("/interactions/me", requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const userId = req.user?.username;
+    if (!userId) return sendError(res, 401, "Unauthorized");
+
+    const [recentInteractions, savedPlaces, completedTrips] = await Promise.all([
+      InteractionModel.find({ userId }).sort({ createdAt: -1 }).limit(50).lean(),
+      InteractionModel.find({ userId, action: "destination_save" }).sort({ createdAt: -1 }).lean(),
+      TripModel.find({ userId, status: "completed" }).sort({ createdAt: -1 }).lean(),
+    ]);
+
+    const viewCount = recentInteractions.filter((i) => i.action === "destination_view").length;
+    const saveCount = savedPlaces.length;
+
+    res.json({
+      userId,
+      total_interactions: recentInteractions.length,
+      view_count: viewCount,
+      save_count: saveCount,
+      completed_trips_count: completedTrips.length,
+      saved_places: savedPlaces.map((s) => ({
+        placeId: s.placeId,
+        placeName: s.placeName,
+        savedAt: s.createdAt,
+      })),
+      recent_activity: recentInteractions.slice(0, 15).map((i) => ({
+        action: i.action,
+        placeName: i.placeName,
+        destination: i.destination,
+        timestamp: i.createdAt,
+      })),
+    });
+  } catch (err) {
+    console.error("[interactions/me GET]", err);
+    return sendError(res, 500, "Failed to load user interactions.");
   }
 });
 
@@ -372,3 +715,26 @@ appRouter.get("/photos/me", requireAuth, async (req: AuthedRequest, res) => {
     return sendError(res, 500, "Failed to load photos.");
   }
 });
+
+// ── GET /circuits — Curated Indian Travel Circuits ────────────────────────
+appRouter.get("/circuits", async (_req, res) => {
+  try {
+    const candidatePaths = [
+      path.resolve(process.cwd(), "server", "src", "data", "curated_circuits.json"),
+      path.resolve(process.cwd(), "src", "data", "curated_circuits.json"),
+      path.resolve(process.cwd(), "..", "ml-service", "data", "curated_circuits.json"),
+      path.resolve(process.cwd(), "ml-service", "data", "curated_circuits.json"),
+    ];
+    for (const p of candidatePaths) {
+      if (fs.existsSync(p)) {
+        const data = JSON.parse(fs.readFileSync(p, "utf-8"));
+        return res.json(data);
+      }
+    }
+    return res.json([]);
+  } catch (err) {
+    console.error("[circuits]", err);
+    return sendError(res, 500, "Failed to load curated circuits.");
+  }
+});
+

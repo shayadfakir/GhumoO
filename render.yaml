@@ -1,74 +1,47 @@
-# render.yaml — Render Blueprint for GhumoO
-# Docs: https://render.com/docs/blueprint-spec
-#
-# Defines two services:
-#   1. ghumoo-server  — Express / Node.js backend  (server/)
-#   2. ghumoo-ml      — FastAPI ML microservice     (ml-service/)
-#
-# Deploy steps:
-#   1. Push this file to the root of your repo.
-#   2. In Render Dashboard → "New" → "Blueprint" → connect the repo.
-#   3. Render reads this file and creates both services automatically.
-#   4. After the first deploy, set the secret env vars listed below
-#      via Render Dashboard → Service → Environment.
-
 services:
-  # ── 1. Express Backend ──────────────────────────────────────────────────────
+  # ── GhumoO Express Backend Service ─────────────────────────────────────────
   - type: web
-    name: ghumoo-server
+    name: ghumoo-backend
     runtime: node
-    region: oregon          # change to match your preferred Render region
-    plan: free              # upgrade to "starter" for always-on
+    plan: free
+    region: oregon
     rootDir: server
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
     healthCheckPath: /health
     envVars:
-      # Render injects PORT automatically — no need to set it here.
-
       - key: NODE_ENV
         value: production
-
-      # ── Set these in the Render Dashboard (mark as Secret) ──────────────────
+      - key: PORT
+        value: 10000
       - key: MONGO_URI
-        sync: false         # prevents the value from being stored in this file
-
+        sync: false # Set in Render Dashboard with MongoDB Atlas URI
       - key: JWT_SECRET
-        sync: false
-
-      # ── Set to your Vercel frontend URL ──────────────────────────────────────
-      - key: FRONTEND_URL
-        sync: false         # e.g. https://your-app.vercel.app
-
-      # CORS_ORIGINS is built automatically from FRONTEND_URL + localhost
-      # defaults inside env.ts; only set this if you need extra origins.
-      # - key: CORS_ORIGINS
-      #   value: https://your-app.vercel.app
-
-      # ── URL of the ML service (filled after ghumoo-ml is deployed) ───────────
-      - key: ML_SERVICE_URL
-        sync: false         # e.g. https://ghumoo-ml.onrender.com
-
+        generateValue: true # Render automatically generates a secure 32-char string
       - key: TOKEN_EXPIRE_MINUTES
-        value: "60"
+        value: 120
+      - key: FRONTEND_URL
+        sync: false # Set to your Vercel URL, e.g. https://ghumoo.vercel.app
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://ghumoo.vercel.app
+      - key: ML_SERVICE_URL
+        fromService:
+          name: ghumoo-ml
+          type: web
+          property: host
 
-  # ── 2. FastAPI ML Microservice ───────────────────────────────────────────────
+  # ── GhumoO Python FastAPI ML Microservice ──────────────────────────────────
   - type: web
     name: ghumoo-ml
     runtime: python
-    region: oregon
     plan: free
+    region: oregon
     rootDir: ml-service
     buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
-      # Render injects PORT automatically.
-
-      # ── Set to your Express backend URL after ghumoo-server is deployed ──────
-      - key: BACKEND_URL
-        sync: false         # e.g. https://ghumoo-server.onrender.com
-
-      # Optional: override the full CORS allowlist
-      # - key: CORS_ORIGINS
-      #   value: https://ghumoo-server.onrender.com,https://your-app.vercel.app
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PORT
+        value: 10000
